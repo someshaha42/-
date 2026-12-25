@@ -64,12 +64,12 @@ This document is the fast-lookup blueprint for **S5 Editor**. Any developer or b
 | Engine / Module | Path | Linked To |
 | --- | --- | --- |
 | Models | `core/model/EditorModels.kt` | All features & services |
-| Depth / 3D / Extrusion | `core/depth/` | `AndroidPlatformCompat`, `core/effects/` |
-| Emboss Lighting | `core/emboss/` | `AndroidPlatformCompat`, `core/effects/` |
-| Unified Effects | `core/effects/` | `core/depth/`, `core/emboss/` |
+| Depth / Shadow Adapter | `core/depth/` | Lightweight Android `Canvas`/`ColorMatrix` (custom CPU pixel engines removed) |
+| Emboss Adapter | `core/emboss/` | Lightweight Android `Canvas`/`ColorMatrix` (custom CPU height-map engines removed) |
+| Unified Effects Adapter | `core/effects/` | Lightweight Android `Canvas`/`ColorMatrix` (custom CPU pixel renderers removed) |
 | Math & Keyframe Services | `core/service/` | Pure Kotlin; isolated & unit-tested |
 | Storage & Media Resolver | `core/storage/` | `AndroidPlatformCompat` (MediaStore trash/URI guard) |
-| Export Pipeline | `core/export/` | `AndroidPlatformCompat` (MediaCodec, MediaStore, Bitmap, Frame guards) |
+| Export Pipeline | `core/export/` | Pure Jetpack Media3 `Transformer` + standard Android `MediaCodec`/`MediaMetadataRetriever`/`MediaMuxer`/`MediaStore` (custom GL/SoC/audio/YUV engines removed) |
 
 ---
 

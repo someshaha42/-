@@ -140,7 +140,7 @@ class DepthEffectPreviewViewModel(
         super.onCleared()
         previewJob?.cancel()
         thumbnailsJob?.cancel()
-        engine.releaseCaches()
+        engine.releaseBuffers()
     }
 }
 

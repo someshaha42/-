@@ -197,19 +197,19 @@ object AppComponentRegistry {
         // --- Core Engines & Services ---
         ComponentDescriptor(
             id = "depth_engine",
-            name = "Depth, Shadow & Extrusion Engine",
+            name = "System Canvas Depth Adapter",
             category = ComponentCategory.CORE_ENGINE,
             sourcePath = "app/src/main/java/com/example/core/depth/",
-            purpose = "3D inflated, extrusion, inset depth, drop shadow, and CPU compositor pipelines.",
+            purpose = "Lightweight Android Canvas/ColorMatrix depth & shadow adapter (custom CPU pixel engines removed).",
             linkedTo = listOf("android_compat", "core/effects/UnifiedEffectsEngine.kt"),
             iconGroup = "AppIcons.EffectsAndDepth"
         ),
         ComponentDescriptor(
             id = "emboss_engine",
-            name = "Emboss Lighting Engine",
+            name = "System Canvas Emboss Adapter",
             category = ComponentCategory.CORE_ENGINE,
             sourcePath = "app/src/main/java/com/example/core/emboss/",
-            purpose = "Height maps, gradients, lighting, and CPU bitmap processing for emboss effects.",
+            purpose = "Lightweight Android Canvas/ColorMatrix emboss adapter (custom CPU height-map engines removed).",
             linkedTo = listOf("android_compat", "core/effects/UnifiedEffectsEngine.kt")
         ),
         ComponentDescriptor(
@@ -248,10 +248,10 @@ object AppComponentRegistry {
         ),
         ComponentDescriptor(
             id = "export_pipeline",
-            name = "Video/Audio/Frame Export Pipeline",
+            name = "Media3 & System Export Pipeline",
             category = ComponentCategory.STORAGE_AND_EXPORT,
             sourcePath = "app/src/main/java/com/example/core/export/",
-            purpose = "Hardware-first encoder selection, FastGL exporter, Media3 transformer, audio mixer, and MediaStore saver.",
+            purpose = "Pure Jetpack Media3 Transformer + standard Android MediaCodec/MediaMetadataRetriever/MediaMuxer/MediaStore (custom GL/SoC/CPU engines removed).",
             linkedTo = listOf("android_compat", "export_panel", "editor_viewmodel")
         ),
         ComponentDescriptor(
