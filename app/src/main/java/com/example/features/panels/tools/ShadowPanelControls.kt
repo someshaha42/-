@@ -127,12 +127,14 @@ internal fun RulerScrubberRow(
         Canvas(
             modifier = Modifier
                 .weight(1f)
+                .minimumInteractiveComponentSize()
                 .height(34.dp)
                 .pointerInput(min, max, sensitivity) {
                     detectHorizontalDragGestures { change, dragAmount ->
                         change.consume()
                         tickPhase += dragAmount
-                        latestOnValueChange((latestValue + dragAmount * sensitivity).coerceIn(min, max))
+                        val safeMax = max.coerceAtLeast(min)
+                        latestOnValueChange((latestValue + dragAmount * sensitivity).coerceIn(min, safeMax))
                     }
                 }
                 .testTag(testTag)
@@ -146,7 +148,7 @@ internal fun RulerScrubberRow(
             for (i in -1..count) {
                 val x = i * spacing + offset
                 if (x in 0f..size.width) {
-                    val dist = kotlin.math.abs(x - centerX) / (size.width / 2f)
+                    val dist = kotlin.math.abs(x - centerX) / (size.width / 2f).coerceAtLeast(1f)
                     val alpha = (1f - dist * 0.8f).coerceIn(0.15f, 0.75f)
                     val isMajor = ((i + 100) % 5 == 0)
                     drawLine(Color.White.copy(alpha = alpha), Offset(x, if (isMajor) tickTop * 0.75f else tickTop), Offset(x, if (isMajor) tickBottom * 1.06f else tickBottom), if (isMajor) 1.4.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)

@@ -233,7 +233,7 @@ private fun MoveTransformContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(moveAxis) {
+                .pointerInput(Unit) {
                     detectDragGestures { change, dragAmount ->
                         change.consume()
                         val t = latestTransform
@@ -439,12 +439,14 @@ private fun RotateTransformContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .pointerInput(rotationAxis) {
+                .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         down.consume()
                         val cx = size.width * 0.5f
                         val cy = size.height * 0.5f
+                        val minCenterPx = 12.dp.toPx()
+                        val minCenterSq = minCenterPx * minCenterPx
                         lastPointerAngleDeg = Math.toDegrees(
                             atan2((down.position.y - cy).toDouble(), (down.position.x - cx).toDouble())
                         ).toFloat()
@@ -460,12 +462,12 @@ private fun RotateTransformContent(
 
                         while (true) {
                             val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull { it.id == down.id } ?: event.changes.firstOrNull()
-                            if (change == null || !change.pressed) break
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            if (!change.pressed) break
                             change.consume()
                             val dx = change.position.x - cx
                             val dy = change.position.y - cy
-                            if (dx * dx + dy * dy < 100f) continue
+                            if (dx * dx + dy * dy < minCenterSq) continue
                             val nextPointerAngleDeg = Math.toDegrees(
                                 atan2(dy.toDouble(), dx.toDouble())
                             ).toFloat()

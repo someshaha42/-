@@ -145,7 +145,7 @@ fun DrawingCanvasOverlay(
                             var lastPicked = sample(down.position)
                             while (true) {
                                 val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id } ?: event.changes.firstOrNull()
+                                val change = event.changes.firstOrNull { it.id == down.id }
                                 if (change == null || !change.pressed) {
                                     lastPicked?.let { latestOnPickColor(it) }
                                     cursorPos = null

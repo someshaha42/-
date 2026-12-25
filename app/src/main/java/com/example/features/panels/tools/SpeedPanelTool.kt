@@ -621,14 +621,15 @@ private fun HorizontalRulerControl(
                 .testTag(testTag)
                 .pointerInput(stops) {
                     awaitEachGesture {
+                        if (stops.size < 2) return@awaitEachGesture
                         val down = awaitFirstDown(requireUnconsumed = false)
-                        val intervalPx = 64.dp.toPx()
-                        var startX = down.position.x
-                        var startPos = latestNormalizedPos
+                        val intervalPx = 64.dp.toPx().coerceAtLeast(1f)
+                        val startX = down.position.x
+                        val startPos = latestNormalizedPos
                         down.consume()
                         while (true) {
                             val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull() ?: break
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
                             if (!change.pressed) break
                             val dx = change.position.x - startX
                             // Dragging left increases value; dragging right decreases value

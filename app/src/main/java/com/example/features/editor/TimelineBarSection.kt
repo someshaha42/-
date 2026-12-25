@@ -180,6 +180,7 @@ fun TimelineBarSection(
 
     val endingUs = project.endingPointUs.coerceAtLeast(1_000_000L)
     val durationSec = endingUs / 1_000_000f
+    val latestDurationSec by rememberUpdatedState(durationSec)
     val pxPerSecPx = with(density) { pxPerSec.dp.toPx() }.coerceAtLeast(0.5f)
 
     val latestEndingUs by rememberUpdatedState(endingUs)
@@ -416,7 +417,7 @@ fun TimelineBarSection(
                 rootRightPx = bounds.right
             }
             // Two-finger horizontal pinch-to-zoom around fixed center playhead (damped sensitivity)
-            .pointerInput(durationSec) {
+            .pointerInput(Unit) {
                 val minHorizontalSpanPx = with(density) { 24.dp.toPx() }
                 awaitEachGesture {
                     var lastSpanX: Float? = null
@@ -443,7 +444,7 @@ fun TimelineBarSection(
                                         val factor = damped.coerceIn(0.84f, 1.18f)
                                         if (abs(factor - 1f) > 0.012f) {
                                             val viewportDp = with(density) { size.width.toDp().value }.coerceAtLeast(180f)
-                                            val minFitZoom = (viewportDp / durationSec.coerceAtLeast(1f)).coerceIn(0.05f, 12f)
+                                            val minFitZoom = (viewportDp / latestDurationSec.coerceAtLeast(1f)).coerceIn(0.05f, 12f)
                                             val bounded = latestOnZoomBounded
                                             if (bounded != null) {
                                                 bounded(factor, minFitZoom, MAX_TIMELINE_ZOOM)
@@ -795,7 +796,7 @@ fun TimelineBarSection(
                                                                     .pointerInput(layer.id) {
                                                                         awaitEachGesture {
                                                                             val down = awaitFirstDown(requireUnconsumed = false)
-                                                                            if (down.isConsumed || draggingKfId != null) return@awaitEachGesture
+                                                                            if (down.isConsumed || draggingKfId != null || draggingLayerId != null || activeTrimLayerId != null) return@awaitEachGesture
 
                                                                             val slop = viewConfiguration.touchSlop
                                                                             val downLocalPos = down.position
@@ -1111,7 +1112,7 @@ fun TimelineBarSection(
                                                                             .pointerInput(layer.id) {
                                                                                 awaitEachGesture {
                                                                                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                                                                                    if (down.isConsumed || draggingKfId != null) return@awaitEachGesture
+                                                                                    if (down.isConsumed || draggingKfId != null || draggingLayerId != null || activeTrimLayerId != null) return@awaitEachGesture
                                                                                     val curLayer = latestLayer
                                                                                     if (curLayer.isLocked) return@awaitEachGesture
                                                                                     down.consume()
@@ -1147,9 +1148,10 @@ fun TimelineBarSection(
                                                                                             trimCurrentFingerRootX = curRootX
                                                                                             val secPx = latestPxPerSecPx.coerceAtLeast(0.5f)
                                                                                             val totalDxPx = (curRootX - startRootX) + (hScroll.value - startScroll)
+                                                                                            val maxLeftStartUs = (fixedEndUs - MIN_LAYER_DURATION_US).coerceAtLeast(0L)
                                                                                             val rawStart = (initStartUs + (totalDxPx / secPx) * 1_000_000f)
                                                                                                 .toLong()
-                                                                                                .coerceIn(0L, fixedEndUs - MIN_LAYER_DURATION_US)
+                                                                                                .coerceIn(0L, maxLeftStartUs)
 
                                                                                             val enterThresholdUs = ((snapEnterPx / secPx) * 1_000_000f).toLong().coerceAtLeast(30_000L)
                                                                                             val exitThresholdUs = ((snapExitPx / secPx) * 1_000_000f).toLong().coerceAtLeast(50_000L)
@@ -1170,7 +1172,7 @@ fun TimelineBarSection(
                                                                                                 enterThresholdUs = enterThresholdUs,
                                                                                                 exitThresholdUs = exitThresholdUs
                                                                                             )
-                                                                                            nextStart = if (snapped != null && snapped in 0L..(fixedEndUs - MIN_LAYER_DURATION_US)) {
+                                                                                            nextStart = if (snapped != null && snapped in 0L..maxLeftStartUs) {
                                                                                                 if (snapped != lastSnapUs) {
                                                                                                     lastSnapUs = snapped
                                                                                                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -1182,11 +1184,12 @@ fun TimelineBarSection(
                                                                                             }
                                                                                             snapGuideTimeUs = nextStart
                                                                                             activeTrimStartUs = nextStart
-                                                                                            activeTrimDurationUs = fixedEndUs - nextStart
+                                                                                            activeTrimDurationUs = (fixedEndUs - nextStart).coerceAtLeast(0L)
                                                                                         }
                                                                                     } finally {
-                                                                                        val finalStart = activeTrimStartUs.coerceIn(0L, fixedEndUs - MIN_LAYER_DURATION_US)
-                                                                                        latestOnSetLayerRange(curLayer.id, finalStart, fixedEndUs - finalStart)
+                                                                                        val maxLeftStartUs = (fixedEndUs - MIN_LAYER_DURATION_US).coerceAtLeast(0L)
+                                                                                        val finalStart = activeTrimStartUs.coerceIn(0L, maxLeftStartUs)
+                                                                                        latestOnSetLayerRange(curLayer.id, finalStart, (fixedEndUs - finalStart).coerceAtLeast(MIN_LAYER_DURATION_US.coerceAtMost(fixedEndUs)))
                                                                                         activeTrimLayerId = null
                                                                                         snapGuideTimeUs = null
                                                                                         latestOnEndLayerDrag()
@@ -1224,7 +1227,7 @@ fun TimelineBarSection(
                                                                             .pointerInput(layer.id) {
                                                                                 awaitEachGesture {
                                                                                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                                                                                    if (down.isConsumed || draggingKfId != null) return@awaitEachGesture
+                                                                                    if (down.isConsumed || draggingKfId != null || draggingLayerId != null || activeTrimLayerId != null) return@awaitEachGesture
                                                                                     val curLayer = latestLayer
                                                                                     if (curLayer.isLocked) return@awaitEachGesture
                                                                                     down.consume()

@@ -25,6 +25,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -196,6 +197,10 @@ fun TickRulerSlider(
     accentColor: Color = S5AccentBlue
 ) {
     val palette = LocalS5Palette.current
+    val latestValue by rememberUpdatedState(value)
+    val latestMinValue by rememberUpdatedState(minValue)
+    val latestMaxValue by rememberUpdatedState(maxValue)
+    val latestOnValueChange by rememberUpdatedState(onValueChange)
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -240,13 +245,16 @@ fun TickRulerSlider(
                 .height(52.dp)
                 .padding(horizontal = 8.dp)
                 .neumorphicRecessed(shape = RoundedCornerShape(14.dp))
-                .pointerInput(minValue, maxValue, value) {
+                .pointerInput(Unit) {
                     detectHorizontalDragGestures { change, dragAmount ->
                         change.consume()
-                        val range = maxValue - minValue
-                        val deltaValue = -(dragAmount / size.width.toFloat()) * range
-                        val next = (value + deltaValue).coerceIn(minValue, maxValue)
-                        onValueChange(next)
+                        val minV = latestMinValue
+                        val maxV = latestMaxValue.coerceAtLeast(minV)
+                        val range = maxV - minV
+                        val widthPx = size.width.toFloat().coerceAtLeast(1f)
+                        val deltaValue = -(dragAmount / widthPx) * range
+                        val next = (latestValue + deltaValue).coerceIn(minV, maxV)
+                        latestOnValueChange(next)
                     }
                 }
         ) {

@@ -522,7 +522,7 @@ private fun TimeRemapTickRow(
                         down.consume()
                         while (true) {
                             val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull() ?: break
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
                             if (!change.pressed) break
                             applyAt(change.position.x)
                             change.consume()
