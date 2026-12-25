@@ -36,7 +36,6 @@ import androidx.compose.material.icons.rounded.FormatColorFill
 import androidx.compose.material.icons.rounded.FormatItalic
 import androidx.compose.material.icons.rounded.FormatUnderlined
 import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Home
@@ -67,7 +66,6 @@ import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.UnfoldMore
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material.icons.rounded.Videocam
@@ -118,13 +116,9 @@ object AppIcons {
     object Home {
         val home: ImageVector = Icons.Rounded.Home
         val settings: ImageVector = Icons.Rounded.Settings
-        val createProject: ImageVector = Icons.Rounded.Add
         val folderOpen: ImageVector = Icons.Rounded.FolderOpen
         val gridView: ImageVector = Icons.Rounded.GridView
         val slideshow: ImageVector = Icons.Rounded.Slideshow
-        val selectMode: ImageVector = Icons.Rounded.CheckCircle
-        val sort: ImageVector = Icons.Rounded.UnfoldMore
-        val videoThumbnail: ImageVector = Icons.Rounded.Videocam
     }
 
     object Editor {
@@ -135,9 +129,6 @@ object AppIcons {
         val forward10: ImageVector = Icons.Rounded.Forward10
         val undo: ImageVector = Icons.AutoMirrored.Rounded.Undo
         val redo: ImageVector = Icons.AutoMirrored.Rounded.Redo
-        val deleteLayer: ImageVector = Icons.Rounded.Delete
-        val fullscreen: ImageVector = Icons.Rounded.Fullscreen
-        val splitter: ImageVector = Icons.Rounded.UnfoldMore
         val layers: ImageVector = Icons.Rounded.Layers
         val aspectRatio: ImageVector = Icons.Rounded.AspectRatio
         val smartphone: ImageVector = Icons.Rounded.Smartphone
@@ -162,14 +153,11 @@ object AppIcons {
         val alignLeft: ImageVector = Icons.AutoMirrored.Rounded.FormatAlignLeft
         val alignCenter: ImageVector = Icons.Rounded.FormatAlignCenter
         val alignRight: ImageVector = Icons.AutoMirrored.Rounded.FormatAlignRight
-        val fillColor: ImageVector = Icons.Rounded.FormatColorFill
-        val colorPicker: ImageVector = Icons.Rounded.Colorize
     }
 
     object DrawingAndMask {
         val brush: ImageVector = Icons.Rounded.Brush
         val ruler: ImageVector = Icons.Rounded.Straighten
-        val invert: ImageVector = Icons.Rounded.InvertColors
         val autoFixOn: ImageVector = Icons.Rounded.AutoFixHigh
         val autoFixOff: ImageVector = Icons.Rounded.AutoFixOff
         val fillColor: ImageVector = Icons.Rounded.FormatColorFill
@@ -181,7 +169,6 @@ object AppIcons {
         val flare: ImageVector = Icons.Rounded.Flare
         val vignette: ImageVector = Icons.Rounded.Vignette
         val invertColors: ImageVector = Icons.Rounded.InvertColors
-        val tune: ImageVector = Icons.Rounded.Tune
     }
 
     object AudioAndSpeed {

@@ -1093,7 +1093,7 @@ fun EditorScreen(
                             BottomToolItem(AppIcons.Media.upload, exportLabel, "tool_export") {
                                 viewModel.showExportSheet(true)
                             }
-                            BottomToolItem(AppIcons.Editor.play, stringResource(R.string.tool_media), "tool_media") {
+                            BottomToolItem(AppIcons.Media.photoLibrary, stringResource(R.string.tool_media), "tool_media") {
                                 viewModel.openOptionPanel(OptionPanelType.MEDIA)
                             }
                             BottomToolItem(AppIcons.AudioAndSpeed.speed, stringResource(R.string.tool_speed), "tool_speed") {

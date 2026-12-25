@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -1555,7 +1556,7 @@ fun TimelineBarSection(
 
         // Left-Rail Row Controls (Eye / Mute) — hidden in focused single-layer mode to keep layer strip clean
         val railScrollOffsetDp = if (isFocusedSingleLayer) 0.dp else with(density) { vScroll.value.toDp() }
-        val railWidth = 60.dp
+        val railWidth = 98.dp
         if (!isFocusedSingleLayer) {
         Box(
             modifier = Modifier
@@ -1592,6 +1593,7 @@ fun TimelineBarSection(
                     if (!isAudioOnlyRow) {
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(width = 28.dp, height = trackHeight)
                                 .clickable {
                                     latestOnPausePlayback()
@@ -1611,6 +1613,7 @@ fun TimelineBarSection(
                     if (isAudioOnlyRow || hasVideoRow) {
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(width = 28.dp, height = trackHeight)
                                 .clickable {
                                     latestOnPausePlayback()
@@ -1736,6 +1739,7 @@ fun TimelineBarSection(
                     // Floating Add / Remove Keyframe Diamond (no boxed background — mirrors left Eye/Volume icons)
                     Box(
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .size(width = 32.dp, height = pillHeight)
                             .clickable {
                                 latestOnPausePlayback()
@@ -1758,6 +1762,7 @@ fun TimelineBarSection(
                     // Floating Keyframe Curve / Graph Easing toggle (no boxed background — mirrors left Eye/Volume icons)
                     Box(
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .size(width = 32.dp, height = pillHeight)
                             .clickable {
                                 latestOnPausePlayback()
