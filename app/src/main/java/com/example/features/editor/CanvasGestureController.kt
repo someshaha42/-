@@ -176,8 +176,9 @@ fun Modifier.continuousCanvasGestureTracking(
                     if (count == 0) {
                         // Clean single tap -> exact inverse-transform hit test to toggle select/deselect
                         // Double-tap specifically on a TEXT layer opens the Text editor immediately.
-                        if (!enteredMultiTouch && !singleSlopExceeded && singleDownCanvasPos != null && cSize.isValid) {
-                            val tapPoint = SelectionService.Point2D(singleDownCanvasPos!!.x, singleDownCanvasPos!!.y)
+                        val tapOffset = singleDownCanvasPos
+                        if (!enteredMultiTouch && !singleSlopExceeded && tapOffset != null && cSize.isValid) {
+                            val tapPoint = SelectionService.Point2D(tapOffset.x, tapOffset.y)
                             val targets = latestVisibleLayers.map { l ->
                                 SelectionService.LayerHitTarget(
                                     id = l.id,

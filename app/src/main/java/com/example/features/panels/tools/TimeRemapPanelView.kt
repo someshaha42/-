@@ -1029,11 +1029,14 @@ private fun InteractiveTimeRemapCurveBox(
                 }
             }
 
-            if (tooltipPos != null && tooltipTxt != null) {
-                val tp = tooltipPos!!
+            val tp = tooltipPos
+            val tTxt = tooltipTxt
+            if (tp != null && tTxt != null) {
                 val bw = 44.dp.toPx()
                 val bh = 18.dp.toPx()
-                val bx = (tp.x - bw * 0.5f).coerceIn(4.dp.toPx(), size.width - bw - 4.dp.toPx())
+                val padX = 4.dp.toPx()
+                val maxBx = (size.width - bw - padX).coerceAtLeast(padX)
+                val bx = (tp.x - bw * 0.5f).coerceIn(padX, maxBx)
                 val by = (tp.y - 12.dp.toPx() - bh).coerceAtLeast(2.dp.toPx())
                 drawRoundRect(SpeedPanelAccentPink, Offset(bx, by), Size(bw, bh), CornerRadius(bh * 0.5f, bh * 0.5f))
                 val tpPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
@@ -1042,7 +1045,7 @@ private fun InteractiveTimeRemapCurveBox(
                     typeface = android.graphics.Typeface.DEFAULT_BOLD
                     textAlign = android.graphics.Paint.Align.CENTER
                 }
-                drawContext.canvas.nativeCanvas.drawText(tooltipTxt!!, bx + bw * 0.5f, by + bh * 0.68f, tpPaint)
+                drawContext.canvas.nativeCanvas.drawText(tTxt, bx + bw * 0.5f, by + bh * 0.68f, tpPaint)
             }
         }
     }

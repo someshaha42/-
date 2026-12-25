@@ -607,7 +607,7 @@ object ProjectMediaExporter {
                     val p = ((i + 1).toFloat() / totalFrames.toFloat()) * progressWeight
                     onProgress(
                         ExportProgressUpdate(
-                            progress = p.coerceIn(0.03f, progressWeight),
+                            progress = p.coerceIn(0.03f, progressWeight.coerceAtLeast(0.03f)),
                             stageLabel = "Encoding video...",
                             detailLabel = "Frame ${i + 1} / $totalFrames · ~${throughputFps} fps · $specSummary",
                             currentFrame = i + 1,
@@ -826,7 +826,8 @@ object ProjectMediaExporter {
             muxer = if (outputFd != null) {
                 MediaMuxer(outputFd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
             } else {
-                MediaMuxer(outputFile!!.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+                val outPath = outputFile?.absolutePath ?: error("Output file missing during mux.")
+                MediaMuxer(outPath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
             }
 
             videoExtractor.selectTrack(vSrcTrack)
@@ -1129,7 +1130,7 @@ private class ProjectFrameRenderer(
     private val fallbackFillPaint = Paint()
     private val reusableBgRect = Rect(0, 0, outW, outH)
     private val reusableDstRect = RectF()
-    private val densityScale = (outW.toFloat() / previewFrameW.toFloat()).coerceIn(0.25f, 8f)
+    private val densityScale = (outW.toFloat() / previewFrameW.toFloat().coerceAtLeast(1f)).coerceIn(0.25f, 8f)
     private val appDensity = context.resources.displayMetrics.density.coerceAtLeast(1f)
     private val cachedBgRefBitmap: Bitmap?
     private var cachedBlurBitmap: Bitmap? = null
@@ -1185,11 +1186,14 @@ private class ProjectFrameRenderer(
                     savedDepth != null ->
                         EmbossLayerSourceLoader.buildDepthRenderKey(layer, savedDepth, "FINAL", projectAspectRatio) to
                             EmbossLayerSourceLoader.buildDepthRenderKey(layer, savedDepth, "PREVIEW", projectAspectRatio)
-                    else ->
-                        EmbossLayerSourceLoader.buildRenderKey(layer, savedEmboss!!, "FINAL", projectAspectRatio) to
+                    savedEmboss != null ->
+                        EmbossLayerSourceLoader.buildRenderKey(layer, savedEmboss, "FINAL", projectAspectRatio) to
                             EmbossLayerSourceLoader.buildRenderKey(layer, savedEmboss, "PREVIEW", projectAspectRatio)
+                    else -> null
                 }
-                val cached = EmbossLayerSourceLoader.getBestCachedRender(keys.first, keys.second)?.first?.bitmap
+                val cached = keys?.let {
+                    EmbossLayerSourceLoader.getBestCachedRender(it.first, it.second)?.first?.bitmap
+                }
                 if (cached != null && !cached.isRecycled) {
                     val safe = ensureSoftwareBitmap(cached)
                     if (safe !== cached) effectOwnedBitmaps.add(safe)

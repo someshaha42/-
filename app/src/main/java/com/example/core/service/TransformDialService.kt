@@ -142,8 +142,9 @@ object TransformDialService {
             var bestCandidate: Float? = null
             var bestDist = Float.MAX_VALUE
 
+            val activeCooldown = cooldownTargetDeg
             for (candidate in candidates) {
-                if (cooldownTargetDeg != null && abs(candidate - cooldownTargetDeg!!) < 1f) continue
+                if (activeCooldown != null && abs(candidate - activeCooldown) < 1f) continue
 
                 val crossed = (prevRaw <= candidate && nextRaw >= candidate) ||
                     (prevRaw >= candidate && nextRaw <= candidate)

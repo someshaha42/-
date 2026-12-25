@@ -793,6 +793,7 @@ object DrawingCanvasEngine {
             val refDim = min(srcW, srcH).coerceAtLeast(64).toFloat()
             // Tile size depends strictly on effect intensity (Smoothing), never on brush diameter (Size)
             val blockSizePx = (refDim * (0.004f + t * 0.056f)).coerceIn(2f, 64f)
+            if (srcW < 2 || srcH < 2) return src
             val cols = (srcW / blockSizePx).roundToInt().coerceIn(2, srcW)
             val rows = (srcH / blockSizePx).roundToInt().coerceIn(2, srcH)
 

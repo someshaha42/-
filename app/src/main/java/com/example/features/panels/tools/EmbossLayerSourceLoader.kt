@@ -404,7 +404,8 @@ object EmbossLayerSourceLoader {
             style.isItalic -> Typeface.ITALIC
             else -> Typeface.NORMAL
         }
-        val textSizePx = (style.fontSizeSp / 36f * (canvasSize * 0.19f)).coerceIn(28f, canvasSize * 0.34f)
+        val maxTextPx = (canvasSize * 0.34f).coerceAtLeast(28f)
+        val textSizePx = (style.fontSizeSp / 36f * (canvasSize * 0.19f)).coerceIn(28f, maxTextPx)
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = style.colorArgb.toInt()
             textSize = textSizePx

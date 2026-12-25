@@ -267,7 +267,8 @@ internal object Media3TransformerExporter {
                             val state = transformer.getProgress(progressHolder)
                             if (state == Transformer.PROGRESS_STATE_AVAILABLE) {
                                 val raw = (progressHolder.progress / 100f).coerceIn(0f, 1f)
-                                val mapped = (0.04f + raw * (progressWeight - 0.04f)).coerceIn(0.04f, progressWeight)
+                                val maxP = progressWeight.coerceAtLeast(0.04f)
+                                val mapped = (0.04f + raw * (maxP - 0.04f)).coerceIn(0.04f, maxP)
                                 onProgress(
                                     ExportProgressUpdate(
                                         progress = mapped,
@@ -281,7 +282,7 @@ internal object Media3TransformerExporter {
                             handler.postDelayed(this, PROGRESS_POLL_INTERVAL_MS)
                         }
                     }
-                    handler.postDelayed(progressRunnable!!, PROGRESS_POLL_INTERVAL_MS)
+                    progressRunnable?.let { handler.postDelayed(it, PROGRESS_POLL_INTERVAL_MS) }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     finished = true

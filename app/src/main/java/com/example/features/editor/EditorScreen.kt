@@ -248,8 +248,11 @@ fun EditorScreen(
                     unifiedEffectsViewModel.updatePreview(src, latestDraftUnified)
                 latestDraftDepth.type != null && latestDraftDepth.isActive ->
                     depthPreviewViewModel.updatePreview(src, latestDraftDepth)
-                latestDraftEmboss.style != null && latestDraftEmboss.isActive ->
-                    embossPreviewViewModel.selectEffectAndPreview(src, latestDraftEmboss.style!!, latestDraftEmboss.depth)
+                latestDraftEmboss.style != null && latestDraftEmboss.isActive -> {
+                    latestDraftEmboss.style?.let { st ->
+                        embossPreviewViewModel.selectEffectAndPreview(src, st, latestDraftEmboss.depth)
+                    }
+                }
             }
         }
     }
@@ -547,33 +550,33 @@ fun EditorScreen(
                                     when {
                                         draftUnified.type != null -> {
                                             val liveFrame = unifiedEffectsUiState.previewFrame
-                                            if (draftUnified.isActive && target != null && EmbossLayerSourceLoader.isRenderable(liveFrame?.bitmap)) {
+                                            if (draftUnified.isActive && target != null && liveFrame != null && EmbossLayerSourceLoader.isRenderable(liveFrame.bitmap)) {
                                                 val previewKey = EmbossLayerSourceLoader.buildUnifiedEffectRenderKey(
                                                     target, draftUnified, "PREVIEW", targetAspect
                                                 )
-                                                EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame!!)
+                                                EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame)
                                             }
                                             viewModel.commitUnifiedEffectAndClose(draftUnified)
                                         }
                                         draftDepth.type != null -> {
                                             val liveFrame = depthUiState.previewFrame
-                                            if (draftDepth.isActive && target != null && EmbossLayerSourceLoader.isRenderable(liveFrame?.bitmap)) {
+                                            if (draftDepth.isActive && target != null && liveFrame != null && EmbossLayerSourceLoader.isRenderable(liveFrame.bitmap)) {
                                                 val previewKey = EmbossLayerSourceLoader.buildDepthRenderKey(
                                                     target, draftDepth, "PREVIEW", targetAspect
                                                 )
-                                                EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame!!)
+                                                EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame)
                                             }
                                             viewModel.commitDepthEffectAndClose(draftDepth)
                                         }
                                         draftEmboss.style != null -> {
                                             val livePreview = embossUiState.previewBitmap
-                                            if (draftEmboss.isActive && target != null && EmbossLayerSourceLoader.isRenderable(livePreview)) {
+                                            if (draftEmboss.isActive && target != null && livePreview != null && EmbossLayerSourceLoader.isRenderable(livePreview)) {
                                                 val previewKey = EmbossLayerSourceLoader.buildRenderKey(
                                                     target, draftEmboss, "PREVIEW", targetAspect
                                                 )
                                                 EmbossLayerSourceLoader.putCachedRender(
                                                     previewKey,
-                                                    com.example.core.depth.processing.RenderedEffectFrame(livePreview!!)
+                                                    com.example.core.depth.processing.RenderedEffectFrame(livePreview)
                                                 )
                                             }
                                             viewModel.commitEffectAndClose(draftEmboss)
@@ -694,33 +697,33 @@ fun EditorScreen(
                                             when {
                                                 draftUnified.type != null -> {
                                                     val liveFrame = unifiedEffectsUiState.previewFrame
-                                                    if (draftUnified.isActive && target != null && EmbossLayerSourceLoader.isRenderable(liveFrame?.bitmap)) {
+                                                    if (draftUnified.isActive && target != null && liveFrame != null && EmbossLayerSourceLoader.isRenderable(liveFrame.bitmap)) {
                                                         val previewKey = EmbossLayerSourceLoader.buildUnifiedEffectRenderKey(
                                                             target, draftUnified, "PREVIEW", targetAspect
                                                         )
-                                                        EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame!!)
+                                                        EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame)
                                                     }
                                                     viewModel.commitUnifiedEffectAndClose(draftUnified)
                                                 }
                                                 draftDepth.type != null -> {
                                                     val liveFrame = depthUiState.previewFrame
-                                                    if (draftDepth.isActive && target != null && EmbossLayerSourceLoader.isRenderable(liveFrame?.bitmap)) {
+                                                    if (draftDepth.isActive && target != null && liveFrame != null && EmbossLayerSourceLoader.isRenderable(liveFrame.bitmap)) {
                                                         val previewKey = EmbossLayerSourceLoader.buildDepthRenderKey(
                                                             target, draftDepth, "PREVIEW", targetAspect
                                                         )
-                                                        EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame!!)
+                                                        EmbossLayerSourceLoader.putCachedRender(previewKey, liveFrame)
                                                     }
                                                     viewModel.commitDepthEffectAndClose(draftDepth)
                                                 }
                                                 draftEmboss.style != null -> {
                                                     val livePreview = embossUiState.previewBitmap
-                                                    if (draftEmboss.isActive && target != null && EmbossLayerSourceLoader.isRenderable(livePreview)) {
+                                                    if (draftEmboss.isActive && target != null && livePreview != null && EmbossLayerSourceLoader.isRenderable(livePreview)) {
                                                         val previewKey = EmbossLayerSourceLoader.buildRenderKey(
                                                             target, draftEmboss, "PREVIEW", targetAspect
                                                         )
                                                         EmbossLayerSourceLoader.putCachedRender(
                                                             previewKey,
-                                                            com.example.core.depth.processing.RenderedEffectFrame(livePreview!!)
+                                                            com.example.core.depth.processing.RenderedEffectFrame(livePreview)
                                                         )
                                                     }
                                                     viewModel.commitEffectAndClose(draftEmboss)

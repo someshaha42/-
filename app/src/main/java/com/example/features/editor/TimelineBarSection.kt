@@ -1337,14 +1337,15 @@ fun TimelineBarSection(
                                                             keyframes.forEach { kf ->
                                                                 key(kf.id) {
                                                                     val isDraggingThisKf = draggingKfId == kf.id && draggingKfLayerId == layer.id
-                                                                    val displayTimestampUs = if (isDraggingThisKf && draggingKfTimeUs != null) {
-                                                                        draggingKfTimeUs!!
+                                                                    val dragTimeUs = draggingKfTimeUs
+                                                                    val displayTimestampUs = if (isDraggingThisKf && dragTimeUs != null) {
+                                                                        dragTimeUs
                                                                     } else {
                                                                         (kf.timestampUs + liveClipDragDeltaUs).coerceAtLeast(0L)
                                                                     }
                                                                     val isInsideClip = isDraggingThisKf || (displayTimestampUs >= effectiveStartUs - 2_000L && displayTimestampUs <= clipEndUs + 2_000L)
                                                                     if (isInsideClip) {
-                                                                        val relUs = (displayTimestampUs - effectiveStartUs).coerceIn(0L, effectiveDurationUs)
+                                                                        val relUs = (displayTimestampUs - effectiveStartUs).coerceIn(0L, effectiveDurationUs.coerceAtLeast(0L))
                                                                         val kfOffsetDp = ((relUs / 1_000_000f) * pxPerSec).dp
                                                                         val isActiveAtPlayhead = abs(displayTimestampUs - currentTimeUs) <= kfTouchToleranceUs
                                                                         val kfW = if (isActiveAtPlayhead) TimelineTrackingService.KEYFRAME_ACTIVE_WIDTH_DP.dp else TimelineTrackingService.KEYFRAME_INACTIVE_WIDTH_DP.dp
@@ -1669,8 +1670,9 @@ fun TimelineBarSection(
                     val kfs = project.keyframeTracks[layer.id]?.keyframes.orEmpty()
                     kfs.forEach { activeKf ->
                         val isDraggingActive = draggingKfId == activeKf.id && draggingKfLayerId == layer.id
-                        val activeTimestampUs = if (isDraggingActive && draggingKfTimeUs != null) {
-                            draggingKfTimeUs!!
+                        val activeDragTimeUs = draggingKfTimeUs
+                        val activeTimestampUs = if (isDraggingActive && activeDragTimeUs != null) {
+                            activeDragTimeUs
                         } else {
                             (activeKf.timestampUs + clipDragDeltaUs).coerceAtLeast(0L)
                         }

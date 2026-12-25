@@ -575,16 +575,14 @@ fun ClipSpeedGraphView(
                     )
                 }
 
-                // Floating pink readout callout above active dragged diamond node
-                if (tooltipPos != null && tooltipText != null) {
-                    val tp = tooltipPos!!
-                    val txt = tooltipText!!
+                val tp = tooltipPos
+                val txt = tooltipText
+                if (tp != null && txt != null) {
                     val bubbleW = 54.dp.toPx()
                     val bubbleH = 22.dp.toPx()
-                    val bx = (tp.x - bubbleW * 0.5f).coerceIn(
-                        4.dp.toPx(),
-                        size.width - bubbleW - 4.dp.toPx()
-                    )
+                    val padX = 4.dp.toPx()
+                    val maxBx = (size.width - bubbleW - padX).coerceAtLeast(padX)
+                    val bx = (tp.x - bubbleW * 0.5f).coerceIn(padX, maxBx)
                     val by = (tp.y - 14.dp.toPx() - bubbleH - 4.dp.toPx()).coerceAtLeast(3.dp.toPx())
 
                     drawRoundRect(
@@ -593,7 +591,9 @@ fun ClipSpeedGraphView(
                         size = Size(bubbleW, bubbleH),
                         cornerRadius = CornerRadius(bubbleH * 0.5f, bubbleH * 0.5f)
                     )
-                    val ptrX = tp.x.coerceIn(bx + 10.dp.toPx(), bx + bubbleW - 10.dp.toPx())
+                    val ptrMinX = bx + 10.dp.toPx()
+                    val ptrMaxX = (bx + bubbleW - 10.dp.toPx()).coerceAtLeast(ptrMinX)
+                    val ptrX = tp.x.coerceIn(ptrMinX, ptrMaxX)
                     val pointerPath = Path().apply {
                         moveTo(ptrX - 4.5.dp.toPx(), by + bubbleH - 1f)
                         lineTo(ptrX + 4.5.dp.toPx(), by + bubbleH - 1f)

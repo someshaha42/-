@@ -736,13 +736,20 @@ private fun formatPitchReadout(pitch: Float): String {
 }
 
 internal fun valueToRulerPosition(value: Float, stops: FloatArray): Float {
-    val v = value.coerceIn(stops.first(), stops.last())
+    if (stops.size < 2) return 0f
+    val first = stops.first()
+    val last = stops.last()
+    val minStop = minOf(first, last)
+    val maxStop = maxOf(first, last)
+    val safeValue = if (value.isFinite()) value else minStop
+    val v = safeValue.coerceIn(minStop, maxStop)
     val maxIdx = stops.lastIndex
     for (i in 0 until maxIdx) {
         val a = stops[i]
         val b = stops[i + 1]
         if (v <= b) {
-            val local = ((v - a) / (b - a)).coerceIn(0f, 1f)
+            val span = b - a
+            val local = if (span > 1e-6f) ((v - a) / span).coerceIn(0f, 1f) else 0f
             return i + local
         }
     }
@@ -750,8 +757,11 @@ internal fun valueToRulerPosition(value: Float, stops: FloatArray): Float {
 }
 
 internal fun rulerPositionToValue(position: Float, stops: FloatArray): Float {
+    if (stops.isEmpty()) return 1f
+    if (stops.size == 1) return stops[0]
     val maxIdx = stops.lastIndex
-    val clamped = position.coerceIn(0f, maxIdx.toFloat())
+    val safePos = if (position.isFinite()) position else 0f
+    val clamped = safePos.coerceIn(0f, maxIdx.toFloat())
     val idx = clamped.toInt().coerceIn(0, maxIdx - 1)
     val local = (clamped - idx).coerceIn(0f, 1f)
     return stops[idx] + (stops[idx + 1] - stops[idx]) * local

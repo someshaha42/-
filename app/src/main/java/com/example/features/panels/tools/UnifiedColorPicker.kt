@@ -834,7 +834,8 @@ private fun WheelAndTriangleColorCanvas(
     // 0 = none, 1 = hue ring, 2 = inner SV triangle
     var dragTarget by remember { mutableIntStateOf(0) }
 
-    val hueKey = hue.roundToInt() % 360
+    val safeHue = if (hue.isFinite()) hue else 0f
+    val hueKey = ((safeHue.roundToInt() % 360) + 360) % 360
     val triImageBitmap = remember(hueKey) {
         buildSvTriangleBitmap(hueKey.toFloat(), sizePx = 180).asImageBitmap()
     }
@@ -1018,6 +1019,9 @@ private fun buildSvTriangleBitmap(hueDeg: Float, sizePx: Int): Bitmap {
     val vHy = (h - 1).toFloat()
 
     val denom = (vBy - vHy) * (vWx - vHx) + (vHx - vBx) * (vWy - vHy)
+    if (abs(denom) < 1e-5f) {
+        return Bitmap.createBitmap(w.coerceAtLeast(1), h.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+    }
     val pixels = IntArray(w * h)
 
     for (y in 0 until h) {
