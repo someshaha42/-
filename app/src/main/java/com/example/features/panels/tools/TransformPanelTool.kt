@@ -751,7 +751,7 @@ private fun ScaleRulerScrubber(
         var index = 0
         while (x < w) {
             val isMajor = ((index + (scrollOffsetPx / spacing).toInt()) % 5 == 0)
-            val tickColor = if (isMajor) Color(0x88FFFFFF) else Color(0x38FFFFFF)
+            val tickColor = if (isMajor) com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f) else com.example.ui.theme.S5SoftWhite.copy(alpha = 0.28f)
             val distFromCenter = kotlin.math.abs(x - cx) / (w * 0.5f).coerceAtLeast(1f)
             val fade = (1f - distFromCenter * 0.72f).coerceIn(0.18f, 1f)
             drawLine(

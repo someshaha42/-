@@ -178,8 +178,7 @@ internal fun DrawingSliderRow(
                 .width(42.dp)
                 .height(26.dp)
                 .clip(RoundedCornerShape(6.dp))
-                .background(DrawRailBg)
-                .border(1.dp, DrawAccent.copy(alpha = 0.8f), RoundedCornerShape(6.dp)),
+                .background(com.example.ui.theme.S5AccentBlueSurface),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -627,7 +626,6 @@ internal fun DrawingScaleAndStabilizerView(
                         .minimumInteractiveComponentSize()
                         .clip(RoundedCornerShape(6.dp))
                         .background(DrawControlBg)
-                        .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
                         .clickable(onClick = onResetRuler)
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                         .testTag("drawing_ruler_reset"),
@@ -650,7 +648,7 @@ internal fun DrawingScaleAndStabilizerView(
             )
         }
 
-        HorizontalDivider(color = Color.White.copy(alpha = 0.10f), thickness = 1.dp)
+        HorizontalDivider(color = com.example.ui.theme.S5NavyDivider, thickness = 1.dp)
 
         // Section 2: Stabilizer — Real Time ONLY (Constant + Fast Strokes)
         Row(
@@ -753,8 +751,7 @@ private fun StabilizerSliderRow(
                     .minimumInteractiveComponentSize()
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(DrawRailBg)
-                    .border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
+                    .background(com.example.ui.theme.S5NavyRecessed)
                     .clickable(enabled = clamped > 0) { onValueChange((clamped - 5).coerceAtLeast(0)) }
                     .semantics { contentDescription = "Decrease $label" }
                     .testTag("${testTag}_minus"),
@@ -820,8 +817,7 @@ private fun StabilizerSliderRow(
                     .minimumInteractiveComponentSize()
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(DrawRailBg)
-                    .border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
+                    .background(com.example.ui.theme.S5NavyRecessed)
                     .clickable(enabled = clamped < 100) { onValueChange((clamped + 5).coerceAtMost(100)) }
                     .semantics { contentDescription = "Increase $label" }
                     .testTag("${testTag}_plus"),

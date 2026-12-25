@@ -141,8 +141,8 @@ fun ProjectCardItem(
                 Icon(
                     imageVector = AppIcons.Editor.smartphone,
                     contentDescription = null,
-                    tint = palette.accentBlueBright,
-                    modifier = Modifier.size(14.dp)
+                    tint = palette.accentBlue,
+                    modifier = Modifier.size(15.dp)
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(
@@ -164,28 +164,17 @@ fun ProjectCardItem(
         } else {
             Box {
                 IconButton(onClick = { showMenu = true }) {
-                    Box(
-                        modifier = Modifier
-                            .size(34.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(palette.cardElevated.copy(alpha = 0.72f))
-                            .border(1.dp, palette.glassBorderBrush, RoundedCornerShape(11.dp)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = AppIcons.Common.more,
-                            contentDescription = "Project options",
-                            tint = palette.textPrimary,
-                            modifier = Modifier.size(19.dp)
-                        )
-                    }
+                    Icon(
+                        imageVector = AppIcons.Common.more,
+                        contentDescription = "Project options",
+                        tint = palette.textPrimary,
+                        modifier = Modifier.size(24.dp)
+                    )
                 }
                 DropdownMenu(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },
-                    modifier = Modifier
-                        .background(palette.cardSurface)
-                        .border(1.dp, palette.glassBorderBrush, RoundedCornerShape(12.dp))
+                    modifier = Modifier.background(palette.cardSurface)
                 ) {
                     DropdownMenuItem(
                         text = { Text("Rename", color = palette.textPrimary, fontFamily = InterFont) },

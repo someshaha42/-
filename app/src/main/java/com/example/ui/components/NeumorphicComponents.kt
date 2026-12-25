@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -19,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -27,10 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -43,107 +40,53 @@ import com.example.ui.theme.InterFont
 import com.example.ui.theme.LocalS5Palette
 
 /**
- * Reusable Modern Dark Neumorphic + Glassmorphic raised surface modifier.
- * Combines subtle outer shadow, translucent dark-navy gradient fill, and specular top rim border.
+ * Clean flat solid/translucent surface modifier — zero heavy dark shadows, gradients, or borders.
  */
 fun Modifier.neumorphicSurface(
-    shape: Shape = RoundedCornerShape(18.dp),
-    elevation: Dp = 6.dp,
+    shape: Shape = RoundedCornerShape(14.dp),
+    @Suppress("UNUSED_PARAMETER") elevation: Dp = 0.dp,
     selected: Boolean = false,
     alpha: Float = 1f
 ): Modifier = composed {
     val palette = LocalS5Palette.current
-    val fillBrush = if (selected) {
-        Brush.verticalGradient(
-            listOf(
-                palette.accentBlueSurface.copy(alpha = 0.96f * alpha),
-                Color(0xFF172848).copy(alpha = 0.96f * alpha)
-            )
-        )
+    val fillColor = if (selected) {
+        palette.accentBlueSurface.copy(alpha = alpha)
     } else {
-        Brush.verticalGradient(
-            listOf(
-                Color(0xFF26334D).copy(alpha = 0.92f * alpha),
-                palette.cardSurface.copy(alpha = 0.92f * alpha),
-                Color(0xFF192338).copy(alpha = 0.94f * alpha)
-            )
-        )
+        palette.cardSurface.copy(alpha = alpha)
     }
-    val rimBrush = if (selected) palette.activeBorderBrush else palette.glassBorderBrush
-    val borderWidth = if (selected) 1.3.dp else 1.dp
-
     this
-        .shadow(
-            elevation = elevation,
-            shape = shape,
-            ambientColor = if (selected) palette.accentBlueGlow else Color(0xAA050A14),
-            spotColor = if (selected) palette.accentBlueGlow else Color(0xCC040812)
-        )
         .clip(shape)
-        .background(fillBrush)
-        .border(borderWidth, rimBrush, shape)
+        .background(fillColor)
 }
 
 /**
- * Reusable recessed inset well (segmented bar containers, slider grooves, dark inputs).
+ * Soft flat neutral inset fill — borderless to avoid nested box clutter.
  */
 fun Modifier.neumorphicRecessed(
-    shape: Shape = RoundedCornerShape(14.dp),
-    showBorder: Boolean = true
-): Modifier = composed {
-    val palette = LocalS5Palette.current
-    val base = this
-        .clip(shape)
-        .background(palette.recessedBrush)
-    if (showBorder) {
-        base.border(
-            width = 1.dp,
-            brush = Brush.verticalGradient(
-                listOf(
-                    Color.Black.copy(alpha = 0.40f),
-                    palette.divider.copy(alpha = 0.65f),
-                    Color.White.copy(alpha = 0.06f)
-                )
-            ),
-            shape = shape
-        )
-    } else {
-        base
-    }
-}
-
-/**
- * Luminous Primary Blue Accent gradient surface with subtle top rim sheen & ambient blue glow.
- */
-fun Modifier.neumorphicAccentSurface(
-    shape: Shape = RoundedCornerShape(14.dp),
-    elevation: Dp = 8.dp
+    shape: Shape = RoundedCornerShape(10.dp),
+    @Suppress("UNUSED_PARAMETER") showBorder: Boolean = false
 ): Modifier = composed {
     val palette = LocalS5Palette.current
     this
-        .shadow(
-            elevation = elevation,
-            shape = shape,
-            ambientColor = palette.accentBlueGlow,
-            spotColor = palette.accentBlue.copy(alpha = 0.55f)
-        )
         .clip(shape)
-        .background(palette.accentBrush)
-        .border(
-            width = 1.dp,
-            brush = Brush.verticalGradient(
-                listOf(
-                    Color.White.copy(alpha = 0.34f),
-                    palette.accentBlue.copy(alpha = 0.20f),
-                    Color.Black.copy(alpha = 0.16f)
-                )
-            ),
-            shape = shape
-        )
+        .background(palette.cardRecessed)
 }
 
 /**
- * Smooth micro-interaction spring scale on press (subtle, crisp, zero wobble).
+ * Clean flat solid accent fill — zero harsh drop shadows, gradients, or glowing rims.
+ */
+fun Modifier.neumorphicAccentSurface(
+    shape: Shape = RoundedCornerShape(12.dp),
+    @Suppress("UNUSED_PARAMETER") elevation: Dp = 0.dp
+): Modifier = composed {
+    val palette = LocalS5Palette.current
+    this
+        .clip(shape)
+        .background(palette.accentBlue)
+}
+
+/**
+ * Subtle crisp press scale micro-interaction.
  */
 fun Modifier.neumorphicPressScale(
     interactionSource: MutableInteractionSource,
@@ -156,7 +99,7 @@ fun Modifier.neumorphicPressScale(
             dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessHigh
         ),
-        label = "neumorphic_press_scale"
+        label = "clean_press_scale"
     )
     this.graphicsLayer {
         scaleX = scale
@@ -165,52 +108,24 @@ fun Modifier.neumorphicPressScale(
 }
 
 /**
- * Subtle ambient radial navy glow painted behind full screens to echo the reference depth.
+ * Flat solid bright clean screen background — zero dark radial glow blobs or gradients.
  */
 fun Modifier.navyAmbientBackdrop(): Modifier = composed {
     val palette = LocalS5Palette.current
-    this
-        .background(palette.backgroundBrush)
-        .drawBehind {
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        palette.accentBlue.copy(alpha = 0.10f),
-                        Color.Transparent
-                    ),
-                    center = Offset(size.width * 0.5f, size.height * 0.08f),
-                    radius = size.maxDimension * 0.58f
-                ),
-                radius = size.maxDimension * 0.58f,
-                center = Offset(size.width * 0.5f, size.height * 0.08f)
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        Color(0xFF22355B).copy(alpha = 0.22f),
-                        Color.Transparent
-                    ),
-                    center = Offset(size.width * 0.85f, size.height * 0.88f),
-                    radius = size.maxDimension * 0.45f
-                ),
-                radius = size.maxDimension * 0.45f,
-                center = Offset(size.width * 0.85f, size.height * 0.88f)
-            )
-        }
+    this.background(palette.bgTop)
 }
 
 /**
- * Signature rounded icon container matching the reference Tools / FrameScope icon language:
- * - Active: luminous Primary Blue gradient square with soft blue glow and white icon.
- * - Inactive: dark recessed navy glass square with subtle top highlight and muted icon.
+ * Open borderless icon (no enclosing square/circle box!).
+ * Active state shows a soft translucent wash behind a crisp accent icon.
  */
 @Composable
 fun NeumorphicIconTile(
     icon: ImageVector,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    size: Dp = 38.dp,
-    iconSize: Dp = 20.dp,
+    size: Dp = 40.dp,
+    iconSize: Dp = 24.dp,
     cornerRadius: Dp = 12.dp,
     isActive: Boolean = false,
     isCircle: Boolean = false,
@@ -219,30 +134,15 @@ fun NeumorphicIconTile(
     val palette = LocalS5Palette.current
     val shape = if (isCircle) CircleShape else RoundedCornerShape(cornerRadius)
     val iconTint by animateColorAsState(
-        targetValue = tintOverride ?: if (isActive) palette.onPrimaryAction else palette.textSecondary,
-        animationSpec = tween(180),
-        label = "neumorphic_icon_tint"
+        targetValue = tintOverride ?: if (isActive) palette.accentBlue else palette.textPrimary,
+        animationSpec = tween(160),
+        label = "clean_icon_tint"
     )
     Box(
         modifier = modifier
             .size(size)
-            .then(
-                if (isActive) {
-                    Modifier.neumorphicAccentSurface(shape = shape, elevation = 5.dp)
-                } else {
-                    Modifier
-                        .clip(shape)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    Color(0xFF24314A),
-                                    Color(0xFF192338)
-                                )
-                            )
-                        )
-                        .border(1.dp, palette.glassBorderBrush, shape)
-                }
-            ),
+            .clip(shape)
+            .background(if (isActive) palette.accentBlueSurface else Color.Transparent),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -255,7 +155,7 @@ fun NeumorphicIconTile(
 }
 
 /**
- * Compact status pill badge (e.g., "Supported", "H.264", "Exporting") matching reference pills.
+ * Open flat status label with soft translucent wash (no 4-sided pill border).
  */
 @Composable
 fun NeumorphicStatusPill(
@@ -271,26 +171,19 @@ fun NeumorphicStatusPill(
         isSuccess -> palette.successGreenSurface
         isDanger -> palette.dangerRedSurface
         isAccent -> palette.accentBlueSurface
-        else -> palette.cardElevated
-    }
-    val borderColor = when {
-        isSuccess -> palette.successGreen.copy(alpha = 0.65f)
-        isDanger -> palette.dangerRed.copy(alpha = 0.65f)
-        isAccent -> palette.accentBlue.copy(alpha = 0.65f)
-        else -> palette.borderSubtle
+        else -> Color.Transparent
     }
     val fgColor = when {
-        isSuccess -> Color(0xFF4ADE80)
-        isDanger -> Color(0xFFFF8692)
-        isAccent -> palette.accentBlueBright
+        isSuccess -> palette.successGreen
+        isDanger -> palette.dangerRed
+        isAccent -> palette.accentBlue
         else -> palette.textSecondary
     }
     Row(
         modifier = modifier
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
             .background(bgColor)
-            .border(1.dp, borderColor, CircleShape)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -299,7 +192,7 @@ fun NeumorphicStatusPill(
                 imageVector = icon,
                 contentDescription = null,
                 tint = fgColor,
-                modifier = Modifier.size(13.dp)
+                modifier = Modifier.size(14.dp)
             )
         }
         Text(
@@ -307,14 +200,14 @@ fun NeumorphicStatusPill(
             color = fgColor,
             fontFamily = InterFont,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             maxLines = 1
         )
     }
 }
 
 /**
- * Soft glowing horizontal progress track for export banners & status readouts.
+ * Clean flat horizontal progress track (zero border, solid fill).
  */
 @Composable
 fun NeumorphicProgressBar(
@@ -327,15 +220,12 @@ fun NeumorphicProgressBar(
     Box(
         modifier = modifier
             .clip(CircleShape)
-            .neumorphicRecessed(shape = CircleShape, showBorder = true)
-            .padding(1.dp)
+            .background(palette.cardRecessed)
             .drawBehind {
                 val fillW = (size.width * clamped).coerceAtLeast(0f)
                 if (fillW > 0f) {
                     drawRoundRect(
-                        brush = Brush.horizontalGradient(
-                            listOf(palette.accentBlueDeep, palette.accentBlue, palette.accentBlueBright)
-                        ),
+                        color = palette.accentBlue,
                         size = size.copy(width = fillW),
                         cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
                     )
@@ -346,7 +236,7 @@ fun NeumorphicProgressBar(
 }
 
 /**
- * Clean clickable glass pill icon button preserving 48.dp interactive touch target.
+ * Open, borderless icon button with full 48.dp touch target and clean larger icon.
  */
 @Composable
 fun NeumorphicIconCircleButton(
@@ -355,29 +245,29 @@ fun NeumorphicIconCircleButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isActive: Boolean = false,
-    visualSize: Dp = 36.dp,
-    iconSize: Dp = 19.dp
+    visualSize: Dp = 40.dp,
+    iconSize: Dp = 24.dp
 ) {
+    val palette = LocalS5Palette.current
     val interactionSource = remember { MutableInteractionSource() }
+    val resolvedIconSize = iconSize.coerceAtLeast(22.dp)
     Box(
         modifier = modifier
             .size(48.dp)
-            .neumorphicPressScale(interactionSource)
             .clip(CircleShape)
+            .background(if (isActive) palette.accentBlueSurface else Color.Transparent)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = ripple(bounded = true, radius = 24.dp),
                 onClick = onClick
             ),
         contentAlignment = Alignment.Center
     ) {
-        NeumorphicIconTile(
-            icon = icon,
+        Icon(
+            imageVector = icon,
             contentDescription = contentDescription,
-            size = visualSize,
-            iconSize = iconSize,
-            isActive = isActive,
-            isCircle = true
+            tint = if (isActive) palette.accentBlue else palette.textPrimary,
+            modifier = Modifier.size(resolvedIconSize)
         )
     }
 }

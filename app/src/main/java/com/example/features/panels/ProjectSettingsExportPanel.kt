@@ -185,7 +185,7 @@ fun ProjectSettingsExportPanel(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(ScreenBgTop, ScreenBgBottom)))
+            .background(ScreenBgTop)
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .imePadding()
@@ -406,9 +406,8 @@ private fun SettingsAndExportSetupContent(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(SectionCardBg)
-                        .border(1.dp, CardBorder.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -498,9 +497,8 @@ private fun SettingsAndExportSetupContent(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(SectionCardBg)
-                        .border(1.dp, CardBorder.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -627,9 +625,8 @@ private fun SettingsAndExportSetupContent(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(14.dp))
                             .background(SectionCardBg)
-                            .border(1.dp, CardBorder.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
                     ) {
                         // 1. Resolution (Fixed: 720p)
                         SpecRow(

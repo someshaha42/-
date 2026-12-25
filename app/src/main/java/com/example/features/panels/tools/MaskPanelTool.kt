@@ -100,7 +100,7 @@ fun MaskPanelBody(
                     .semantics { contentDescription = if (mask.inverted) "Un-invert mask" else "Invert mask" }
             ) {
                 InvertSplitIcon(
-                    tint = if (mask.inverted && canAdjustActive) Color.White else Color(0xFFD1D5DB),
+                    tint = if (mask.inverted && canAdjustActive) com.example.ui.theme.S5AccentBlue else com.example.ui.theme.S5SoftWhite,
                     highlighted = mask.inverted && canAdjustActive,
                     modifier = Modifier.size(26.dp)
                 )
@@ -112,7 +112,7 @@ fun MaskPanelBody(
             ) {
                 Text(
                     text = "Mask",
-                    color = Color.White,
+                    color = com.example.ui.theme.S5SoftWhite,
                     fontFamily = InterFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
@@ -192,12 +192,12 @@ fun MaskPanelBody(
                 val isSelected = mask.shape == shape
                 val isCommittedInStack = shape != LayerMaskShape.NONE && mask.isShapeCommitted(shape)
                 val iconTint = when {
-                    isSelected -> Color.White
-                    isCommittedInStack -> Color(0xFFD1D5DB)
+                    isSelected -> com.example.ui.theme.S5AccentBlue
+                    isCommittedInStack -> com.example.ui.theme.S5SoftWhite
                     else -> MaskIconInactive
                 }
                 val labelColor = when {
-                    isSelected -> Color.White
+                    isSelected -> com.example.ui.theme.S5AccentBlue
                     isCommittedInStack -> MaskAccentGreen
                     else -> MaskIconInactive
                 }

@@ -460,15 +460,8 @@ fun EditorScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(48.dp)
-                                .background(
-                                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                                        listOf(
-                                            androidx.compose.ui.graphics.Color(0xFF1A253C),
-                                            palette.barSurface
-                                        )
-                                    )
-                                )
+                                .height(50.dp)
+                                .background(palette.barSurface)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -504,13 +497,6 @@ fun EditorScreen(
                                 )
                             }
 
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.TopCenter)
-                                    .fillMaxWidth()
-                                    .height(1.dp)
-                                    .background(palette.glassHighlight)
-                            )
                             Box(
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
@@ -1026,17 +1012,7 @@ fun EditorScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(
-                            androidx.compose.ui.graphics.Brush.horizontalGradient(
-                                listOf(
-                                    androidx.compose.ui.graphics.Color.Transparent,
-                                    palette.glassHighlight,
-                                    palette.accentBlue.copy(alpha = 0.25f),
-                                    palette.glassHighlight,
-                                    androidx.compose.ui.graphics.Color.Transparent
-                                )
-                            )
-                        )
+                        .background(palette.divider)
                 )
                 // Minimal 2-dot page indicator for horizontal swipe discovery
                 Row(
@@ -1063,7 +1039,7 @@ fun EditorScreen(
                     state = toolbarPagerState,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
+                        .height(60.dp)
                         .pointerInput(state.playback.isPlaying) {
                             if (!state.playback.isPlaying) return@pointerInput
                             awaitEachGesture {

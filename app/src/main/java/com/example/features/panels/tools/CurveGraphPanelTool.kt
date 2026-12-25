@@ -82,7 +82,7 @@ private fun boxFracYToProgress(fracY: Double): Double = when {
 
 private val ValueGraphOuterBg = com.example.ui.theme.S5NavyBg
 private val ValueGraphCardBg = com.example.ui.theme.S5NavySurface
-private val ValueGraphGridLine = Color(0x1CFFFFFF)
+private val ValueGraphGridLine = Color(0x1C181D27)
 private val ValueGraphRed = com.example.ui.theme.S5AccentBlue
 private val ValueGraphWhite = com.example.ui.theme.S5SoftWhite
 
@@ -722,18 +722,18 @@ fun CurveGraphPanelBody(
                     val thumbRadius = if (isSliderActive) 10.dp.toPx() else 8.6.dp.toPx()
                     if (isSliderActive) {
                         drawCircle(
-                            color = Color.White.copy(alpha = 0.26f),
+                            color = ValueGraphRed.copy(alpha = 0.22f),
                             radius = 18.dp.toPx(),
                             center = sliderThumbCenter
                         )
                     }
                     drawCircle(
-                        color = Color(0xBB0D1017),
+                        color = Color.White,
                         radius = thumbRadius + 1.8.dp.toPx(),
                         center = sliderThumbCenter
                     )
                     drawCircle(
-                        color = Color.White,
+                        color = ValueGraphWhite,
                         radius = thumbRadius,
                         center = sliderThumbCenter
                     )
@@ -760,13 +760,12 @@ fun CurveGraphPanelBody(
                         .align(Alignment.TopEnd)
                         .padding(end = 30.dp, top = 26.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xBB141820))
-                        .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                        .background(com.example.ui.theme.S5NavyRecessed)
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
                     Text(
                         text = "Add 2+ keyframes",
-                        color = ValueGraphWhite.copy(alpha = 0.85f),
+                        color = ValueGraphWhite.copy(alpha = 0.80f),
                         fontFamily = InterFont,
                         fontWeight = FontWeight.Medium,
                         fontSize = 10.sp
@@ -858,17 +857,16 @@ private fun GraphStyleTabButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val accentColor = if (isSelected) ValueGraphRed else ValueGraphWhite
-    val borderWidth = if (isSelected) 2.2.dp else 1.8.dp
+    val accentColor = if (isSelected) ValueGraphRed else ValueGraphWhite.copy(alpha = 0.65f)
+    val bgColor = if (isSelected) com.example.ui.theme.S5AccentBlueSurface else Color.Transparent
 
     Box(
         modifier = modifier
             .minimumInteractiveComponentSize()
             .width(52.dp)
             .heightIn(min = 46.dp, max = 46.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF181C24))
-            .border(borderWidth, accentColor, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(10.dp))
+            .background(bgColor)
             .semantics {
                 contentDescription = "${tab.label} graph style"
                 selected = isSelected

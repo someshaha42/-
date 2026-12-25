@@ -467,19 +467,19 @@ fun ClipSpeedGraphView(
                     }
                 }
 
-                // Vertical white playhead line spanning the entire graph height
+                // Vertical playhead line spanning the entire graph height
                 val phX = padLeft + playheadX.coerceIn(0f, 1f) * w
                 drawLine(
-                    color = Color.White.copy(alpha = 0.85f),
+                    color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
                     start = Offset(phX, 0f),
                     end = Offset(phX, size.height),
-                    strokeWidth = 1.3.dp.toPx()
+                    strokeWidth = 1.4.dp.toPx()
                 )
 
-                // Smooth crisp white curve stroke
+                // Smooth crisp curve stroke
                 drawPath(
                     path = curvePath,
-                    color = Color.White,
+                    color = com.example.ui.theme.S5SoftWhite,
                     style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
 
@@ -495,7 +495,7 @@ fun ClipSpeedGraphView(
                         val hx = px + pt.inTangentDx * w
                         val hy = py - pt.inTangentDy * h
                         drawLine(
-                            color = Color.White.copy(alpha = 0.8f),
+                            color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
                             start = Offset(px, py),
                             end = Offset(hx, hy),
                             strokeWidth = 1.3.dp.toPx(),
@@ -518,7 +518,7 @@ fun ClipSpeedGraphView(
                         val hx = px + pt.outTangentDx * w
                         val hy = py - pt.outTangentDy * h
                         drawLine(
-                            color = Color.White.copy(alpha = 0.8f),
+                            color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
                             start = Offset(px, py),
                             end = Offset(hx, hy),
                             strokeWidth = 1.3.dp.toPx(),
@@ -570,8 +570,8 @@ fun ClipSpeedGraphView(
                         center = Offset(px, py),
                         halfSize = dRadius,
                         fillColor = if (isSelected) SpeedPanelAccentPink else Color.White,
-                        strokeColor = if (isSelected) Color.White else SpeedPanelBg,
-                        strokeWidthPx = if (isSelected) 2.dp.toPx() else 1.2.dp.toPx()
+                        strokeColor = if (isSelected) Color.White else com.example.ui.theme.S5SoftWhite,
+                        strokeWidthPx = if (isSelected) 2.dp.toPx() else 1.5.dp.toPx()
                     )
                 }
 
@@ -734,15 +734,15 @@ fun ClipSpeedGraphView(
                                     center = Offset(px, py),
                                     halfSize = if (isEndpoint) 2.2.dp.toPx() else 1.9.dp.toPx(),
                                     fillColor = if (isSelected || !isEndpoint) SpeedPanelAccentPink else Color.White,
-                                    strokeColor = SpeedPanelBg,
-                                    strokeWidthPx = 0.5.dp.toPx()
+                                    strokeColor = com.example.ui.theme.S5SoftWhite,
+                                    strokeWidthPx = 0.7.dp.toPx()
                                 )
                             }
                         }
                     }
                     Text(
                         text = preset.label,
-                        color = if (isSelected) Color.White else SpeedPanelTextMuted,
+                        color = if (isSelected) SpeedPanelAccentPink else SpeedPanelTextMuted,
                         fontFamily = InterFont,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         fontSize = 10.sp,

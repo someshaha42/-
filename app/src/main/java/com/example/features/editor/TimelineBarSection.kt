@@ -1468,21 +1468,16 @@ fun TimelineBarSection(
                     .offset(y = rulerToTracksGap)
                     .height(trackHeight)
                     .zIndex(26f)
-                    .background(
-                        Brush.horizontalGradient(
-                            0.0f to S5TimelineBg.copy(alpha = 0.94f),
-                            0.76f to S5TimelineBg.copy(alpha = 0.86f),
-                            1.0f to Color.Transparent
-                        )
-                    )
-                    .padding(start = 4.dp, end = 12.dp),
+                    .background(S5TimelineBg.copy(alpha = 0.92f))
+                    .padding(start = 6.dp, end = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Start
             ) {
                 // Close / Cancel without saving (keeps unsaved draft for next open)
                 Box(
                     modifier = Modifier
-                        .size(width = 32.dp, height = trackHeight)
+                        .minimumInteractiveComponentSize()
+                        .size(width = 36.dp, height = trackHeight)
                         .clickable {
                             latestOnPausePlayback()
                             onCancelOptionPanel()
@@ -1493,15 +1488,16 @@ fun TimelineBarSection(
                     Icon(
                         imageVector = AppIcons.Common.close,
                         contentDescription = "Close without saving",
-                        tint = S5TimelineTimerCurrent.copy(alpha = 0.92f),
-                        modifier = Modifier.size(19.dp)
+                        tint = S5TimelineTimerCurrent,
+                        modifier = Modifier.size(22.dp)
                     )
                 }
 
                 // Apply / Save draft settings onto layer
                 Box(
                     modifier = Modifier
-                        .size(width = 32.dp, height = trackHeight)
+                        .minimumInteractiveComponentSize()
+                        .size(width = 36.dp, height = trackHeight)
                         .clickable {
                             latestOnPausePlayback()
                             onApplyOptionPanel()
@@ -1512,8 +1508,8 @@ fun TimelineBarSection(
                     Icon(
                         imageVector = AppIcons.Common.check,
                         contentDescription = "Apply changes",
-                        tint = S5TimelineTimerCurrent.copy(alpha = 0.96f),
-                        modifier = Modifier.size(19.dp)
+                        tint = S5TimelineSelection,
+                        modifier = Modifier.size(22.dp)
                     )
                 }
             }
@@ -1522,14 +1518,8 @@ fun TimelineBarSection(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .height(rulerHeight)
-                    .background(
-                        Brush.horizontalGradient(
-                            0.0f to S5TimelineBg,
-                            0.78f to S5TimelineBg,
-                            1.0f to Color.Transparent
-                        )
-                    )
-                    .padding(start = 10.dp, end = 22.dp)
+                    .background(S5TimelineBg)
+                    .padding(start = 12.dp, end = 14.dp)
                     .zIndex(26f)
                     .testTag("timeline_duration_readout"),
                 verticalAlignment = Alignment.CenterVertically
@@ -1546,7 +1536,7 @@ fun TimelineBarSection(
                 Text(
                     text = formattedTimer,
                     fontFamily = JetBrainsMonoFont,
-                    fontSize = 10.5.sp,
+                    fontSize = 11.5.sp,
                     maxLines = 1,
                     softWrap = false,
                     style = TextStyle(fontFeatureSettings = "tnum")
@@ -1579,13 +1569,7 @@ fun TimelineBarSection(
                         .offset(y = rowY)
                         .fillMaxWidth()
                         .height(trackHeight)
-                        .background(
-                            Brush.horizontalGradient(
-                                0.0f to S5TimelineBg.copy(alpha = 0.94f),
-                                0.78f to S5TimelineBg.copy(alpha = 0.86f),
-                                1.0f to Color.Transparent
-                            )
-                        )
+                        .background(S5TimelineBg.copy(alpha = 0.88f))
                         .padding(start = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Start
@@ -1605,8 +1589,8 @@ fun TimelineBarSection(
                             Icon(
                                 imageVector = if (isRowHidden) AppIcons.Common.hidden else AppIcons.Common.visible,
                                 contentDescription = if (isRowHidden) "Show track row" else "Hide track row",
-                                tint = if (isRowHidden) S5TimelineRulerDot else S5TimelineTimerCurrent.copy(alpha = 0.82f),
-                                modifier = Modifier.size(16.dp)
+                                tint = if (isRowHidden) S5TimelineRulerDot else S5TimelineTimerCurrent,
+                                modifier = Modifier.size(19.dp)
                             )
                         }
                     }
@@ -1625,8 +1609,8 @@ fun TimelineBarSection(
                             Icon(
                                 imageVector = if (isRowMuted) AppIcons.AudioAndSpeed.volumeOff else AppIcons.AudioAndSpeed.volumeOn,
                                 contentDescription = if (isRowMuted) "Unmute track row" else "Mute track row",
-                                tint = if (isRowMuted) S5TimelineRulerDot else S5TimelineTimerCurrent.copy(alpha = 0.82f),
-                                modifier = Modifier.size(16.dp)
+                                tint = if (isRowMuted) S5TimelineRulerDot else S5TimelineTimerCurrent,
+                                modifier = Modifier.size(19.dp)
                             )
                         }
                     }
@@ -1725,18 +1709,12 @@ fun TimelineBarSection(
                         .offset(y = floatingRowY)
                         .height(pillHeight)
                         .zIndex(26f)
-                        .background(
-                            Brush.horizontalGradient(
-                                0.0f to Color.Transparent,
-                                0.24f to S5TimelineBg.copy(alpha = 0.86f),
-                                1.0f to S5TimelineBg.copy(alpha = 0.94f)
-                            )
-                        )
-                        .padding(start = 10.dp, end = 4.dp),
+                        .background(S5TimelineBg.copy(alpha = 0.88f))
+                        .padding(start = 4.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.End
                 ) {
-                    // Floating Add / Remove Keyframe Diamond (no boxed background — mirrors left Eye/Volume icons)
+                    // Floating Add / Remove Keyframe Diamond
                     Box(
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
@@ -1749,17 +1727,17 @@ fun TimelineBarSection(
                         contentAlignment = Alignment.Center
                     ) {
                         KeyframePlusGlyph(
-                            color = S5TimelineTimerCurrent.copy(alpha = 0.90f),
+                            color = S5TimelineTimerCurrent,
                             isRemoveMode = isAtExistingKf,
                             modifier = if (isAtExistingKf) {
-                                Modifier.size(width = 20.dp, height = 20.dp)
+                                Modifier.size(width = 21.dp, height = 21.dp)
                             } else {
-                                Modifier.size(width = 17.dp, height = 19.dp)
+                                Modifier.size(width = 19.dp, height = 21.dp)
                             }
                         )
                     }
 
-                    // Floating Keyframe Curve / Graph Easing toggle (no boxed background — mirrors left Eye/Volume icons)
+                    // Floating Keyframe Curve / Graph Easing toggle
                     Box(
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
@@ -1772,8 +1750,8 @@ fun TimelineBarSection(
                         contentAlignment = Alignment.Center
                     ) {
                         CurveGraphGlyph(
-                            color = if (isCurveGraphActive) com.example.ui.theme.S5AccentBlueBright else S5TimelineTimerCurrent.copy(alpha = 0.90f),
-                            modifier = Modifier.size(17.dp)
+                            color = if (isCurveGraphActive) S5TimelineSelection else S5TimelineTimerCurrent,
+                            modifier = Modifier.size(19.dp)
                         )
                     }
                 }

@@ -12,7 +12,7 @@ import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.ripple
@@ -68,26 +68,11 @@ fun PlayPauseToolButton(
         Box(
             modifier = Modifier
                 .minimumInteractiveComponentSize()
-                .size(width = 58.dp, height = 38.dp)
-                .clip(RoundedCornerShape(13.dp))
+                .size(width = 56.dp, height = 44.dp)
+                .clip(CircleShape)
                 .background(
-                    if (isPlaying) {
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(palette.accentBlueBright, palette.accentBlue, palette.accentBlueDeep)
-                        )
-                    } else {
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(
-                                androidx.compose.ui.graphics.Color(0xFF2A3956),
-                                androidx.compose.ui.graphics.Color(0xFF1D2940)
-                            )
-                        )
-                    }
-                )
-                .border(
-                    width = 1.dp,
-                    brush = if (isPlaying) palette.activeBorderBrush else palette.glassBorderBrush,
-                    shape = RoundedCornerShape(13.dp)
+                    if (isPlaying) palette.accentBlueSurface
+                    else androidx.compose.ui.graphics.Color.Transparent
                 )
                 .indication(playInteraction, ripple(bounded = true))
                 .semantics {
@@ -171,8 +156,8 @@ fun PlayPauseToolButton(
             Icon(
                 imageVector = if (isPlaying) AppIcons.Editor.pause else AppIcons.Editor.play,
                 contentDescription = playDesc,
-                tint = palette.textPrimary,
-                modifier = Modifier.size(26.dp)
+                tint = if (isPlaying) palette.accentBlue else palette.textPrimary,
+                modifier = Modifier.size(30.dp)
             )
         }
     }

@@ -185,12 +185,7 @@ fun OptionPanelSection(
                 contentAlignment = Alignment.Center
             ) {
                 Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(palette.cardSurface)
-                        .border(1.dp, palette.borderSubtle.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
-                        .padding(3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val tabs = listOf(
@@ -203,16 +198,9 @@ fun OptionPanelSection(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) palette.cardElevated else Color.Transparent)
-                                .then(
-                                    if (isSelected) {
-                                        Modifier.border(1.dp, palette.selectionBorder, RoundedCornerShape(8.dp))
-                                    } else {
-                                        Modifier
-                                    }
-                                )
+                                .background(if (isSelected) palette.accentBlueSurface else Color.Transparent)
                                 .clickable { onSelectBackgroundTarget(target) }
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
                                 .testTag(
                                     if (target == CanvasBackgroundTarget.BACKGROUND) {
                                         "canvas_bg_tab_background"
@@ -224,10 +212,10 @@ fun OptionPanelSection(
                         ) {
                             Text(
                                 text = label,
-                                color = if (isSelected) palette.textPrimary else palette.textMuted,
+                                color = if (isSelected) palette.accentBlue else palette.textSecondary,
                                 fontFamily = InterFont,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                                 maxLines = 1
                             )
                         }
@@ -356,26 +344,17 @@ fun OptionPanelSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .background(palette.bgTop)
-                    .padding(start = 28.dp, end = 28.dp, top = 10.dp, bottom = 16.dp),
-                contentAlignment = Alignment.Center
+                    .background(palette.cardSurface)
+                    .systemGestureExclusion(),
+                contentAlignment = Alignment.TopCenter
             ) {
-                Box(
+                Column(
                     modifier = Modifier
-                        .widthIn(max = 420.dp)
-                        .fillMaxWidth()
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(18.dp))
-                        .border(1.dp, palette.borderSubtle.copy(alpha = 0.65f), RoundedCornerShape(18.dp))
-                        .background(palette.cardSurface.copy(alpha = 0.92f))
-                        .systemGestureExclusion()
+                        .widthIn(max = 520.dp)
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 12.dp, vertical = 10.dp)
-                    ) {
                         when (panel) {
                             OptionPanelType.MEDIA -> MediaPanelBody(onAddMediaUri = onAddMediaUri)
                             OptionPanelType.TEXT -> TextPanelBody(
@@ -412,7 +391,6 @@ fun OptionPanelSection(
                         }
                     }
                 }
-            }
         }
     }
 }

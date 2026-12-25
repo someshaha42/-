@@ -112,37 +112,15 @@ fun SettingsScreen(
             )
         }
 
-        // Raised Neumorphic Settings Card
+        // Open clean settings list directly on the bright surface (no outer boxed card)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .neumorphicSurface(shape = RoundedCornerShape(22.dp), elevation = 8.dp)
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.reset_setting),
-                    color = palette.textPrimary,
-                    fontFamily = InterFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp
-                )
-                NeumorphicIconCircleButton(
-                    icon = AppIcons.Common.refresh,
-                    contentDescription = stringResource(R.string.reset_setting),
-                    onClick = onResetSettings,
-                    visualSize = 34.dp,
-                    iconSize = 18.dp
-                )
-            }
-
             HorizontalDivider(color = palette.divider)
 
             // Object duration slider
@@ -236,9 +214,7 @@ fun SettingsScreen(
                     DropdownMenu(
                         expanded = showThemeMenu,
                         onDismissRequest = { showThemeMenu = false },
-                        modifier = Modifier
-                            .background(palette.cardSurface)
-                            .border(1.dp, palette.glassBorderBrush, RoundedCornerShape(12.dp))
+                        modifier = Modifier.background(palette.cardSurface)
                     ) {
                         ThemeMode.entries.forEach { mode ->
                             DropdownMenuItem(

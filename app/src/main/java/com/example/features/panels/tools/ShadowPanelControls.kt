@@ -63,7 +63,7 @@ internal fun PlacementSegmentedBar(selected: EffectPlacement, onSelect: (EffectP
     ) {
         EffectPlacement.entries.forEachIndexed { idx, placement ->
             if (idx > 0) {
-                Box(modifier = Modifier.width(1.dp).fillMaxHeight(0.62f).background(Color.White.copy(alpha = 0.14f)))
+                Box(modifier = Modifier.width(1.dp).fillMaxHeight(0.62f).background(ShadowTextPrimary.copy(alpha = 0.14f)))
             }
             val isActive = selected == placement
             Box(
@@ -151,7 +151,7 @@ internal fun RulerScrubberRow(
                     val dist = kotlin.math.abs(x - centerX) / (size.width / 2f).coerceAtLeast(1f)
                     val alpha = (1f - dist * 0.8f).coerceIn(0.15f, 0.75f)
                     val isMajor = ((i + 100) % 5 == 0)
-                    drawLine(Color.White.copy(alpha = alpha), Offset(x, if (isMajor) tickTop * 0.75f else tickTop), Offset(x, if (isMajor) tickBottom * 1.06f else tickBottom), if (isMajor) 1.4.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
+                    drawLine(ShadowTextPrimary.copy(alpha = alpha), Offset(x, if (isMajor) tickTop * 0.75f else tickTop), Offset(x, if (isMajor) tickBottom * 1.06f else tickBottom), if (isMajor) 1.4.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
                 }
             }
             drawLine(ShadowAccentOrange, Offset(centerX, size.height * 0.08f), Offset(centerX, size.height * 0.92f), 2.dp.toPx(), StrokeCap.Round)
@@ -187,8 +187,7 @@ internal fun StrokeCornerStyleRow(selected: StrokeCornerStyle, onSelect: (Stroke
                     .minimumInteractiveComponentSize()
                     .size(40.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(if (isActive) ShadowActiveTabBg else ShadowSegmentBg)
-                    .border(if (isActive) 1.5.dp else 1.dp, if (isActive) ShadowAccentOrange else Color.White.copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                    .background(if (isActive) ShadowActiveTabBg else Color.Transparent)
                     .clickable { onSelect(style) }
                     .semantics {
                         this.selected = isActive
@@ -208,8 +207,7 @@ internal fun StrokeCornerStyleRow(selected: StrokeCornerStyle, onSelect: (Stroke
                             StrokeCornerStyle.BEVEL -> { lineTo(w * 0.14f, h * 0.44f); lineTo(w * 0.44f, h * 0.18f); lineTo(w * 0.84f, h * 0.18f) }
                         }
                     }
-                    drawPath(cornerPath, Color.White, style = Stroke(3.2.dp.toPx(), cap = StrokeCap.Butt, join = StrokeJoin.Miter))
-                    if (isActive) drawPath(cornerPath, ShadowAccentOrange, style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                    drawPath(cornerPath, if (isActive) ShadowAccentOrange else ShadowTextPrimary, style = Stroke(if (isActive) 3.dp.toPx() else 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
             }
         }

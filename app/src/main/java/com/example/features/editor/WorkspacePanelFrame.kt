@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.example.core.service.WorkspaceFocusLayout
@@ -17,10 +15,7 @@ import com.example.core.service.WorkspaceFocusService
 import com.example.ui.theme.LocalS5Palette
 
 /**
- * Universal zero-chrome container for EVERY option panel.
- * Styled with the unified Deep Navy Neumorphic glass surface.
- * Minus (—) bar completely removed — panels close cleanly via the floating [ ✕  ✓ ]
- * controls on the left of the focused layer row or the system Back button.
+ * Clean flat open container for EVERY option panel (solid bright surface, subtle single top hairline).
  */
 @Composable
 fun WorkspacePanelFrame(
@@ -34,11 +29,7 @@ fun WorkspacePanelFrame(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Color(0xFF151F35), palette.bgTop, Color(0xFF0C1324))
-                )
-            )
+            .background(palette.cardSurface)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             content()
@@ -49,17 +40,7 @@ fun WorkspacePanelFrame(
                 .fillMaxWidth()
                 .height(1.dp)
                 .zIndex(14f)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(
-                            Color.Transparent,
-                            palette.glassHighlight,
-                            palette.accentBlue.copy(alpha = 0.28f),
-                            palette.glassHighlight,
-                            Color.Transparent
-                        )
-                    )
-                )
+                .background(palette.divider)
         )
     }
 }

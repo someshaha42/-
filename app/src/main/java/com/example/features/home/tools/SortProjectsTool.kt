@@ -46,11 +46,9 @@ fun SortProjectsControl(
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(palette.cardSurface.copy(alpha = 0.72f))
-                .border(1.dp, palette.glassBorderBrush, RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .clickable { showSortMenu = true }
-                .padding(vertical = 8.dp, horizontal = 12.dp)
+                .padding(vertical = 8.dp, horizontal = 4.dp)
                 .testTag("home_sort_button"),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -58,23 +56,21 @@ fun SortProjectsControl(
                 text = sortOrder.label,
                 color = palette.textPrimary,
                 fontFamily = InterFont,
-                fontWeight = FontWeight.Medium,
-                fontSize = 14.sp
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp
             )
             Spacer(Modifier.width(4.dp))
             Icon(
                 imageVector = AppIcons.Common.arrowDown,
                 contentDescription = "Sort projects",
-                tint = palette.accentBlueBright,
-                modifier = Modifier.size(18.dp)
+                tint = palette.accentBlue,
+                modifier = Modifier.size(20.dp)
             )
         }
         DropdownMenu(
             expanded = showSortMenu,
             onDismissRequest = { showSortMenu = false },
-            modifier = Modifier
-                .background(palette.cardSurface)
-                .border(1.dp, palette.glassBorderBrush, RoundedCornerShape(12.dp))
+            modifier = Modifier.background(palette.cardSurface)
         ) {
             SortOrder.entries.forEach { order ->
                 DropdownMenuItem(

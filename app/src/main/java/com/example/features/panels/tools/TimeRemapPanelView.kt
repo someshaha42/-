@@ -423,15 +423,15 @@ private fun TimeRemapPresetCard(
                 }
                 drawPath(
                     path = curvePath,
-                    color = if (selected) Color.White else SpeedPanelAccentPink,
-                    style = Stroke(width = 1.7.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    color = if (selected) SpeedPanelAccentPink else com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
+                    style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
             }
 
             // Duration factor badge (`×1.0`, `×2.0`, `×6.0`) inside bottom edge
             Text(
                 text = badgeText,
-                color = if (selected) Color.White else SpeedPanelTextMuted,
+                color = if (selected) SpeedPanelAccentPink else SpeedPanelTextMuted,
                 fontFamily = JetBrainsMonoFont,
                 fontWeight = FontWeight.Medium,
                 fontSize = 8.5.sp,
@@ -443,7 +443,7 @@ private fun TimeRemapPresetCard(
 
         Text(
             text = preset.label,
-            color = if (selected) Color.White else SpeedPanelTextMuted,
+            color = if (selected) SpeedPanelAccentPink else SpeedPanelTextMuted,
             fontFamily = InterFont,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             fontSize = 9.5.sp,
@@ -483,7 +483,7 @@ private fun TimeRemapTickRow(
     ) {
         Text(
             text = label,
-            color = Color(0xFFE5E7EB),
+            color = com.example.ui.theme.S5SoftWhite,
             fontFamily = InterFont,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp,
@@ -491,14 +491,13 @@ private fun TimeRemapTickRow(
             modifier = Modifier.width(74.dp)
         )
 
-        // Vertical-tick scrubber bar with active pink needle
+        // Vertical-tick scrubber bar with active accent needle
         Box(
             modifier = Modifier
                 .weight(1f)
                 .height(34.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(SpeedPanelSurface)
-                .border(1.dp, SpeedPanelBorder, RoundedCornerShape(8.dp))
+                .background(com.example.ui.theme.S5NavyRecessed)
                 .testTag(testTag)
                 .pointerInput(minValue, maxValue) {
                     awaitEachGesture {
@@ -546,9 +545,9 @@ private fun TimeRemapTickRow(
                     val tBot = if (isMajor) bottomY + 2.dp.toPx() else bottomY - 2.dp.toPx()
                     drawLine(
                         color = when {
-                            near -> Color.White.copy(alpha = 0.85f)
-                            isMajor -> Color(0xFF9CA3AF).copy(alpha = 0.85f)
-                            else -> Color(0xFF525866)
+                            near -> com.example.ui.theme.S5SoftWhite
+                            isMajor -> Color(0xFF64748B)
+                            else -> Color(0xFF94A3B8).copy(alpha = 0.7f)
                         },
                         start = Offset(tx, tTop),
                         end = Offset(tx, tBot),
@@ -557,7 +556,7 @@ private fun TimeRemapTickRow(
                     )
                 }
 
-                // Active vertical needle matching Speed panel pink accent
+                // Active vertical needle
                 drawLine(
                     color = SpeedPanelAccentPink,
                     start = Offset(needleX, 3.dp.toPx()),
@@ -574,8 +573,7 @@ private fun TimeRemapTickRow(
                 .width(54.dp)
                 .height(30.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(SpeedPanelSurface)
-                .border(1.dp, SpeedPanelBorder, RoundedCornerShape(8.dp))
+                .background(com.example.ui.theme.S5AccentBlueSurface)
                 .pointerInput(defaultValue) {
                     detectTapGestures(onDoubleTap = {
                         latestOnStart()
@@ -586,7 +584,7 @@ private fun TimeRemapTickRow(
         ) {
             Text(
                 text = readoutText,
-                color = Color.White,
+                color = SpeedPanelAccentPink,
                 fontFamily = JetBrainsMonoFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11.5.sp,
@@ -612,7 +610,7 @@ private fun TimeRemapRepeatsRow(
     ) {
         Text(
             text = "Repeats",
-            color = Color(0xFFE5E7EB),
+            color = com.example.ui.theme.S5SoftWhite,
             fontFamily = InterFont,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp
@@ -629,8 +627,7 @@ private fun TimeRemapRepeatsRow(
                     .minimumInteractiveComponentSize()
                     .size(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(SpeedPanelSurface)
-                    .border(1.dp, SpeedPanelBorder, RoundedCornerShape(8.dp))
+                    .background(com.example.ui.theme.S5NavyRecessed)
                     .alpha(if (repeats > 1) 1f else 0.35f)
                     .clickable(enabled = repeats > 1, onClick = onDecrement)
                     .testTag("time_repeats_minus"),
@@ -639,8 +636,8 @@ private fun TimeRemapRepeatsRow(
                 Icon(
                     imageVector = AppIcons.Common.remove,
                     contentDescription = "Decrease repeats",
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
+                    tint = com.example.ui.theme.S5SoftWhite,
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
@@ -649,16 +646,15 @@ private fun TimeRemapRepeatsRow(
                     .width(44.dp)
                     .height(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(SpeedPanelSurface)
-                    .border(1.dp, SpeedPanelAccentPink.copy(alpha = 0.65f), RoundedCornerShape(8.dp)),
+                    .background(com.example.ui.theme.S5AccentBlueSurface),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = repeats.toString(),
-                    color = Color.White,
+                    color = SpeedPanelAccentPink,
                     fontFamily = JetBrainsMonoFont,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp
+                    fontSize = 13.5.sp
                 )
             }
 
@@ -668,8 +664,7 @@ private fun TimeRemapRepeatsRow(
                     .minimumInteractiveComponentSize()
                     .size(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(SpeedPanelSurface)
-                    .border(1.dp, SpeedPanelBorder, RoundedCornerShape(8.dp))
+                    .background(com.example.ui.theme.S5NavyRecessed)
                     .alpha(if (repeats < 10) 1f else 0.35f)
                     .clickable(enabled = repeats < 10, onClick = onIncrement)
                     .testTag("time_repeats_plus"),
@@ -678,8 +673,8 @@ private fun TimeRemapRepeatsRow(
                 Icon(
                     imageVector = AppIcons.Common.add,
                     contentDescription = "Increase repeats",
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
+                    tint = com.example.ui.theme.S5SoftWhite,
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }
@@ -959,16 +954,16 @@ private fun InteractiveTimeRemapCurveBox(
             // Vertical playhead line
             val phX = padLeft + playheadX.coerceIn(0f, 1f) * w
             drawLine(
-                color = Color.White.copy(alpha = 0.8f),
+                color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
                 start = Offset(phX, 0f),
                 end = Offset(phX, size.height),
-                strokeWidth = 1.2.dp.toPx()
+                strokeWidth = 1.3.dp.toPx()
             )
 
             // Main Time-Remap curve stroke
             drawPath(
                 path = curvePath,
-                color = Color.White,
+                color = com.example.ui.theme.S5SoftWhite,
                 style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
 
@@ -982,7 +977,7 @@ private fun InteractiveTimeRemapCurveBox(
                     val hx = px + pt.inTangentDx * w
                     val hy = py - pt.inTangentDy * h
                     drawLine(
-                        color = Color.White.copy(alpha = 0.75f),
+                        color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
                         start = Offset(px, py),
                         end = Offset(hx, hy),
                         strokeWidth = 1.2.dp.toPx(),
@@ -996,7 +991,7 @@ private fun InteractiveTimeRemapCurveBox(
                     val hx = px + pt.outTangentDx * w
                     val hy = py - pt.outTangentDy * h
                     drawLine(
-                        color = Color.White.copy(alpha = 0.75f),
+                        color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
                         start = Offset(px, py),
                         end = Offset(hx, hy),
                         strokeWidth = 1.2.dp.toPx(),
@@ -1020,8 +1015,8 @@ private fun InteractiveTimeRemapCurveBox(
                     center = Offset(px, py),
                     halfSize = if (isSel) 6.5.dp.toPx() else 5.dp.toPx(),
                     fill = if (isSel) SpeedPanelAccentPink else Color.White,
-                    stroke = if (isSel) Color.White else SpeedPanelBg,
-                    strokeWidth = if (isSel) 1.8.dp.toPx() else 1.1.dp.toPx()
+                    stroke = if (isSel) Color.White else com.example.ui.theme.S5SoftWhite,
+                    strokeWidth = if (isSel) 1.8.dp.toPx() else 1.4.dp.toPx()
                 )
                 if (isDrag) {
                     tooltipPos = Offset(px, py)

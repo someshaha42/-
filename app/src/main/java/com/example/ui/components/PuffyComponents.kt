@@ -4,7 +4,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -22,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -46,7 +45,7 @@ import com.example.ui.theme.S5AccentBlue
 import kotlin.math.roundToInt
 
 /**
- * Luminous neumorphic blue accent pill button (used for primary CTAs).
+ * Clean flat solid accent pill button (zero glossy gradient or shadow blob).
  */
 @Composable
 fun GlossyRedPillButton(
@@ -54,8 +53,8 @@ fun GlossyRedPillButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    height: Dp = 38.dp,
-    fontSize: Float = 13f
+    height: Dp = 40.dp,
+    fontSize: Float = 13.5f
 ) {
     val palette = LocalS5Palette.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -64,14 +63,14 @@ fun GlossyRedPillButton(
         modifier = modifier
             .minimumInteractiveComponentSize()
             .height(height)
-            .neumorphicPressScale(interactionSource)
-            .neumorphicAccentSurface(shape = shape, elevation = 6.dp)
+            .clip(shape)
+            .background(palette.accentBlue)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = ripple(bounded = true),
                 onClick = onClick
             )
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(
@@ -83,7 +82,7 @@ fun GlossyRedPillButton(
                     imageVector = icon,
                     contentDescription = null,
                     tint = palette.onPrimaryAction,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
             Text(
@@ -99,45 +98,25 @@ fun GlossyRedPillButton(
 }
 
 /**
- * Unified rounded icon badge for Bottom Toolbar & compact tool lists.
- * Mirrors the exact dark navy glass / glowing blue active badge style from the reference design.
+ * Open borderless icon (no mini square box, border, or gradient!) for bottom toolbar & tool lists.
  */
 @Composable
 fun PuffyIconBadge(
     icon: ImageVector,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    size: Dp = 38.dp,
-    iconSize: Dp = 20.dp,
+    @Suppress("UNUSED_PARAMETER") size: Dp = 32.dp,
+    iconSize: Dp = 24.dp,
     isActive: Boolean = false
 ) {
     val palette = LocalS5Palette.current
-    val shape = RoundedCornerShape((size * 0.30f).coerceAtLeast(8.dp))
     val iconTint by animateColorAsState(
-        targetValue = if (isActive) palette.onPrimaryAction else palette.textSecondary,
-        animationSpec = tween(180),
-        label = "puffy_icon_tint"
+        targetValue = if (isActive) palette.accentBlue else palette.textPrimary,
+        animationSpec = tween(160),
+        label = "clean_badge_tint"
     )
     Box(
-        modifier = modifier
-            .size(size)
-            .then(
-                if (isActive) {
-                    Modifier.neumorphicAccentSurface(shape = shape, elevation = 4.dp)
-                } else {
-                    Modifier
-                        .clip(shape)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    Color(0xFF24314A).copy(alpha = 0.85f),
-                                    Color(0xFF182236).copy(alpha = 0.85f)
-                                )
-                            )
-                        )
-                        .border(0.8.dp, palette.glassBorderBrush, shape)
-                }
-            ),
+        modifier = modifier,
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -150,7 +129,7 @@ fun PuffyIconBadge(
 }
 
 /**
- * Luminous circular neumorphic play/pause button with soft blue glow.
+ * Clean flat solid circular play/pause button (no gradient or shadow blob).
  */
 @Composable
 fun PuffyPlayButton(
@@ -164,11 +143,11 @@ fun PuffyPlayButton(
     Box(
         modifier = modifier
             .size(48.dp)
-            .neumorphicPressScale(interactionSource)
-            .neumorphicAccentSurface(shape = CircleShape, elevation = 8.dp)
+            .clip(CircleShape)
+            .background(palette.accentBlue)
             .clickable(
                 interactionSource = interactionSource,
-                indication = null,
+                indication = ripple(bounded = true),
                 onClick = onClick
             ),
         contentAlignment = Alignment.Center
@@ -183,7 +162,7 @@ fun PuffyPlayButton(
 }
 
 /**
- * Soft neumorphic graduated ruler slider with luminous blue indicator needle.
+ * Clean open flat graduated ruler slider (no heavy box border).
  */
 @Composable
 fun TickRulerSlider(
@@ -213,7 +192,7 @@ fun TickRulerSlider(
             fontSize = 22.sp
         )
         Spacer(Modifier.height(4.dp))
-        Canvas(modifier = Modifier.size(12.dp, 8.dp)) {
+        Canvas(modifier = Modifier.size(10.dp, 7.dp)) {
             val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, 0f)
                 lineTo(size.width, 0f)
@@ -242,9 +221,9 @@ fun TickRulerSlider(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp)
+                .height(50.dp)
                 .padding(horizontal = 8.dp)
-                .neumorphicRecessed(shape = RoundedCornerShape(14.dp))
+                .background(palette.cardRecessed.copy(alpha = 0.65f), RoundedCornerShape(10.dp))
                 .pointerInput(Unit) {
                     detectHorizontalDragGestures { change, dragAmount ->
                         change.consume()
@@ -271,12 +250,12 @@ fun TickRulerSlider(
                     val x = centerX + (v - value) * pxPerUnit
                     if (x in 0f..size.width) {
                         val isMajor = tickIdx % 10 == 0
-                        val halfH = if (isMajor) 16.dp.toPx() else 8.dp.toPx()
+                        val halfH = if (isMajor) 15.dp.toPx() else 7.dp.toPx()
                         drawLine(
-                            color = palette.textPrimary.copy(alpha = if (isMajor) 0.85f else 0.35f),
+                            color = palette.textPrimary.copy(alpha = if (isMajor) 0.72f else 0.28f),
                             start = Offset(x, midY - halfH),
                             end = Offset(x, midY + halfH),
-                            strokeWidth = if (isMajor) 2.2.dp.toPx() else 1.4.dp.toPx(),
+                            strokeWidth = if (isMajor) 2.dp.toPx() else 1.2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
                     }
@@ -284,19 +263,12 @@ fun TickRulerSlider(
                     tickIdx++
                 }
 
-                // Glowing blue center needle
-                drawLine(
-                    color = accentColor.copy(alpha = 0.28f),
-                    start = Offset(centerX, 2.dp.toPx()),
-                    end = Offset(centerX, size.height - 2.dp.toPx()),
-                    strokeWidth = 9.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
+                // Clean crisp solid center needle
                 drawLine(
                     color = accentColor,
-                    start = Offset(centerX, 2.dp.toPx()),
-                    end = Offset(centerX, size.height - 2.dp.toPx()),
-                    strokeWidth = 3.5.dp.toPx(),
+                    start = Offset(centerX, 3.dp.toPx()),
+                    end = Offset(centerX, size.height - 3.dp.toPx()),
+                    strokeWidth = 3.dp.toPx(),
                     cap = StrokeCap.Round
                 )
             }

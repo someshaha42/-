@@ -98,8 +98,7 @@ fun FullscreenPlayerOverlay(
                 onClick = onBack,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(palette.barSurface.copy(alpha = 0.82f))
-                    .border(1.dp, palette.borderSubtle, CircleShape)
+                    .background(palette.barSurface.copy(alpha = 0.88f))
                     .testTag("fullscreen_back_button")
             ) {
                 Icon(
@@ -125,8 +124,7 @@ fun FullscreenPlayerOverlay(
                     modifier = Modifier
                         .padding(bottom = 10.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(palette.cardSurface)
-                        .border(1.dp, palette.borderSubtle, RoundedCornerShape(10.dp))
+                        .background(palette.cardSurface.copy(alpha = 0.94f))
                         .padding(4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -191,9 +189,9 @@ fun FullscreenPlayerOverlay(
                     isScrubbing = false
                 },
                 colors = SliderDefaults.colors(
-                    thumbColor = palette.textPrimary,
-                    activeTrackColor = palette.textPrimary,
-                    inactiveTrackColor = palette.borderSubtle
+                    thumbColor = palette.accentBlue,
+                    activeTrackColor = palette.accentBlue,
+                    inactiveTrackColor = palette.divider
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -246,7 +244,7 @@ fun FullscreenPlayerOverlay(
                     modifier = Modifier
                         .size(60.dp)
                         .clip(CircleShape)
-                        .background(palette.textPrimary)
+                        .background(palette.accentBlue)
                         .clickable { onTogglePlayPause() }
                         .testTag("fullscreen_play_pause"),
                     contentAlignment = Alignment.Center
