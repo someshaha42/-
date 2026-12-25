@@ -1487,28 +1487,6 @@ private fun HorizontalHairline() {
 }
 
 @Composable
-private fun InlineOptionChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) AccentYellow else ControlBg)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            color = if (selected) DarkOnYellow else TextLight,
-            fontFamily = JetBrainsMonoFont,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            fontSize = 11.sp,
-            maxLines = 1
-        )
-    }
-}
-
-@Composable
 private fun CustomRatioBox(
     value: String,
     onValueChange: (String) -> Unit,
@@ -1540,81 +1518,6 @@ private fun CustomRatioBox(
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(testTag)
-        )
-    }
-}
-
-@Composable
-private fun CompactNumberField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    placeholder: String,
-    modifier: Modifier = Modifier,
-    testTag: String,
-    isDecimal: Boolean = false
-) {
-    Box(
-        modifier = modifier
-            .height(36.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(SectionCardBg)
-            .border(1.dp, CardBorder, RoundedCornerShape(8.dp))
-            .padding(horizontal = 8.dp),
-        contentAlignment = Alignment.CenterStart
-    ) {
-        if (value.isEmpty()) {
-            Text(
-                text = placeholder,
-                color = TextMutedHex,
-                fontFamily = JetBrainsMonoFont,
-                fontSize = 12.sp
-            )
-        }
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            singleLine = true,
-            textStyle = TextStyle(
-                color = TextLight,
-                fontFamily = JetBrainsMonoFont,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 12.sp
-            ),
-            cursorBrush = SolidColor(AccentYellow),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (isDecimal) KeyboardType.Decimal else KeyboardType.Number
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(testTag)
-        )
-    }
-}
-
-@Composable
-private fun SmallRoundAction(
-    icon: ImageVector,
-    contentDescription: String,
-    bg: Color,
-    tint: Color,
-    testTag: String,
-    onClick: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .minimumInteractiveComponentSize()
-            .size(32.dp)
-            .clip(CircleShape)
-            .background(bg)
-            .clickable(onClick = onClick)
-            .testTag(testTag),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier = Modifier.size(16.dp)
         )
     }
 }

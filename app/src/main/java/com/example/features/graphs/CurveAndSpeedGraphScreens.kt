@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -53,7 +54,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -63,15 +63,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.core.model.BezierControlPoint
-import com.example.core.model.CurvePreset
-import com.example.core.model.GraphEditorState
 import com.example.core.model.SpeedGraphEditorState
 import com.example.core.model.SpeedGraphPreset
-import com.example.core.service.BezierCurveService
 import com.example.core.service.PlaybackClockService
 import com.example.core.service.SpeedGraphCalculationService
-import com.example.features.panels.tools.drawFourWayArrowHandle
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
 import com.example.ui.theme.LocalS5Palette
@@ -79,266 +74,6 @@ import com.example.ui.theme.S5Green
 import com.example.ui.theme.S5Red
 import kotlinx.coroutines.isActive
 import kotlin.math.hypot
-
-/**
- * Full-screen/overlay Value Graph Editor unified with the bottom panel style:
- * - Dark card, crisp white rounded outer border, uniform subtle grid
- * - Bold white "Value Graph" label inside top-left
- * - Bold red curve (#FF2A1A), solid red endpoints, solid red tangent arms
- * - Draggable red circular handles with 4 diagonal red mini-arrows
- */
-@Composable
-fun CurveGraphEditorOverlay(
-    state: GraphEditorState,
-    onUpdateHandles: (BezierControlPoint, BezierControlPoint) -> Unit,
-    onSelectPreset: (CurvePreset) -> Unit,
-    onReset: () -> Unit,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    BackHandler(onBack = onDismiss)
-    val palette = LocalS5Palette.current
-    val graphOuterBg = com.example.ui.theme.S5NavyBg
-    val graphCardBg = com.example.ui.theme.S5NavySurface
-    val graphGridLine = Color(0x1CFFFFFF)
-    val graphRed = com.example.ui.theme.S5AccentBlue
-    val graphWhite = com.example.ui.theme.S5SoftWhite
-
-    var showPresets by remember { mutableStateOf(false) }
-    var activeHandle by remember { mutableStateOf(0) } // 1 or 2
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(palette.scrim)
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .clickable(onClick = onDismiss),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(graphOuterBg)
-                .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(20.dp))
-                .clickable(enabled = false) {}
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Value Graph",
-                    color = graphWhite,
-                    fontFamily = InterFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
-                )
-                Text(
-                    text = "P1(${"%.2f".format(state.draftCurve.controlPoint1.x)}, ${"%.2f".format(state.draftCurve.controlPoint1.y)})  " +
-                        "P2(${"%.2f".format(state.draftCurve.controlPoint2.x)}, ${"%.2f".format(state.draftCurve.controlPoint2.y)})",
-                    color = Color(0xFFB4BCC8),
-                    fontFamily = JetBrainsMonoFont,
-                    fontSize = 11.sp
-                )
-            }
-
-            // Interactive Value Graph Canvas
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(248.dp)
-                    .pointerInput(state.draftCurve) {
-                        detectDragGestures(
-                            onDragStart = { offset ->
-                                val padX = 22.dp.toPx()
-                                val padY = 20.dp.toPx()
-                                val w = (size.width - padX * 2).coerceAtLeast(1f)
-                                val h = (size.height - padY * 2).coerceAtLeast(1f)
-                                val p1 = Offset(padX + state.draftCurve.controlPoint1.x * w, padY + (1f - state.draftCurve.controlPoint1.y) * h)
-                                val p2 = Offset(padX + state.draftCurve.controlPoint2.x * w, padY + (1f - state.draftCurve.controlPoint2.y) * h)
-                                val d1 = hypot(offset.x - p1.x, offset.y - p1.y)
-                                val d2 = hypot(offset.x - p2.x, offset.y - p2.y)
-                                activeHandle = if (d1 <= d2) 1 else 2
-                            },
-                            onDragEnd = { activeHandle = 0 },
-                            onDragCancel = { activeHandle = 0 }
-                        ) { change, _ ->
-                            change.consume()
-                            val padX = 22.dp.toPx()
-                            val padY = 20.dp.toPx()
-                            val w = (size.width - padX * 2).coerceAtLeast(1f)
-                            val h = (size.height - padY * 2).coerceAtLeast(1f)
-                            val nx = ((change.position.x - padX) / w).coerceIn(0f, 1f)
-                            val ny = (1f - (change.position.y - padY) / h).coerceIn(0f, 1f)
-                            val updatedPt = BezierControlPoint(nx, ny)
-                            if (activeHandle == 1) {
-                                onUpdateHandles(updatedPt, state.draftCurve.controlPoint2)
-                            } else if (activeHandle == 2) {
-                                onUpdateHandles(state.draftCurve.controlPoint1, updatedPt)
-                            }
-                        }
-                    }
-            ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val padX = 22.dp.toPx()
-                    val padY = 20.dp.toPx()
-                    val w = size.width - padX * 2
-                    val h = size.height - padY * 2
-                    val cornerPx = 14.dp.toPx()
-
-                    drawRoundRect(
-                        color = graphCardBg,
-                        topLeft = Offset(padX, padY),
-                        size = androidx.compose.ui.geometry.Size(w, h),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerPx, cornerPx)
-                    )
-
-                    val clipRectPath = Path().apply {
-                        addRoundRect(
-                            androidx.compose.ui.geometry.RoundRect(
-                                left = padX,
-                                top = padY,
-                                right = padX + w,
-                                bottom = padY + h,
-                                radiusX = cornerPx,
-                                radiusY = cornerPx
-                            )
-                        )
-                    }
-                    clipPath(clipRectPath) {
-                        for (i in 1 until 12) {
-                            val x = padX + (w / 12f) * i
-                            drawLine(graphGridLine, Offset(x, padY), Offset(x, padY + h), 0.9.dp.toPx())
-                        }
-                        for (j in 1 until 7) {
-                            val y = padY + (h / 7f) * j
-                            drawLine(graphGridLine, Offset(padX, y), Offset(padX + w, y), 0.9.dp.toPx())
-                        }
-                    }
-
-                    drawRoundRect(
-                        color = graphWhite,
-                        topLeft = Offset(padX, padY),
-                        size = androidx.compose.ui.geometry.Size(w, h),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerPx, cornerPx),
-                        style = Stroke(width = 2.6.dp.toPx())
-                    )
-
-                    val p0 = Offset(padX, padY + h)
-                    val p3 = Offset(padX + w, padY)
-                    val p1 = Offset(padX + state.draftCurve.controlPoint1.x * w, padY + (1f - state.draftCurve.controlPoint1.y) * h)
-                    val p2 = Offset(padX + state.draftCurve.controlPoint2.x * w, padY + (1f - state.draftCurve.controlPoint2.y) * h)
-
-                    // Solid red tangent arms
-                    drawLine(graphRed, p0, p1, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
-                    drawLine(graphRed, p3, p2, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
-
-                    // Bold red cubic Bezier curve
-                    val curvePath = Path()
-                    val steps = 72
-                    for (i in 0..steps) {
-                        val t = i.toFloat() / steps.toFloat()
-                        val eval = BezierCurveService.evaluate(t, state.draftCurve)
-                        val cx = padX + t * w
-                        val cy = padY + (1f - eval.progress) * h
-                        if (i == 0) curvePath.moveTo(cx, cy) else curvePath.lineTo(cx, cy)
-                    }
-                    drawPath(curvePath, color = graphRed, style = Stroke(width = 3.6.dp.toPx(), cap = StrokeCap.Round))
-
-                    // Solid red endpoints
-                    drawCircle(graphRed, radius = 8.dp.toPx(), center = p0)
-                    drawCircle(graphRed, radius = 8.dp.toPx(), center = p3)
-
-                    // 4-way red arrow handles
-                    drawFourWayArrowHandle(p1, activeHandle == 1, graphRed)
-                    drawFourWayArrowHandle(p2, activeHandle == 2, graphRed)
-                }
-
-                Text(
-                    text = "Value\nGraph",
-                    color = graphWhite,
-                    fontFamily = InterFont,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 20.sp,
-                    lineHeight = 21.sp,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(start = 36.dp, top = 32.dp)
-                )
-            }
-
-            // Bottom row: [Reset]  [Preset Dropdown]  [Confirm ✓]
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(
-                    onClick = onReset,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(graphCardBg)
-                        .border(1.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                ) {
-                    Icon(AppIcons.Common.refresh, stringResource(R.string.action_reset), tint = graphWhite)
-                }
-
-                Box {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(graphCardBg)
-                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
-                            .clickable { showPresets = true }
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(state.draftPreset.label, color = graphWhite, fontWeight = FontWeight.SemiBold)
-                        Icon(AppIcons.Common.dropdownArrow, null, tint = graphWhite)
-                    }
-                    DropdownMenu(
-                        expanded = showPresets,
-                        onDismissRequest = { showPresets = false },
-                        modifier = Modifier.background(graphCardBg)
-                    ) {
-                        CurvePreset.entries.forEach { preset ->
-                            DropdownMenuItem(
-                                text = {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        if (preset == state.draftPreset) {
-                                            Icon(AppIcons.Common.check, null, tint = graphRed)
-                                        }
-                                        Text(preset.label, color = graphWhite)
-                                    }
-                                },
-                                onClick = {
-                                    showPresets = false
-                                    onSelectPreset(preset)
-                                }
-                            )
-                        }
-                    }
-                }
-
-                IconButton(
-                    onClick = onConfirm,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(graphRed)
-                        .testTag("curve_confirm_button")
-                ) {
-                    Icon(AppIcons.Common.check, stringResource(R.string.action_apply), tint = Color.White)
-                }
-            }
-        }
-    }
-}
 
 /**
  * Dedicated Point-Based Speed Graph Editor matching file_00000000da0082089e707a884b778529.png
@@ -527,46 +262,55 @@ fun SpeedGraphEditorScreen(
                 }
             }
 
+            val latestState by rememberUpdatedState(state)
+            val latestOnAddPoint by rememberUpdatedState(onAddPoint)
+            val latestOnSelectPoint by rememberUpdatedState(onSelectPoint)
+            val latestOnMovePoint by rememberUpdatedState(onMovePoint)
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.canvasBackdrop)
-                    .pointerInput(state.isAddPointMode, state.draftGraph) {
+                    .pointerInput(Unit) {
                         detectTapGestures { offset ->
+                            val curState = latestState
+                            val maxS = curState.draftGraph.maxSpeed.coerceAtLeast(1f)
                             val pad = 28f
                             val w = (size.width - pad * 2).coerceAtLeast(1f)
                             val h = (size.height - pad * 2).coerceAtLeast(1f)
                             val nx = ((offset.x - pad) / w).coerceIn(0.03f, 0.97f)
-                            val nySpeed = (1f - (offset.y - pad) / h).coerceIn(0f, 1f) * state.draftGraph.maxSpeed
-                            if (state.isAddPointMode) {
-                                onAddPoint(nx, nySpeed)
+                            val nySpeed = (1f - (offset.y - pad) / h).coerceIn(0f, 1f) * maxS
+                            if (curState.isAddPointMode) {
+                                latestOnAddPoint(nx, nySpeed)
                             } else {
                                 // Select nearest point
-                                val nearest = state.draftGraph.points.minByOrNull { pt ->
+                                val nearest = curState.draftGraph.points.minByOrNull { pt ->
                                     val px = pad + pt.x * w
-                                    val py = pad + (1f - pt.speed / state.draftGraph.maxSpeed) * h
+                                    val py = pad + (1f - pt.speed / maxS) * h
                                     hypot(offset.x - px, offset.y - py)
                                 }
-                                onSelectPoint(nearest?.id)
+                                latestOnSelectPoint(nearest?.id)
                             }
                         }
                     }
-                    .pointerInput(state.draftGraph) {
+                    .pointerInput(Unit) {
                         detectDragGestures(
                             onDragStart = { offset ->
+                                val curState = latestState
+                                val maxS = curState.draftGraph.maxSpeed.coerceAtLeast(1f)
                                 val pad = 28f
                                 val w = (size.width - pad * 2).coerceAtLeast(1f)
                                 val h = (size.height - pad * 2).coerceAtLeast(1f)
-                                val hit = state.draftGraph.points.minByOrNull { pt ->
+                                val hit = curState.draftGraph.points.minByOrNull { pt ->
                                     val px = pad + pt.x * w
-                                    val py = pad + (1f - pt.speed / state.draftGraph.maxSpeed) * h
+                                    val py = pad + (1f - pt.speed / maxS) * h
                                     hypot(offset.x - px, offset.y - py)
                                 }
                                 if (hit != null) {
                                     draggingPointId = hit.id
-                                    onSelectPoint(hit.id)
+                                    latestOnSelectPoint(hit.id)
                                 }
                             },
                             onDragEnd = { draggingPointId = null },
@@ -574,12 +318,13 @@ fun SpeedGraphEditorScreen(
                         ) { change, _ ->
                             val id = draggingPointId ?: return@detectDragGestures
                             change.consume()
+                            val maxS = latestState.draftGraph.maxSpeed.coerceAtLeast(1f)
                             val pad = 28f
                             val w = (size.width - pad * 2).coerceAtLeast(1f)
                             val h = (size.height - pad * 2).coerceAtLeast(1f)
                             val nx = ((change.position.x - pad) / w).coerceIn(0.03f, 0.97f)
-                            val speed = ((1f - (change.position.y - pad) / h).coerceIn(0f, 1f)) * state.draftGraph.maxSpeed
-                            onMovePoint(id, nx, speed)
+                            val speed = ((1f - (change.position.y - pad) / h).coerceIn(0f, 1f)) * maxS
+                            latestOnMovePoint(id, nx, speed)
                         }
                     }
             ) {

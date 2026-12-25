@@ -1,8 +1,6 @@
 package com.example.features.editor.tools
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -11,37 +9,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.LocalS5Palette
 import com.example.ui.theme.S5KeyframeRed
 
 /**
- * Dedicated Keyframe Add/Remove dynamic toggle tool button & custom diamond icon
- * for the editor Control Bar.
+ * Custom diamond glyph used for Keyframe Add/Remove toggle controls.
  */
-@Composable
-fun KeyframeToolButton(
-    isRemoveMode: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalS5Palette.current
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.testTag("control_keyframe_button")
-    ) {
-        KeyframePlusGlyph(
-            color = palette.textPrimary,
-            isRemoveMode = isRemoveMode,
-            modifier = if (isRemoveMode) {
-                Modifier.size(width = 28.dp, height = 28.dp)
-            } else {
-                Modifier.size(width = 24.dp, height = 26.dp)
-            }
-        )
-    }
-}
 
 @Composable
 fun KeyframePlusGlyph(

@@ -1,8 +1,6 @@
 package com.example.features.editor.tools
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -10,29 +8,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.LocalS5Palette
 
 /**
- * Dedicated Curve Graph tool button & custom icon for the editor Control Bar.
+ * Custom easing curve icon glyph used in the editor timeline controls.
  */
-@Composable
-fun CurveGraphToolButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalS5Palette.current
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.testTag("control_curve_button")
-    ) {
-        CurveGraphGlyph(
-            color = palette.textPrimary,
-            modifier = Modifier.size(23.dp)
-        )
-    }
-}
 
 @Composable
 fun CurveGraphGlyph(

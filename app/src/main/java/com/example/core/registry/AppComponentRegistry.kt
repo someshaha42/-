@@ -141,7 +141,7 @@ object AppComponentRegistry {
             name = "Isolated Editor Toolbar Tools",
             category = ComponentCategory.EDITOR_TOOL,
             sourcePath = "app/src/main/java/com/example/features/editor/tools/",
-            purpose = "Self-contained micro-tools (PlayPause, Undo, Redo, Split, Delete, Keyframe, Fullscreen, Splitter, Export).",
+            purpose = "Self-contained micro-tools (PlayPause, Undo, Redo, Split, Delete, Keyframe glyph, Curve glyph, Fullscreen).",
             linkedTo = listOf("editor_screen", "icon_registry"),
             iconGroup = "AppIcons.Editor"
         ),
@@ -170,26 +170,26 @@ object AppComponentRegistry {
             category = ComponentCategory.PANEL,
             sourcePath = "app/src/main/java/com/example/features/panels/ProjectSettingsExportPanel.kt",
             purpose = "Create-project configuration, aspect ratio/resolution settings, and export progress/result UI.",
-            linkedTo = listOf("export_manager", "aspect_ratio_controls"),
+            linkedTo = listOf("export_manager"),
             iconGroup = "AppIcons.Media"
         ),
 
         // --- Graphs & Audio FX ---
         ComponentDescriptor(
             id = "graphs_screen",
-            name = "Curve & Speed Graph Screens",
+            name = "Speed Graph Screen",
             category = ComponentCategory.GRAPH_AND_AUDIO,
             sourcePath = "app/src/main/java/com/example/features/graphs/CurveAndSpeedGraphScreens.kt",
-            purpose = "Interactive cubic Bezier curve editor and point-based speed graph editor.",
+            purpose = "Point-based speed graph editor (inline Bezier curve editing lives in option_panels).",
             linkedTo = listOf("keyframe_services", "core/service/ClipSpeedCurveService.kt"),
             iconGroup = "AppIcons.AudioAndSpeed"
         ),
         ComponentDescriptor(
             id = "audio_fx_screen",
-            name = "Audio FX, EQ & Eraser Screens",
+            name = "Eraser Mask Screen",
             category = ComponentCategory.GRAPH_AND_AUDIO,
             sourcePath = "app/src/main/java/com/example/features/audiofx/AudioFxAndEraserScreens.kt",
-            purpose = "Full-screen Audio FX chain, equalizer, and interactive eraser mask workspace.",
+            purpose = "Interactive eraser mask workspace (dead Audio FX/EQ overlays removed).",
             linkedTo = listOf("eraser_renderer", "editor_viewmodel"),
             iconGroup = "AppIcons.Common"
         ),
