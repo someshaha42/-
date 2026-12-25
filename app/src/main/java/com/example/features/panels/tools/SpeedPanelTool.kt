@@ -60,8 +60,10 @@ import com.example.core.model.ClipSpeedMode
 import com.example.core.model.ClipSpeedPreset
 import com.example.core.model.SpeedCurveCategory
 import com.example.core.service.ClipSpeedCurveService
+import androidx.compose.ui.graphics.toArgb
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
+import com.example.ui.theme.LocalS5Palette
 import java.util.Locale
 import kotlin.math.abs
 
@@ -150,7 +152,7 @@ fun SpeedPanelBody(
                     ) {
                         Text(
                             text = ClipSpeedCurveService.formatDuration(originalDurationSec),
-                            color = com.example.ui.theme.S5SoftWhite,
+                            color = LocalS5Palette.current.textPrimary,
                             fontFamily = JetBrainsMonoFont,
                             fontWeight = FontWeight.Medium,
                             fontSize = 11.5.sp,
@@ -165,7 +167,7 @@ fun SpeedPanelBody(
                         )
                         Text(
                             text = ClipSpeedCurveService.formatDuration(effectiveDurationSec),
-                            color = if (hasDurationChanged) SpeedPanelAccentPink else com.example.ui.theme.S5SoftWhite,
+                            color = if (hasDurationChanged) SpeedPanelAccentPink else LocalS5Palette.current.textPrimary,
                             fontFamily = JetBrainsMonoFont,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 11.5.sp,
@@ -324,7 +326,7 @@ fun SpeedPanelBody(
                                 Column {
                                     Text(
                                         text = "Auto Pinch",
-                                        color = com.example.ui.theme.S5SoftWhite,
+                                        color = LocalS5Palette.current.textPrimary,
                                         fontFamily = InterFont,
                                         fontWeight = FontWeight.SemiBold,
                                         fontSize = 14.sp
@@ -346,9 +348,9 @@ fun SpeedPanelBody(
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
                                     checkedTrackColor = SpeedPanelAccentPink,
-                                    uncheckedThumbColor = com.example.ui.theme.S5TextSecondary,
-                                    uncheckedTrackColor = com.example.ui.theme.S5NavyElevated,
-                                    uncheckedBorderColor = com.example.ui.theme.S5GlassBorder
+                                    uncheckedThumbColor = LocalS5Palette.current.textSecondary,
+                                    uncheckedTrackColor = LocalS5Palette.current.cardElevated,
+                                    uncheckedBorderColor = LocalS5Palette.current.borderSubtle
                                 )
                             )
                         }
@@ -403,7 +405,7 @@ fun SpeedPanelBody(
                 Icon(
                     imageVector = AppIcons.Common.reset,
                     contentDescription = "Reset",
-                    tint = com.example.ui.theme.S5SoftWhite,
+                    tint = LocalS5Palette.current.textPrimary,
                     modifier = Modifier.size(23.dp)
                 )
             }
@@ -463,12 +465,13 @@ fun SpeedPanelBody(
                             }
                         }
                 ) {
+                    val addPointGlyphColor = LocalS5Palette.current.textPrimary
                     Canvas(modifier = Modifier.size(24.dp)) {
                         val cx = size.width * 0.44f
                         val cy = size.height * 0.56f
                         val r = size.width * 0.31f
                         drawCircle(
-                            color = com.example.ui.theme.S5SoftWhite,
+                            color = addPointGlyphColor,
                             radius = r,
                             center = Offset(cx, cy),
                             style = Stroke(width = 1.8.dp.toPx())
@@ -477,7 +480,7 @@ fun SpeedPanelBody(
                         val sy = cy - r * 0.78f
                         val half = 3.8.dp.toPx()
                         drawLine(
-                            color = com.example.ui.theme.S5SoftWhite,
+                            color = addPointGlyphColor,
                             start = Offset(sx - half, sy),
                             end = Offset(sx + half, sy),
                             strokeWidth = 1.8.dp.toPx(),
@@ -485,7 +488,7 @@ fun SpeedPanelBody(
                         )
                         if (!isRemoveMode) {
                             drawLine(
-                                color = com.example.ui.theme.S5SoftWhite,
+                                color = addPointGlyphColor,
                                 start = Offset(sx, sy - half),
                                 end = Offset(sx, sy + half),
                                 strokeWidth = 1.8.dp.toPx(),
@@ -518,7 +521,7 @@ private fun SpeedCurveCategoryPill(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (selected) com.example.ui.theme.S5AccentBlueSurface else Color.Transparent)
+                .background(if (selected) LocalS5Palette.current.accentBlueSurface else Color.Transparent)
                 .padding(horizontal = 13.dp, vertical = 5.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -545,7 +548,7 @@ private fun SpeedBottomTabPill(
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) com.example.ui.theme.S5AccentBlueSurface else Color.Transparent)
+            .background(if (selected) LocalS5Palette.current.accentBlueSurface else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 7.dp)
             .testTag(testTag),
@@ -584,6 +587,13 @@ private fun HorizontalRulerControl(
     val normalizedPos = remember(value, stops) { valueToRulerPosition(value, stops) }
     val latestNormalizedPos by rememberUpdatedState(normalizedPos)
 
+    val palette = LocalS5Palette.current
+    val activeTickColor = palette.textPrimary
+    val inactiveLabelArgb = palette.textSecondary.toArgb()
+    val activeLabelArgb = palette.textPrimary.toArgb()
+    val minorTickColor = palette.textMuted.copy(alpha = 0.55f)
+    val majorGridColor = SpeedPanelGrid
+    val needleAccentColor = SpeedPanelAccentPink
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -593,7 +603,7 @@ private fun HorizontalRulerControl(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(10.dp))
-                .background(com.example.ui.theme.S5AccentBlueSurface)
+                .background(palette.accentBlueSurface)
                 .pointerInput(defaultValue) {
                     detectTapGestures(onDoubleTap = { latestOnChange(defaultValue) })
                 }
@@ -616,7 +626,7 @@ private fun HorizontalRulerControl(
                 .fillMaxWidth()
                 .height(66.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(com.example.ui.theme.S5NavyRecessed)
+                .background(palette.cardRecessed)
                 .testTag(testTag)
                 .pointerInput(stops) {
                     awaitEachGesture {
@@ -650,12 +660,12 @@ private fun HorizontalRulerControl(
                 val minorTop = baseBottom - 9.dp.toPx()
 
                 val labelPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                    color = android.graphics.Color.argb(200, 71, 85, 105)
+                    color = inactiveLabelArgb
                     textSize = 10.sp.toPx()
                     textAlign = android.graphics.Paint.Align.CENTER
                 }
                 val activeLabelPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                    color = android.graphics.Color.rgb(24, 29, 39)
+                    color = activeLabelArgb
                     textSize = 10.5.sp.toPx()
                     typeface = android.graphics.Typeface.DEFAULT_BOLD
                     textAlign = android.graphics.Paint.Align.CENTER
@@ -668,7 +678,7 @@ private fun HorizontalRulerControl(
                     if (mx in -40.dp.toPx()..(size.width + 40.dp.toPx())) {
                         val isNearCenter = abs(mx - centerX) < 12.dp.toPx()
                         drawLine(
-                            color = if (isNearCenter) com.example.ui.theme.S5SoftWhite else Color(0xFF94A3B8),
+                            color = if (isNearCenter) activeTickColor else palette.textMuted,
                             start = Offset(mx, majorTop),
                             end = Offset(mx, baseBottom),
                             strokeWidth = if (isNearCenter) 2.dp.toPx() else 1.5.dp.toPx(),
@@ -689,7 +699,7 @@ private fun HorizontalRulerControl(
                             val tx = centerX + ((i + frac) - normalizedPos) * intervalPx
                             if (tx in -4.dp.toPx()..(size.width + 4.dp.toPx())) {
                                 drawLine(
-                                    color = Color(0xFF4B505E),
+                                    color = minorTickColor,
                                     start = Offset(tx, minorTop),
                                     end = Offset(tx, baseBottom),
                                     strokeWidth = 1.dp.toPx(),
@@ -702,7 +712,7 @@ private fun HorizontalRulerControl(
 
                 // Subtle bottom baseline under ticks
                 drawLine(
-                    color = SpeedPanelGrid.copy(alpha = 0.6f),
+                    color = majorGridColor.copy(alpha = 0.6f),
                     start = Offset(0f, baseBottom + 1.dp.toPx()),
                     end = Offset(size.width, baseBottom + 1.dp.toPx()),
                     strokeWidth = 1.dp.toPx()
@@ -710,14 +720,14 @@ private fun HorizontalRulerControl(
 
                 // Fixed bright pink/red center needle
                 drawLine(
-                    color = SpeedPanelAccentPink,
+                    color = needleAccentColor,
                     start = Offset(centerX, 6.dp.toPx()),
                     end = Offset(centerX, baseBottom + 4.dp.toPx()),
                     strokeWidth = 2.6.dp.toPx(),
                     cap = StrokeCap.Round
                 )
                 drawCircle(
-                    color = SpeedPanelAccentPink,
+                    color = needleAccentColor,
                     radius = 3.2.dp.toPx(),
                     center = Offset(centerX, 6.dp.toPx())
                 )

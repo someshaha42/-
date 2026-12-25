@@ -45,12 +45,13 @@ import androidx.compose.ui.unit.sp
 import com.example.core.model.LayerMaskData
 import com.example.core.model.LayerMaskShape
 import com.example.ui.theme.InterFont
+import com.example.ui.theme.LocalS5Palette
 import java.util.Locale
 
-private val MaskPanelBg = com.example.ui.theme.S5NavyBg
-private val MaskPanelCapsule = com.example.ui.theme.S5NavySurface
-private val MaskIconInactive = com.example.ui.theme.S5TextMuted
-private val MaskAccentGreen = com.example.ui.theme.S5AccentBlue
+private val MaskPanelBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgTop
+private val MaskPanelCapsule: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+private val MaskIconInactive: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textMuted
+private val MaskAccentGreen: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
 
 /**
  * Clean Mask Option Panel:
@@ -100,7 +101,7 @@ fun MaskPanelBody(
                     .semantics { contentDescription = if (mask.inverted) "Un-invert mask" else "Invert mask" }
             ) {
                 InvertSplitIcon(
-                    tint = if (mask.inverted && canAdjustActive) com.example.ui.theme.S5AccentBlue else com.example.ui.theme.S5SoftWhite,
+                    tint = if (mask.inverted && canAdjustActive) LocalS5Palette.current.accentBlue else LocalS5Palette.current.textPrimary,
                     highlighted = mask.inverted && canAdjustActive,
                     modifier = Modifier.size(26.dp)
                 )
@@ -112,7 +113,7 @@ fun MaskPanelBody(
             ) {
                 Text(
                     text = "Mask",
-                    color = com.example.ui.theme.S5SoftWhite,
+                    color = LocalS5Palette.current.textPrimary,
                     fontFamily = InterFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
@@ -192,12 +193,12 @@ fun MaskPanelBody(
                 val isSelected = mask.shape == shape
                 val isCommittedInStack = shape != LayerMaskShape.NONE && mask.isShapeCommitted(shape)
                 val iconTint = when {
-                    isSelected -> com.example.ui.theme.S5AccentBlue
-                    isCommittedInStack -> com.example.ui.theme.S5SoftWhite
+                    isSelected -> LocalS5Palette.current.accentBlue
+                    isCommittedInStack -> LocalS5Palette.current.textPrimary
                     else -> MaskIconInactive
                 }
                 val labelColor = when {
-                    isSelected -> com.example.ui.theme.S5AccentBlue
+                    isSelected -> LocalS5Palette.current.accentBlue
                     isCommittedInStack -> MaskAccentGreen
                     else -> MaskIconInactive
                 }

@@ -54,17 +54,18 @@ import com.example.core.model.ClipSpeedPreset
 import com.example.core.model.SpeedCurveCategory
 import com.example.core.service.ClipSpeedCurveService
 import com.example.ui.theme.InterFont
+import com.example.ui.theme.LocalS5Palette
 import java.util.Locale
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
-internal val SpeedPanelAccentPink = com.example.ui.theme.S5AccentBlue
-internal val SpeedPanelBg = com.example.ui.theme.S5NavyBg
-internal val SpeedPanelSurface = com.example.ui.theme.S5NavySurface
-internal val SpeedPanelBorder = com.example.ui.theme.S5GlassBorder
-internal val SpeedPanelGrid = com.example.ui.theme.S5NavyDivider
-internal val SpeedPanelPillInactive = com.example.ui.theme.S5NavyElevated
-internal val SpeedPanelTextMuted = com.example.ui.theme.S5TextSecondary
+internal val SpeedPanelAccentPink: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+internal val SpeedPanelBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgTop
+internal val SpeedPanelSurface: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+internal val SpeedPanelBorder: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.borderSubtle
+internal val SpeedPanelGrid: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.divider
+internal val SpeedPanelPillInactive: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardElevated
+internal val SpeedPanelTextMuted: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
 
 private val SPEED_GRID_TICKS = listOf(
     10.0 to "10x",
@@ -135,6 +136,10 @@ fun ClipSpeedGraphView(
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Left: Main interactive curve editor canvas
+        val palette = LocalS5Palette.current
+        val curveStrokeColor = palette.textPrimary
+        val gridColor = SpeedPanelGrid
+        val accentPink = SpeedPanelAccentPink
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -318,7 +323,7 @@ fun ClipSpeedGraphView(
                 for (i in 1..3) {
                     val vx = padLeft + (i / 4f) * w
                     drawLine(
-                        color = SpeedPanelGrid.copy(alpha = 0.35f),
+                        color = gridColor.copy(alpha = 0.35f),
                         start = Offset(vx, padTop),
                         end = Offset(vx, bottomY),
                         strokeWidth = 0.8.dp.toPx(),
@@ -331,7 +336,7 @@ fun ClipSpeedGraphView(
                     REMAP_GRID_TICKS.forEach { (valNorm, label) ->
                         val gy = padTop + (1f - valNorm.toFloat()) * h
                         drawLine(
-                            color = SpeedPanelGrid.copy(alpha = if (valNorm == 0.5) 0.8f else 0.55f),
+                            color = gridColor.copy(alpha = if (valNorm == 0.5) 0.8f else 0.55f),
                             start = Offset(padLeft, gy),
                             end = Offset(padLeft + w, gy),
                             strokeWidth = 0.9.dp.toPx(),
@@ -346,7 +351,7 @@ fun ClipSpeedGraphView(
                     }
                     // Subtle diagonal 1x reference line for time-remap curves
                     drawLine(
-                        color = SpeedPanelGrid.copy(alpha = 0.45f),
+                        color = gridColor.copy(alpha = 0.45f),
                         start = Offset(padLeft, bottomY),
                         end = Offset(padLeft + w, padTop),
                         strokeWidth = 0.9.dp.toPx(),
@@ -365,7 +370,7 @@ fun ClipSpeedGraphView(
                             else -> showDenseLabels
                         }
                         drawLine(
-                            color = if (isBaseline) SpeedPanelGrid.copy(alpha = 0.95f) else SpeedPanelGrid.copy(alpha = 0.65f),
+                            color = if (isBaseline) gridColor.copy(alpha = 0.95f) else gridColor.copy(alpha = 0.65f),
                             start = Offset(padLeft, gy),
                             end = Offset(padLeft + w, gy),
                             strokeWidth = if (isBaseline) 1.1.dp.toPx() else 0.9.dp.toPx(),
@@ -422,8 +427,8 @@ fun ClipSpeedGraphView(
                     path = fullFillPath,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            SpeedPanelAccentPink.copy(alpha = 0.22f),
-                            SpeedPanelAccentPink.copy(alpha = 0.03f)
+                            accentPink.copy(alpha = 0.22f),
+                            accentPink.copy(alpha = 0.03f)
                         ),
                         startY = padTop,
                         endY = bottomY
@@ -456,7 +461,7 @@ fun ClipSpeedGraphView(
                             var ox = -h
                             while (ox < span) {
                                 drawLine(
-                                    color = SpeedPanelAccentPink.copy(alpha = 0.40f),
+                                    color = accentPink.copy(alpha = 0.40f),
                                     start = Offset(padLeft + ox, bottomY),
                                     end = Offset(padLeft + ox + h, padTop),
                                     strokeWidth = 1.1.dp.toPx()
@@ -470,7 +475,7 @@ fun ClipSpeedGraphView(
                 // Vertical playhead line spanning the entire graph height
                 val phX = padLeft + playheadX.coerceIn(0f, 1f) * w
                 drawLine(
-                    color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
+                    color = curveStrokeColor.copy(alpha = 0.72f),
                     start = Offset(phX, 0f),
                     end = Offset(phX, size.height),
                     strokeWidth = 1.4.dp.toPx()
@@ -479,7 +484,7 @@ fun ClipSpeedGraphView(
                 // Smooth crisp curve stroke
                 drawPath(
                     path = curvePath,
-                    color = com.example.ui.theme.S5SoftWhite,
+                    color = curveStrokeColor,
                     style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
 
@@ -495,7 +500,7 @@ fun ClipSpeedGraphView(
                         val hx = px + pt.inTangentDx * w
                         val hy = py - pt.inTangentDy * h
                         drawLine(
-                            color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
+                            color = curveStrokeColor.copy(alpha = 0.65f),
                             start = Offset(px, py),
                             end = Offset(hx, hy),
                             strokeWidth = 1.3.dp.toPx(),
@@ -503,7 +508,7 @@ fun ClipSpeedGraphView(
                         )
                         val isActiveHandle = activeDragTarget == SpeedGraphDragTarget.TANGENT_IN
                         drawCircle(
-                            color = SpeedPanelAccentPink,
+                            color = accentPink,
                             radius = if (isActiveHandle) 6.5.dp.toPx() else 5.2.dp.toPx(),
                             center = Offset(hx, hy)
                         )
@@ -518,7 +523,7 @@ fun ClipSpeedGraphView(
                         val hx = px + pt.outTangentDx * w
                         val hy = py - pt.outTangentDy * h
                         drawLine(
-                            color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
+                            color = curveStrokeColor.copy(alpha = 0.65f),
                             start = Offset(px, py),
                             end = Offset(hx, hy),
                             strokeWidth = 1.3.dp.toPx(),
@@ -526,7 +531,7 @@ fun ClipSpeedGraphView(
                         )
                         val isActiveHandle = activeDragTarget == SpeedGraphDragTarget.TANGENT_OUT
                         drawCircle(
-                            color = SpeedPanelAccentPink,
+                            color = accentPink,
                             radius = if (isActiveHandle) 6.5.dp.toPx() else 5.2.dp.toPx(),
                             center = Offset(hx, hy)
                         )
@@ -553,7 +558,7 @@ fun ClipSpeedGraphView(
 
                     if (isActivelyDragged) {
                         drawCircle(
-                            color = SpeedPanelAccentPink.copy(alpha = 0.25f),
+                            color = accentPink.copy(alpha = 0.25f),
                             radius = 13.dp.toPx(),
                             center = Offset(px, py)
                         )
@@ -569,8 +574,8 @@ fun ClipSpeedGraphView(
                     drawDiamondNode(
                         center = Offset(px, py),
                         halfSize = dRadius,
-                        fillColor = if (isSelected) SpeedPanelAccentPink else Color.White,
-                        strokeColor = if (isSelected) Color.White else com.example.ui.theme.S5SoftWhite,
+                        fillColor = if (isSelected) accentPink else Color.White,
+                        strokeColor = if (isSelected) Color.White else curveStrokeColor,
                         strokeWidthPx = if (isSelected) 2.dp.toPx() else 1.5.dp.toPx()
                     )
                 }
@@ -586,7 +591,7 @@ fun ClipSpeedGraphView(
                     val by = (tp.y - 14.dp.toPx() - bubbleH - 4.dp.toPx()).coerceAtLeast(3.dp.toPx())
 
                     drawRoundRect(
-                        color = SpeedPanelAccentPink,
+                        color = accentPink,
                         topLeft = Offset(bx, by),
                         size = Size(bubbleW, bubbleH),
                         cornerRadius = CornerRadius(bubbleH * 0.5f, bubbleH * 0.5f)
@@ -600,7 +605,7 @@ fun ClipSpeedGraphView(
                         lineTo(ptrX, by + bubbleH + 4.5.dp.toPx())
                         close()
                     }
-                    drawPath(pointerPath, color = SpeedPanelAccentPink)
+                    drawPath(pointerPath, color = accentPink)
 
                     val textPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                         color = android.graphics.Color.WHITE
@@ -650,12 +655,14 @@ fun ClipSpeedGraphView(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
+                    val presetStrokeColor = if (isSelected) palette.textPrimary else palette.textSecondary
+                    val presetNodeStroke = palette.textPrimary
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (isSelected) com.example.ui.theme.S5AccentBlueSurface else SpeedPanelSurface)
+                            .background(if (isSelected) palette.accentBlueSurface else SpeedPanelSurface)
                             .border(
                                 width = if (isSelected) 1.8.dp else 1.dp,
                                 color = if (isSelected) SpeedPanelAccentPink else SpeedPanelBorder,
@@ -673,14 +680,14 @@ fun ClipSpeedGraphView(
                             // Baseline
                             if (presetData.isTimeRemap) {
                                 drawLine(
-                                    color = SpeedPanelGrid.copy(alpha = 0.5f),
+                                    color = gridColor.copy(alpha = 0.5f),
                                     start = Offset(padX, bottomY),
                                     end = Offset(padX + w, padY),
                                     strokeWidth = 0.8.dp.toPx()
                                 )
                             } else {
                                 drawLine(
-                                    color = SpeedPanelGrid.copy(alpha = 0.65f),
+                                    color = gridColor.copy(alpha = 0.65f),
                                     start = Offset(padX, padY + h * 0.5f),
                                     end = Offset(padX + w, padY + h * 0.5f),
                                     strokeWidth = 0.8.dp.toPx()
@@ -715,13 +722,13 @@ fun ClipSpeedGraphView(
                             if (presetData.isTimeRemap) {
                                 drawPath(
                                     path = fillPath,
-                                    color = SpeedPanelAccentPink.copy(alpha = if (isSelected) 0.24f else 0.10f)
+                                    color = accentPink.copy(alpha = if (isSelected) 0.24f else 0.10f)
                                 )
                             }
 
                             drawPath(
                                 path = path,
-                                color = if (isSelected) com.example.ui.theme.S5SoftWhite else com.example.ui.theme.S5TextSecondary,
+                                color = presetStrokeColor,
                                 style = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                             )
 
@@ -733,8 +740,8 @@ fun ClipSpeedGraphView(
                                 drawDiamondNode(
                                     center = Offset(px, py),
                                     halfSize = if (isEndpoint) 2.2.dp.toPx() else 1.9.dp.toPx(),
-                                    fillColor = if (isSelected || !isEndpoint) SpeedPanelAccentPink else Color.White,
-                                    strokeColor = com.example.ui.theme.S5SoftWhite,
+                                    fillColor = if (isSelected || !isEndpoint) accentPink else Color.White,
+                                    strokeColor = presetNodeStroke,
                                     strokeWidthPx = 0.7.dp.toPx()
                                 )
                             }

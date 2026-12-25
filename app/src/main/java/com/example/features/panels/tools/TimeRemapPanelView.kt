@@ -61,6 +61,7 @@ import com.example.core.model.TimeRemapControl
 import com.example.core.service.ClipSpeedCurveService
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
+import com.example.ui.theme.LocalS5Palette
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -361,12 +362,16 @@ private fun TimeRemapPresetCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
+        val palette = LocalS5Palette.current
+        val previewStrokeColor = if (selected) SpeedPanelAccentPink else palette.textPrimary.copy(alpha = 0.72f)
+        val previewGridColor = SpeedPanelGrid
+        val previewAccentPink = SpeedPanelAccentPink
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (selected) com.example.ui.theme.S5AccentBlueSurface else SpeedPanelSurface)
+                .background(if (selected) palette.accentBlueSurface else SpeedPanelSurface)
                 .border(
                     width = if (selected) 1.8.dp else 1.dp,
                     color = if (selected) SpeedPanelAccentPink else SpeedPanelBorder,
@@ -384,7 +389,7 @@ private fun TimeRemapPresetCard(
 
                 // Subtle diagonal baseline reference
                 drawLine(
-                    color = SpeedPanelGrid.copy(alpha = 0.45f),
+                    color = previewGridColor.copy(alpha = 0.45f),
                     start = Offset(padX, bottomY),
                     end = Offset(padX + w, padTop),
                     strokeWidth = 0.8.dp.toPx()
@@ -418,12 +423,12 @@ private fun TimeRemapPresetCard(
                 if (!revFill.isEmpty) {
                     drawPath(
                         path = revFill,
-                        color = SpeedPanelAccentPink.copy(alpha = if (selected) 0.28f else 0.14f)
+                        color = previewAccentPink.copy(alpha = if (selected) 0.28f else 0.14f)
                     )
                 }
                 drawPath(
                     path = curvePath,
-                    color = if (selected) SpeedPanelAccentPink else com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
+                    color = previewStrokeColor,
                     style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
             }
@@ -481,9 +486,14 @@ private fun TimeRemapTickRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        val palette = LocalS5Palette.current
+        val nearTickColor = palette.textPrimary
+        val majorTickColor = palette.textSecondary
+        val minorTickColor = palette.textMuted.copy(alpha = 0.65f)
+        val needleColor = SpeedPanelAccentPink
         Text(
             text = label,
-            color = com.example.ui.theme.S5SoftWhite,
+            color = palette.textPrimary,
             fontFamily = InterFont,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp,
@@ -497,7 +507,7 @@ private fun TimeRemapTickRow(
                 .weight(1f)
                 .height(34.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(com.example.ui.theme.S5NavyRecessed)
+                .background(palette.cardRecessed)
                 .testTag(testTag)
                 .pointerInput(minValue, maxValue) {
                     awaitEachGesture {
@@ -545,9 +555,9 @@ private fun TimeRemapTickRow(
                     val tBot = if (isMajor) bottomY + 2.dp.toPx() else bottomY - 2.dp.toPx()
                     drawLine(
                         color = when {
-                            near -> com.example.ui.theme.S5SoftWhite
-                            isMajor -> Color(0xFF64748B)
-                            else -> Color(0xFF94A3B8).copy(alpha = 0.7f)
+                            near -> nearTickColor
+                            isMajor -> majorTickColor
+                            else -> minorTickColor
                         },
                         start = Offset(tx, tTop),
                         end = Offset(tx, tBot),
@@ -558,7 +568,7 @@ private fun TimeRemapTickRow(
 
                 // Active vertical needle
                 drawLine(
-                    color = SpeedPanelAccentPink,
+                    color = needleColor,
                     start = Offset(needleX, 3.dp.toPx()),
                     end = Offset(needleX, size.height - 3.dp.toPx()),
                     strokeWidth = 2.6.dp.toPx(),
@@ -573,7 +583,7 @@ private fun TimeRemapTickRow(
                 .width(54.dp)
                 .height(30.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(com.example.ui.theme.S5AccentBlueSurface)
+                .background(palette.accentBlueSurface)
                 .pointerInput(defaultValue) {
                     detectTapGestures(onDoubleTap = {
                         latestOnStart()
@@ -608,9 +618,10 @@ private fun TimeRemapRepeatsRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        val palette = LocalS5Palette.current
         Text(
             text = "Repeats",
-            color = com.example.ui.theme.S5SoftWhite,
+            color = palette.textPrimary,
             fontFamily = InterFont,
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp
@@ -627,7 +638,7 @@ private fun TimeRemapRepeatsRow(
                     .minimumInteractiveComponentSize()
                     .size(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(com.example.ui.theme.S5NavyRecessed)
+                    .background(palette.cardRecessed)
                     .alpha(if (repeats > 1) 1f else 0.35f)
                     .clickable(enabled = repeats > 1, onClick = onDecrement)
                     .testTag("time_repeats_minus"),
@@ -636,7 +647,7 @@ private fun TimeRemapRepeatsRow(
                 Icon(
                     imageVector = AppIcons.Common.remove,
                     contentDescription = "Decrease repeats",
-                    tint = com.example.ui.theme.S5SoftWhite,
+                    tint = palette.textPrimary,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -646,7 +657,7 @@ private fun TimeRemapRepeatsRow(
                     .width(44.dp)
                     .height(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(com.example.ui.theme.S5AccentBlueSurface),
+                    .background(palette.accentBlueSurface),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -664,7 +675,7 @@ private fun TimeRemapRepeatsRow(
                     .minimumInteractiveComponentSize()
                     .size(34.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(com.example.ui.theme.S5NavyRecessed)
+                    .background(palette.cardRecessed)
                     .alpha(if (repeats < 10) 1f else 0.35f)
                     .clickable(enabled = repeats < 10, onClick = onIncrement)
                     .testTag("time_repeats_plus"),
@@ -673,7 +684,7 @@ private fun TimeRemapRepeatsRow(
                 Icon(
                     imageVector = AppIcons.Common.add,
                     contentDescription = "Increase repeats",
-                    tint = com.example.ui.theme.S5SoftWhite,
+                    tint = palette.textPrimary,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -703,6 +714,9 @@ private fun InteractiveTimeRemapCurveBox(
     }
     var activeDragTarget by remember { mutableStateOf<RemapDragTarget?>(null) }
 
+    val curveStrokeColor = LocalS5Palette.current.textPrimary
+    val graphGridColor = SpeedPanelGrid
+    val graphAccentPink = SpeedPanelAccentPink
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
@@ -864,7 +878,7 @@ private fun InteractiveTimeRemapCurveBox(
             listOf(1.0 to "100%", 0.5 to "50%", 0.0 to "0%").forEach { (v, txt) ->
                 val gy = padTop + (1f - v.toFloat()) * h
                 drawLine(
-                    color = SpeedPanelGrid.copy(alpha = if (v == 0.5) 0.7f else 0.45f),
+                    color = graphGridColor.copy(alpha = if (v == 0.5) 0.7f else 0.45f),
                     start = Offset(padLeft, gy),
                     end = Offset(padLeft + w, gy),
                     strokeWidth = 0.8.dp.toPx(),
@@ -875,7 +889,7 @@ private fun InteractiveTimeRemapCurveBox(
 
             // Diagonal 1x linear guide
             drawLine(
-                color = SpeedPanelGrid.copy(alpha = 0.42f),
+                color = graphGridColor.copy(alpha = 0.42f),
                 start = Offset(padLeft, bottomY),
                 end = Offset(padLeft + w, padTop),
                 strokeWidth = 0.8.dp.toPx(),
@@ -913,7 +927,7 @@ private fun InteractiveTimeRemapCurveBox(
             drawPath(
                 path = fillPath,
                 brush = Brush.verticalGradient(
-                    colors = listOf(SpeedPanelAccentPink.copy(alpha = 0.20f), SpeedPanelAccentPink.copy(alpha = 0.02f)),
+                    colors = listOf(graphAccentPink.copy(alpha = 0.20f), graphAccentPink.copy(alpha = 0.02f)),
                     startY = padTop,
                     endY = bottomY
                 )
@@ -941,7 +955,7 @@ private fun InteractiveTimeRemapCurveBox(
                     var ox = -h
                     while (ox < span) {
                         drawLine(
-                            color = SpeedPanelAccentPink.copy(alpha = 0.42f),
+                            color = graphAccentPink.copy(alpha = 0.42f),
                             start = Offset(padLeft + ox, bottomY),
                             end = Offset(padLeft + ox + h, padTop),
                             strokeWidth = 1.dp.toPx()
@@ -954,7 +968,7 @@ private fun InteractiveTimeRemapCurveBox(
             // Vertical playhead line
             val phX = padLeft + playheadX.coerceIn(0f, 1f) * w
             drawLine(
-                color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.72f),
+                color = curveStrokeColor.copy(alpha = 0.72f),
                 start = Offset(phX, 0f),
                 end = Offset(phX, size.height),
                 strokeWidth = 1.3.dp.toPx()
@@ -963,7 +977,7 @@ private fun InteractiveTimeRemapCurveBox(
             // Main Time-Remap curve stroke
             drawPath(
                 path = curvePath,
-                color = com.example.ui.theme.S5SoftWhite,
+                color = curveStrokeColor,
                 style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
 
@@ -977,28 +991,28 @@ private fun InteractiveTimeRemapCurveBox(
                     val hx = px + pt.inTangentDx * w
                     val hy = py - pt.inTangentDy * h
                     drawLine(
-                        color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
+                        color = curveStrokeColor.copy(alpha = 0.65f),
                         start = Offset(px, py),
                         end = Offset(hx, hy),
                         strokeWidth = 1.2.dp.toPx(),
                         pathEffect = handleDash
                     )
                     val active = activeDragTarget == RemapDragTarget.TANGENT_IN
-                    drawCircle(SpeedPanelAccentPink, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy))
+                    drawCircle(graphAccentPink, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy))
                     drawCircle(Color.White, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy), style = Stroke(1.4.dp.toPx()))
                 }
                 if (selIdx < safeCurve.points.lastIndex) {
                     val hx = px + pt.outTangentDx * w
                     val hy = py - pt.outTangentDy * h
                     drawLine(
-                        color = com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f),
+                        color = curveStrokeColor.copy(alpha = 0.65f),
                         start = Offset(px, py),
                         end = Offset(hx, hy),
                         strokeWidth = 1.2.dp.toPx(),
                         pathEffect = handleDash
                     )
                     val active = activeDragTarget == RemapDragTarget.TANGENT_OUT
-                    drawCircle(SpeedPanelAccentPink, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy))
+                    drawCircle(graphAccentPink, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy))
                     drawCircle(Color.White, if (active) 5.8.dp.toPx() else 4.6.dp.toPx(), Offset(hx, hy), style = Stroke(1.4.dp.toPx()))
                 }
             }
@@ -1014,8 +1028,8 @@ private fun InteractiveTimeRemapCurveBox(
                 drawRemapDiamond(
                     center = Offset(px, py),
                     halfSize = if (isSel) 6.5.dp.toPx() else 5.dp.toPx(),
-                    fill = if (isSel) SpeedPanelAccentPink else Color.White,
-                    stroke = if (isSel) Color.White else com.example.ui.theme.S5SoftWhite,
+                    fill = if (isSel) graphAccentPink else Color.White,
+                    stroke = if (isSel) Color.White else curveStrokeColor,
                     strokeWidth = if (isSel) 1.8.dp.toPx() else 1.4.dp.toPx()
                 )
                 if (isDrag) {
@@ -1033,7 +1047,7 @@ private fun InteractiveTimeRemapCurveBox(
                 val maxBx = (size.width - bw - padX).coerceAtLeast(padX)
                 val bx = (tp.x - bw * 0.5f).coerceIn(padX, maxBx)
                 val by = (tp.y - 12.dp.toPx() - bh).coerceAtLeast(2.dp.toPx())
-                drawRoundRect(SpeedPanelAccentPink, Offset(bx, by), Size(bw, bh), CornerRadius(bh * 0.5f, bh * 0.5f))
+                drawRoundRect(graphAccentPink, Offset(bx, by), Size(bw, bh), CornerRadius(bh * 0.5f, bh * 0.5f))
                 val tpPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                     color = android.graphics.Color.WHITE
                     textSize = 9.5.sp.toPx()

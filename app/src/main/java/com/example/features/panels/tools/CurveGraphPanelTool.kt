@@ -60,6 +60,7 @@ import com.example.core.model.StepCurveData
 import com.example.core.service.BezierCurveService
 import com.example.core.service.KeyframeGraphService
 import com.example.ui.theme.InterFont
+import com.example.ui.theme.LocalS5Palette
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -80,11 +81,11 @@ private fun boxFracYToProgress(fracY: Double): Double = when {
     else -> fracY
 }
 
-private val ValueGraphOuterBg = com.example.ui.theme.S5NavyBg
-private val ValueGraphCardBg = com.example.ui.theme.S5NavySurface
-private val ValueGraphGridLine = Color(0x1C181D27)
-private val ValueGraphRed = com.example.ui.theme.S5AccentBlue
-private val ValueGraphWhite = com.example.ui.theme.S5SoftWhite
+private val ValueGraphOuterBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgTop
+private val ValueGraphCardBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+private val ValueGraphGridLine: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary.copy(alpha = 0.12f)
+private val ValueGraphRed: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+private val ValueGraphWhite: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary
 
 /**
  * Unified Keyframe "Value Graph" Option Panel:
@@ -388,6 +389,10 @@ fun CurveGraphPanelBody(
                     }
                 }
         ) {
+            val graphCardBg = ValueGraphCardBg
+            val graphGridLine = ValueGraphGridLine
+            val graphWhite = ValueGraphWhite
+            val graphRed = ValueGraphRed
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
@@ -403,7 +408,7 @@ fun CurveGraphPanelBody(
 
                 // Dark inner graph card background
                 drawRoundRect(
-                    color = ValueGraphCardBg,
+                    color = graphCardBg,
                     topLeft = Offset(padX, padY),
                     size = Size(w, h),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerPx, cornerPx)
@@ -428,17 +433,17 @@ fun CurveGraphPanelBody(
                     val gridStroke = 0.9.dp.toPx()
                     for (i in 1 until cols) {
                         val x = padX + (w * i / cols.toFloat())
-                        drawLine(ValueGraphGridLine, Offset(x, padY), Offset(x, padY + h), gridStroke)
+                        drawLine(graphGridLine, Offset(x, padY), Offset(x, padY + h), gridStroke)
                     }
                     for (j in 1 until rows) {
                         val y = padY + (h * j / rows.toFloat())
-                        drawLine(ValueGraphGridLine, Offset(padX, y), Offset(padX + w, y), gridStroke)
+                        drawLine(graphGridLine, Offset(padX, y), Offset(padX + w, y), gridStroke)
                     }
                 }
 
                 // Crisp white rounded outer border
                 drawRoundRect(
-                    color = ValueGraphWhite,
+                    color = graphWhite,
                     topLeft = Offset(padX, padY),
                     size = Size(w, h),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerPx, cornerPx),
@@ -488,13 +493,13 @@ fun CurveGraphPanelBody(
                             }
                             drawPath(
                                 curvePath,
-                                color = ValueGraphRed,
+                                color = graphRed,
                                 style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                             )
                         } else {
                             // Direct bold red line connecting the 2 border-constrained endpoints
                             drawLine(
-                                color = ValueGraphRed,
+                                color = graphRed,
                                 start = p1,
                                 end = p2,
                                 strokeWidth = 5.dp.toPx(),
@@ -506,15 +511,15 @@ fun CurveGraphPanelBody(
                         val ep1Radius = if (activeHandle == 1) 14.dp.toPx() else 12.5.dp.toPx()
                         val ep2Radius = if (activeHandle == 2) 14.dp.toPx() else 12.5.dp.toPx()
                         if (activeHandle == 1) {
-                            drawCircle(ValueGraphRed.copy(alpha = 0.28f), radius = 22.dp.toPx(), center = p1)
+                            drawCircle(graphRed.copy(alpha = 0.28f), radius = 22.dp.toPx(), center = p1)
                         }
                         if (activeHandle == 2) {
-                            drawCircle(ValueGraphRed.copy(alpha = 0.28f), radius = 22.dp.toPx(), center = p2)
+                            drawCircle(graphRed.copy(alpha = 0.28f), radius = 22.dp.toPx(), center = p2)
                         }
                         drawCircle(Color(0x66000000), radius = ep1Radius + 1.2.dp.toPx(), center = p1)
-                        drawCircle(ValueGraphRed, radius = ep1Radius, center = p1)
+                        drawCircle(graphRed, radius = ep1Radius, center = p1)
                         drawCircle(Color(0x66000000), radius = ep2Radius + 1.2.dp.toPx(), center = p2)
-                        drawCircle(ValueGraphRed, radius = ep2Radius, center = p2)
+                        drawCircle(graphRed, radius = ep2Radius, center = p2)
                     }
 
                     KeyframeGraphTab.BEZIER -> {
@@ -537,23 +542,23 @@ fun CurveGraphPanelBody(
                         val p2 = Offset(padX + valid.controlPoint2.x * w, padY + (1f - valid.controlPoint2.y) * h)
 
                         // RESTORED ORIGINAL: solid red tangent arms ALWAYS visible
-                        drawLine(ValueGraphRed, origin, p1, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
-                        drawLine(ValueGraphRed, endPt, p2, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
+                        drawLine(graphRed, origin, p1, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
+                        drawLine(graphRed, endPt, p2, strokeWidth = 3.6.dp.toPx(), cap = StrokeCap.Round)
 
                         // Bold red S-curve (smoothly modulated only if BEZIER has its own custom points)
                         drawPath(
                             curvePath,
-                            color = ValueGraphRed,
+                            color = graphRed,
                             style = Stroke(width = 3.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
                         // Solid red endpoint circles
-                        drawCircle(ValueGraphRed, radius = 8.dp.toPx(), center = origin)
-                        drawCircle(ValueGraphRed, radius = 8.dp.toPx(), center = endPt)
+                        drawCircle(graphRed, radius = 8.dp.toPx(), center = origin)
+                        drawCircle(graphRed, radius = 8.dp.toPx(), center = endPt)
 
                         // RESTORED ORIGINAL: draggable red handles with 4 diagonal red mini-arrows ALWAYS visible
-                        drawFourWayArrowHandle(center = p1, isActive = activeHandle == 1, color = ValueGraphRed)
-                        drawFourWayArrowHandle(center = p2, isActive = activeHandle == 2, color = ValueGraphRed)
+                        drawFourWayArrowHandle(center = p1, isActive = activeHandle == 1, color = graphRed)
+                        drawFourWayArrowHandle(center = p2, isActive = activeHandle == 2, color = graphRed)
                     }
 
                     KeyframeGraphTab.BOUNCE -> {
@@ -574,18 +579,18 @@ fun CurveGraphPanelBody(
 
                         drawPath(
                             curvePath,
-                            color = ValueGraphRed,
+                            color = graphRed,
                             style = Stroke(width = 3.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = origin)
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = endPt)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = origin)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = endPt)
 
                         val handlePos = Offset(
                             padX + safeBounce.handleX * w,
                             padY + (1f - safeBounce.handleY) * h
                         )
-                        drawFourWayArrowHandle(center = handlePos, isActive = activeHandle == 1, color = ValueGraphRed)
+                        drawFourWayArrowHandle(center = handlePos, isActive = activeHandle == 1, color = graphRed)
                     }
 
                     KeyframeGraphTab.STEP -> {
@@ -613,7 +618,7 @@ fun CurveGraphPanelBody(
                         )
 
                         drawLine(
-                            color = ValueGraphRed,
+                            color = graphRed,
                             start = h1Pos,
                             end = h2Pos,
                             strokeWidth = 3.dp.toPx(),
@@ -622,15 +627,15 @@ fun CurveGraphPanelBody(
 
                         drawPath(
                             curvePath,
-                            color = ValueGraphRed,
+                            color = graphRed,
                             style = Stroke(width = 3.4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = origin)
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = endPt)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = origin)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = endPt)
 
-                        drawFourWayArrowHandle(center = h1Pos, isActive = activeHandle == 1, color = ValueGraphRed)
-                        drawFourWayArrowHandle(center = h2Pos, isActive = activeHandle == 2, color = ValueGraphRed)
+                        drawFourWayArrowHandle(center = h1Pos, isActive = activeHandle == 1, color = graphRed)
+                        drawFourWayArrowHandle(center = h2Pos, isActive = activeHandle == 2, color = graphRed)
                     }
 
                     else -> {
@@ -656,14 +661,14 @@ fun CurveGraphPanelBody(
                         // Drawn UNCLIPPED over the rounded white border so overshoot curves pop out naturally like the video
                         drawPath(
                             curvePath,
-                            color = ValueGraphRed,
+                            color = graphRed,
                             style = Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                         )
 
                         val startCenter = Offset(padX, mapY(0.0))
                         val endCenter = Offset(padX + w, mapY(1.0))
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = startCenter)
-                        drawCircle(ValueGraphRed, radius = 7.5.dp.toPx(), center = endCenter)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = startCenter)
+                        drawCircle(graphRed, radius = 7.5.dp.toPx(), center = endCenter)
 
                         val handlePos = Offset(
                             padX + safePreset.handleX * w,
@@ -673,7 +678,7 @@ fun CurveGraphPanelBody(
                         val handleRadius = if (isActiveHandle) 11.dp.toPx() else 9.5.dp.toPx()
                         if (isActiveHandle) {
                             drawCircle(
-                                color = ValueGraphRed.copy(alpha = 0.28f),
+                                color = graphRed.copy(alpha = 0.28f),
                                 radius = 20.dp.toPx(),
                                 center = handlePos
                             )
@@ -684,12 +689,12 @@ fun CurveGraphPanelBody(
                             center = handlePos
                         )
                         drawCircle(
-                            color = ValueGraphRed,
+                            color = graphRed,
                             radius = handleRadius,
                             center = handlePos
                         )
                         drawCircle(
-                            color = ValueGraphWhite.copy(alpha = 0.92f),
+                            color = graphWhite.copy(alpha = 0.92f),
                             radius = handleRadius,
                             center = handlePos,
                             style = Stroke(width = if (isActiveHandle) 2.2.dp.toPx() else 1.6.dp.toPx())
@@ -704,10 +709,10 @@ fun CurveGraphPanelBody(
                         val center = Offset(padX + pt.x * w, padY + (1f - pt.y) * h)
                         val isSelected = pt.id == activeSelectedId || pt.id == activeCustomPointId
                         if (isSelected) {
-                            drawCircle(ValueGraphRed.copy(alpha = 0.28f), radius = 16.dp.toPx(), center = center)
+                            drawCircle(graphRed.copy(alpha = 0.28f), radius = 16.dp.toPx(), center = center)
                         }
                         drawCircle(Color(0x88000000), radius = 8.5.dp.toPx(), center = center)
-                        drawCircle(ValueGraphRed, radius = 7.2.dp.toPx(), center = center)
+                        drawCircle(graphRed, radius = 7.2.dp.toPx(), center = center)
                         drawCircle(
                             color = Color.White,
                             radius = 7.2.dp.toPx(),
@@ -722,7 +727,7 @@ fun CurveGraphPanelBody(
                     val thumbRadius = if (isSliderActive) 10.dp.toPx() else 8.6.dp.toPx()
                     if (isSliderActive) {
                         drawCircle(
-                            color = ValueGraphRed.copy(alpha = 0.22f),
+                            color = graphRed.copy(alpha = 0.22f),
                             radius = 18.dp.toPx(),
                             center = sliderThumbCenter
                         )
@@ -733,7 +738,7 @@ fun CurveGraphPanelBody(
                         center = sliderThumbCenter
                     )
                     drawCircle(
-                        color = ValueGraphWhite,
+                        color = graphWhite,
                         radius = thumbRadius,
                         center = sliderThumbCenter
                     )
@@ -760,7 +765,7 @@ fun CurveGraphPanelBody(
                         .align(Alignment.TopEnd)
                         .padding(end = 30.dp, top = 26.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(com.example.ui.theme.S5NavyRecessed)
+                        .background(LocalS5Palette.current.cardRecessed)
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
                     Text(
@@ -858,7 +863,7 @@ private fun GraphStyleTabButton(
     modifier: Modifier = Modifier
 ) {
     val accentColor = if (isSelected) ValueGraphRed else ValueGraphWhite.copy(alpha = 0.65f)
-    val bgColor = if (isSelected) com.example.ui.theme.S5AccentBlueSurface else Color.Transparent
+    val bgColor = if (isSelected) LocalS5Palette.current.accentBlueSurface else Color.Transparent
 
     Box(
         modifier = modifier
@@ -875,6 +880,7 @@ private fun GraphStyleTabButton(
             .testTag("keyframe_graph_tab_${tab.name.lowercase()}"),
         contentAlignment = Alignment.Center
     ) {
+        val lineRed = ValueGraphRed
         Canvas(modifier = Modifier.size(30.dp)) {
             val w = size.width
             val h = size.height
@@ -889,14 +895,14 @@ private fun GraphStyleTabButton(
                     val leftX = 1.dp.toPx()
                     val rightX = w - 1.dp.toPx()
                     drawLine(
-                        color = ValueGraphRed,
+                        color = lineRed,
                         start = Offset(leftX, cy),
                         end = Offset(rightX, cy),
                         strokeWidth = 2.4.dp.toPx(),
                         cap = StrokeCap.Round
                     )
-                    drawCircle(ValueGraphRed, radius = 3.6.dp.toPx(), center = Offset(leftX + 1.5.dp.toPx(), cy))
-                    drawCircle(ValueGraphRed, radius = 3.6.dp.toPx(), center = Offset(rightX - 1.5.dp.toPx(), cy))
+                    drawCircle(lineRed, radius = 3.6.dp.toPx(), center = Offset(leftX + 1.5.dp.toPx(), cy))
+                    drawCircle(lineRed, radius = 3.6.dp.toPx(), center = Offset(rightX - 1.5.dp.toPx(), cy))
                 }
 
                 KeyframeGraphTab.BEZIER -> {

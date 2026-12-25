@@ -80,14 +80,14 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val TransformPanelBackdrop = com.example.ui.theme.S5NavySurface
-private val TransformRailBg = com.example.ui.theme.S5NavyRecessed
-private val TransformActiveTabBg = com.example.ui.theme.S5AccentBlueSurface
-private val TransformReadoutBg = com.example.ui.theme.S5NavyRecessed
-private val TransformAccentGold = com.example.ui.theme.S5AccentBlue
-private val TransformInactiveIcon = com.example.ui.theme.S5TextSecondary
-private val TransformHintText = com.example.ui.theme.S5TextSecondary
-private val TransformFrameColor = com.example.ui.theme.S5GlassBorder
+private val TransformPanelBackdrop: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+private val TransformRailBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+private val TransformActiveTabBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlueSurface
+private val TransformReadoutBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+private val TransformAccentGold: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+private val TransformInactiveIcon: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
+private val TransformHintText: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
+private val TransformFrameColor: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.borderSubtle
 
 /**
  * Compact centered Transform Option Panel matching the Curve Graph panel's exact
@@ -254,20 +254,21 @@ private fun MoveTransformContent(
                 .testTag("transform_move_pad"),
             contentAlignment = Alignment.Center
         ) {
+            val frameColor = TransformFrameColor
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val b = 14.dp.toPx()
                 val stroke = 1.6.dp.toPx()
                 val w = size.width
                 val h = size.height
                 // 4 subtle corner L-brackets matching the video
-                drawLine(TransformFrameColor, Offset(0f, 0f), Offset(b, 0f), stroke)
-                drawLine(TransformFrameColor, Offset(0f, 0f), Offset(0f, b), stroke)
-                drawLine(TransformFrameColor, Offset(w - b, 0f), Offset(w, 0f), stroke)
-                drawLine(TransformFrameColor, Offset(w, 0f), Offset(w, b), stroke)
-                drawLine(TransformFrameColor, Offset(0f, h), Offset(b, h), stroke)
-                drawLine(TransformFrameColor, Offset(0f, h - b), Offset(0f, h), stroke)
-                drawLine(TransformFrameColor, Offset(w - b, h), Offset(w, h), stroke)
-                drawLine(TransformFrameColor, Offset(w, h - b), Offset(w, h), stroke)
+                drawLine(frameColor, Offset(0f, 0f), Offset(b, 0f), stroke)
+                drawLine(frameColor, Offset(0f, 0f), Offset(0f, b), stroke)
+                drawLine(frameColor, Offset(w - b, 0f), Offset(w, 0f), stroke)
+                drawLine(frameColor, Offset(w, 0f), Offset(w, b), stroke)
+                drawLine(frameColor, Offset(0f, h), Offset(b, h), stroke)
+                drawLine(frameColor, Offset(0f, h - b), Offset(0f, h), stroke)
+                drawLine(frameColor, Offset(w - b, h), Offset(w, h), stroke)
+                drawLine(frameColor, Offset(w, h - b), Offset(w, h), stroke)
 
                 if (moveAxis == TransformMoveAxis.Z) {
                     val cx = w * 0.5f
@@ -492,6 +493,7 @@ private fun RotateTransformContent(
                 .testTag("transform_rotate_dial"),
             contentAlignment = Alignment.Center
         ) {
+            val accentGold = TransformAccentGold
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val radius = (minOf(size.width, size.height) * 0.42f).coerceAtLeast(36.dp.toPx())
                 val center = Offset(size.width * 0.5f, size.height * 0.5f)
@@ -513,7 +515,7 @@ private fun RotateTransformContent(
                     else -> rawMod
                 }
                 drawArc(
-                    color = TransformAccentGold,
+                    color = accentGold,
                     startAngle = 0f,
                     sweepAngle = sweep,
                     useCenter = false,
@@ -730,6 +732,8 @@ private fun ScaleRulerScrubber(
 ) {
     val latestOnScrub by rememberUpdatedState(onScrubDeltaPx)
     var scrollOffsetPx by remember { mutableFloatStateOf(0f) }
+    val tickBaseColor = LocalS5Palette.current.textPrimary
+    val rulerNeedleGold = TransformAccentGold
 
     Canvas(
         modifier = modifier
@@ -751,7 +755,7 @@ private fun ScaleRulerScrubber(
         var index = 0
         while (x < w) {
             val isMajor = ((index + (scrollOffsetPx / spacing).toInt()) % 5 == 0)
-            val tickColor = if (isMajor) com.example.ui.theme.S5SoftWhite.copy(alpha = 0.65f) else com.example.ui.theme.S5SoftWhite.copy(alpha = 0.28f)
+            val tickColor = if (isMajor) tickBaseColor.copy(alpha = 0.65f) else tickBaseColor.copy(alpha = 0.28f)
             val distFromCenter = kotlin.math.abs(x - cx) / (w * 0.5f).coerceAtLeast(1f)
             val fade = (1f - distFromCenter * 0.72f).coerceIn(0.18f, 1f)
             drawLine(
@@ -767,7 +771,7 @@ private fun ScaleRulerScrubber(
 
         // Fixed glowing golden-yellow center needle matching the reference video
         drawLine(
-            color = TransformAccentGold,
+            color = rulerNeedleGold,
             start = Offset(cx, h * 0.04f),
             end = Offset(cx, h * 0.96f),
             strokeWidth = 3.dp.toPx(),

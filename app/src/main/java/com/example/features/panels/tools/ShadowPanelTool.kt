@@ -61,15 +61,15 @@ import com.example.ui.theme.InterFont
 import com.example.ui.theme.LocalS5Palette
 import kotlin.math.roundToInt
 
-internal val ShadowPanelBackdrop = com.example.ui.theme.S5NavySurface
-internal val ShadowRailBg = com.example.ui.theme.S5NavyRecessed
-internal val ShadowActiveTabBg = com.example.ui.theme.S5AccentBlueSurface
-internal val ShadowControlBg = com.example.ui.theme.S5NavyRecessed
-internal val ShadowSegmentBg = com.example.ui.theme.S5NavyElevated
-internal val ShadowAccentOrange = com.example.ui.theme.S5AccentBlue
-internal val ShadowInactiveIcon = com.example.ui.theme.S5TextSecondary
-internal val ShadowTextPrimary = com.example.ui.theme.S5SoftWhite
-internal val ShadowTextMuted = com.example.ui.theme.S5TextSecondary
+internal val ShadowPanelBackdrop: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+internal val ShadowRailBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+internal val ShadowActiveTabBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlueSurface
+internal val ShadowControlBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+internal val ShadowSegmentBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardElevated
+internal val ShadowAccentOrange: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+internal val ShadowInactiveIcon: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
+internal val ShadowTextPrimary: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary
+internal val ShadowTextMuted: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
 
 private enum class ShadowKeypadField(
     val label: String,
@@ -338,6 +338,7 @@ private fun ShadowRailTabButton(
             .testTag("shadow_tab_${tab.name.lowercase()}"),
         contentAlignment = Alignment.Center
     ) {
+        val railBgColor = ShadowRailBg
         Canvas(modifier = Modifier.size(26.dp)) {
             val w = size.width
             val h = size.height
@@ -353,9 +354,9 @@ private fun ShadowRailTabButton(
                         lineTo(w * 0.75f, h * 0.78f)
                     }
                     drawPath(path, iconColor, style = Stroke(sw, cap = StrokeCap.Round, join = StrokeJoin.Round))
-                    drawCircle(ShadowRailBg, radius = 3.2.dp.toPx(), center = Offset(w * 0.22f, h * 0.22f))
+                    drawCircle(railBgColor, radius = 3.2.dp.toPx(), center = Offset(w * 0.22f, h * 0.22f))
                     drawCircle(iconColor, radius = 3.2.dp.toPx(), center = Offset(w * 0.22f, h * 0.22f), style = Stroke(sw))
-                    drawCircle(ShadowRailBg, radius = 3.2.dp.toPx(), center = Offset(w * 0.78f, h * 0.78f))
+                    drawCircle(railBgColor, radius = 3.2.dp.toPx(), center = Offset(w * 0.78f, h * 0.78f))
                     drawCircle(iconColor, radius = 3.2.dp.toPx(), center = Offset(w * 0.78f, h * 0.78f), style = Stroke(sw))
                 }
                 ShadowToolTab.BORDER -> {

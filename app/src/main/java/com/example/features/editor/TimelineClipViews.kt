@@ -40,8 +40,7 @@ import com.example.R
 import com.example.core.model.EditorLayer
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
-import com.example.ui.theme.S5TimelineBadgeBg
-import com.example.ui.theme.S5TimelineTimerCurrent
+import com.example.ui.theme.LocalS5Palette
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -54,15 +53,16 @@ internal fun TimelineClipDurationBadge(
     durationUs: Long,
     modifier: Modifier = Modifier
 ) {
+    val palette = LocalS5Palette.current
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(4.dp))
-            .background(S5TimelineBadgeBg)
+            .background(palette.timelineBadgeBg)
             .padding(horizontal = 4.dp, vertical = 1.dp)
     ) {
         Text(
             text = formatShortClipDuration(durationUs),
-            color = S5TimelineTimerCurrent,
+            color = palette.timelineTimerCurrent,
             fontFamily = JetBrainsMonoFont,
             fontWeight = FontWeight.SemiBold,
             fontSize = 9.5.sp,

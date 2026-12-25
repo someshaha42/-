@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.LocalS5Palette
 import androidx.compose.ui.unit.sp
 import com.example.core.model.DrawingBrushType
 import com.example.core.model.DrawingLayerData
@@ -70,13 +71,13 @@ import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
 import kotlin.math.roundToInt
 
-internal val DrawPanelBg = com.example.ui.theme.S5NavySurface
-internal val DrawRailBg = com.example.ui.theme.S5NavyBar
-internal val DrawControlBg = com.example.ui.theme.S5NavyElevated
-internal val DrawAccent = com.example.ui.theme.S5AccentBlue
-internal val DrawTextPrimary = com.example.ui.theme.S5SoftWhite
-internal val DrawTextMuted = com.example.ui.theme.S5TextSecondary
-private val DrawPreviewCardBg = com.example.ui.theme.S5NavyRecessed
+internal val DrawPanelBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+internal val DrawRailBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.barSurface
+internal val DrawControlBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardElevated
+internal val DrawAccent: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+internal val DrawTextPrimary: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary
+internal val DrawTextMuted: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
+private val DrawPreviewCardBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
 
 /**
  * Clean thin-track custom horizontal slider with coral-orange active fill and circular white thumb.
@@ -120,6 +121,8 @@ internal fun DrawingSliderRow(
                 modifier = Modifier.width(74.dp)
             )
         }
+        val trackBg = DrawControlBg
+        val trackAccent = DrawAccent
         Canvas(
             modifier = Modifier
                 .weight(1f)
@@ -149,14 +152,14 @@ internal fun DrawingSliderRow(
             val corner = CornerRadius(trackHeight * 0.5f, trackHeight * 0.5f)
 
             drawRoundRect(
-                color = DrawControlBg,
+                color = trackBg,
                 topLeft = Offset(left, centerY - trackHeight * 0.5f),
                 size = Size(usableWidth, trackHeight),
                 cornerRadius = corner
             )
             if (thumbX > left) {
                 drawRoundRect(
-                    color = DrawAccent,
+                    color = trackAccent,
                     topLeft = Offset(left, centerY - trackHeight * 0.5f),
                     size = Size(thumbX - left, trackHeight),
                     cornerRadius = corner
@@ -178,7 +181,7 @@ internal fun DrawingSliderRow(
                 .width(42.dp)
                 .height(26.dp)
                 .clip(RoundedCornerShape(6.dp))
-                .background(com.example.ui.theme.S5AccentBlueSurface),
+                .background(LocalS5Palette.current.accentBlueSurface),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -571,8 +574,8 @@ internal fun DrawingScaleAndStabilizerView(
                             )
                         }
                         DrawingRulerType.STRAIGHT -> {
+                            val c = if (isActive) Color.White else DrawTextPrimary
                             Canvas(modifier = Modifier.size(18.dp)) {
-                                val c = if (isActive) Color.White else DrawTextPrimary
                                 drawLine(c, Offset(2f, size.height - 2f), Offset(size.width - 2f, 2f), strokeWidth = 2.2.dp.toPx())
                             }
                         }
@@ -585,8 +588,8 @@ internal fun DrawingScaleAndStabilizerView(
                             )
                         }
                         DrawingRulerType.ELLIPTICAL -> {
+                            val c = if (isActive) Color.White else DrawTextPrimary
                             Canvas(modifier = Modifier.size(20.dp)) {
-                                val c = if (isActive) Color.White else DrawTextPrimary
                                 drawOval(
                                     color = c,
                                     topLeft = Offset(size.width * 0.22f, size.height * 0.08f),
@@ -648,7 +651,7 @@ internal fun DrawingScaleAndStabilizerView(
             )
         }
 
-        HorizontalDivider(color = com.example.ui.theme.S5NavyDivider, thickness = 1.dp)
+        HorizontalDivider(color = LocalS5Palette.current.divider, thickness = 1.dp)
 
         // Section 2: Stabilizer — Real Time ONLY (Constant + Fast Strokes)
         Row(
@@ -751,7 +754,7 @@ private fun StabilizerSliderRow(
                     .minimumInteractiveComponentSize()
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(com.example.ui.theme.S5NavyRecessed)
+                    .background(LocalS5Palette.current.cardRecessed)
                     .clickable(enabled = clamped > 0) { onValueChange((clamped - 5).coerceAtLeast(0)) }
                     .semantics { contentDescription = "Decrease $label" }
                     .testTag("${testTag}_minus"),
@@ -760,6 +763,8 @@ private fun StabilizerSliderRow(
                 Icon(AppIcons.Common.remove, contentDescription = null, tint = DrawTextPrimary, modifier = Modifier.size(14.dp))
             }
 
+            val stabTrackBg = DrawControlBg
+            val stabTrackAccent = DrawAccent
             Canvas(
                 modifier = Modifier
                     .weight(1f)
@@ -787,14 +792,14 @@ private fun StabilizerSliderRow(
                 val corner = CornerRadius(trackHeight * 0.5f, trackHeight * 0.5f)
 
                 drawRoundRect(
-                    color = DrawControlBg,
+                    color = stabTrackBg,
                     topLeft = Offset(left, centerY - trackHeight * 0.5f),
                     size = Size(usableWidth, trackHeight),
                     cornerRadius = corner
                 )
                 if (thumbX > left) {
                     drawRoundRect(
-                        color = DrawAccent,
+                        color = stabTrackAccent,
                         topLeft = Offset(left, centerY - trackHeight * 0.5f),
                         size = Size(thumbX - left, trackHeight),
                         cornerRadius = corner
@@ -817,7 +822,7 @@ private fun StabilizerSliderRow(
                     .minimumInteractiveComponentSize()
                     .size(26.dp)
                     .clip(CircleShape)
-                    .background(com.example.ui.theme.S5NavyRecessed)
+                    .background(LocalS5Palette.current.cardRecessed)
                     .clickable(enabled = clamped < 100) { onValueChange((clamped + 5).coerceAtMost(100)) }
                     .semantics { contentDescription = "Increase $label" }
                     .testTag("${testTag}_plus"),

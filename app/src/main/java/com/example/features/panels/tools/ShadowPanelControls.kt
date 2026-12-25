@@ -49,6 +49,7 @@ import com.example.core.model.EffectPlacement
 import com.example.core.model.StrokeCornerStyle
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
+import com.example.ui.theme.LocalS5Palette
 import kotlin.math.roundToInt
 
 @Composable
@@ -124,6 +125,8 @@ internal fun RulerScrubberRow(
         Box(modifier = Modifier.width(56.dp).height(32.dp).clip(RoundedCornerShape(6.dp)).background(ShadowControlBg.copy(alpha = 0.72f)), contentAlignment = Alignment.Center) {
             Text(label, color = ShadowTextPrimary, fontFamily = InterFont, fontWeight = FontWeight.Medium, fontSize = 11.sp, maxLines = 1)
         }
+        val tickPrimaryColor = ShadowTextPrimary
+        val tickAccentColor = ShadowAccentOrange
         Canvas(
             modifier = Modifier
                 .weight(1f)
@@ -151,10 +154,10 @@ internal fun RulerScrubberRow(
                     val dist = kotlin.math.abs(x - centerX) / (size.width / 2f).coerceAtLeast(1f)
                     val alpha = (1f - dist * 0.8f).coerceIn(0.15f, 0.75f)
                     val isMajor = ((i + 100) % 5 == 0)
-                    drawLine(ShadowTextPrimary.copy(alpha = alpha), Offset(x, if (isMajor) tickTop * 0.75f else tickTop), Offset(x, if (isMajor) tickBottom * 1.06f else tickBottom), if (isMajor) 1.4.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
+                    drawLine(tickPrimaryColor.copy(alpha = alpha), Offset(x, if (isMajor) tickTop * 0.75f else tickTop), Offset(x, if (isMajor) tickBottom * 1.06f else tickBottom), if (isMajor) 1.4.dp.toPx() else 1.dp.toPx(), StrokeCap.Round)
                 }
             }
-            drawLine(ShadowAccentOrange, Offset(centerX, size.height * 0.08f), Offset(centerX, size.height * 0.92f), 2.dp.toPx(), StrokeCap.Round)
+            drawLine(tickAccentColor, Offset(centerX, size.height * 0.08f), Offset(centerX, size.height * 0.92f), 2.dp.toPx(), StrokeCap.Round)
         }
         Box(
             modifier = Modifier
@@ -196,6 +199,7 @@ internal fun StrokeCornerStyleRow(selected: StrokeCornerStyle, onSelect: (Stroke
                     .testTag("shadow_corner_${style.name.lowercase()}"),
                 contentAlignment = Alignment.Center
             ) {
+                val cornerColor = if (isActive) ShadowAccentOrange else ShadowTextPrimary
                 Canvas(modifier = Modifier.size(22.dp)) {
                     val w = size.width
                     val h = size.height
@@ -207,7 +211,7 @@ internal fun StrokeCornerStyleRow(selected: StrokeCornerStyle, onSelect: (Stroke
                             StrokeCornerStyle.BEVEL -> { lineTo(w * 0.14f, h * 0.44f); lineTo(w * 0.44f, h * 0.18f); lineTo(w * 0.84f, h * 0.18f) }
                         }
                     }
-                    drawPath(cornerPath, if (isActive) ShadowAccentOrange else ShadowTextPrimary, style = Stroke(if (isActive) 3.dp.toPx() else 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                    drawPath(cornerPath, cornerColor, style = Stroke(if (isActive) 3.dp.toPx() else 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
             }
         }
@@ -241,9 +245,10 @@ internal fun ShadowInlineNumericKeypad(
     }
     fun confirm() = onConfirm((buffer.toFloatOrNull() ?: initialValue).coerceIn(min, max))
 
-    Column(modifier = Modifier.fillMaxSize().background(com.example.ui.theme.S5NavySurface).padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val palette = LocalS5Palette.current
+    Column(modifier = Modifier.fillMaxSize().background(palette.cardSurface).padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape(8.dp)).background(com.example.ui.theme.S5NavyRecessed).border(1.dp, ShadowAccentOrange, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp),
+            modifier = Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape(8.dp)).background(palette.cardRecessed).border(1.dp, ShadowAccentOrange, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -292,7 +297,8 @@ internal fun ShadowInlineNumericKeypad(
 
 @Composable
 private fun KeypadKey(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    Box(modifier = modifier.fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(if (enabled) com.example.ui.theme.S5NavyElevated else com.example.ui.theme.S5NavyRecessed).clickable(enabled = enabled, onClick = onClick).testTag("shadow_key_$text"), contentAlignment = Alignment.Center) {
+    val palette = LocalS5Palette.current
+    Box(modifier = modifier.fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(if (enabled) palette.cardElevated else palette.cardRecessed).clickable(enabled = enabled, onClick = onClick).testTag("shadow_key_$text"), contentAlignment = Alignment.Center) {
         Text(text, color = if (enabled) ShadowTextPrimary else ShadowTextMuted.copy(alpha = 0.35f), fontFamily = JetBrainsMonoFont, fontWeight = FontWeight.Medium, fontSize = 14.sp)
     }
 }

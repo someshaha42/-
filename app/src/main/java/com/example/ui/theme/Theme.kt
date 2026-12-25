@@ -1,9 +1,11 @@
 package com.example.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -25,52 +27,44 @@ val PermanentMarkerFont = FontFamily(Font(R.font.permanent_marker, FontWeight.No
 val JetBrainsMonoFont = FontFamily(Font(R.font.jetbrains_mono, FontWeight.Normal))
 
 // ---------------------------------------------------------------------------------------------
-// UNIFIED BRIGHT CLEAN OPEN UI DESIGN TOKENS
-// Solid light surfaces, soft translucency, high-contrast crisp icons, zero harsh dark gradients.
-//   Primary Workspace : #F6F8FA (soft clean daylight white)
-//   Bars / Surfaces   : #FFFFFF (crisp pure white)
-//   Soft Tints / Well : #E9EEF4 (calm flat neutral)
-//   Primary Accent    : #2563EB (clean solid vivid blue)
-//   Success Green     : #16A34A
-//   Danger Red        : #DC2626
-//   Primary Ink       : #181D27 (high-contrast crisp slate)
-//   Secondary Ink     : #475569
+// UNIFIED BRIGHT LIGHT & NEUTRAL CHARCOAL DARK DESIGN TOKENS
+// Flat solid colors + soft translucency, zero harsh navy glare, zero nested borders/gradients.
 // ---------------------------------------------------------------------------------------------
-val S5NavyBg = Color(0xFFF6F8FA)             // Clean bright workspace background
-val S5NavyBgMid = Color(0xFFF2F5F8)          // Soft solid surface tone
-val S5NavyDeep = Color(0xFFECEFF4)           // Calm light canvas backdrop
-val S5NavyBar = Color(0xFFFFFFFF)            // Crisp solid white bars & toolbars
-val S5NavySurface = Color(0xFFFFFFFF)        // Clean solid white panels & sheets
-val S5NavySurfaceTop = Color(0xFFFFFFFF)     // Flat solid stop (no gradient glare)
-val S5NavySurfaceBottom = Color(0xFFFFFFFF)  // Flat solid stop (no gradient glare)
-val S5NavyElevated = Color(0xFFEBEEF3)       // Soft neutral fill for subtle highlights
-val S5NavyRecessed = Color(0xFFE8ECF2)       // Soft solid groove for sliders & tracks
-val S5NavyPressed = Color(0xFFDCE2EC)        // Subtle pressed state wash
-val S5NavyDivider = Color(0xFFE2E7EF)        // Gentle hairline divider
-val S5GlassBorder = Color(0xFFD5DCE6)        // Subtle neutral edge (used sparingly)
-val S5GlassHighlight = Color(0x14181D27)     // Soft translucent 8% slate hairline
-val S5GlassShadow = Color(0x140F172A)        // Gentle soft shadow tint
 
-// Accent & semantic highlights (clean flat solid colors)
-val S5AccentBlue = Color(0xFF2563EB)         // Primary crisp solid blue
-val S5AccentBlueBright = Color(0xFF2563EB)   // Unified flat solid blue
-val S5AccentBlueDeep = Color(0xFF1D4ED8)     // Pressed / deeper blue
-val S5AccentBlueSurface = Color(0xFFE8F0FE)  // Soft translucent blue wash
-val S5AccentBlueGlow = Color(0x222563EB)     // Very subtle blue wash
+// Light palette tokens (bright clean daylight white)
+val S5NavyBg = Color(0xFFF6F8FA)
+val S5NavyBgMid = Color(0xFFF2F5F8)
+val S5NavyDeep = Color(0xFFECEFF4)
+val S5NavyBar = Color(0xFFFFFFFF)
+val S5NavySurface = Color(0xFFFFFFFF)
+val S5NavySurfaceTop = Color(0xFFFFFFFF)
+val S5NavySurfaceBottom = Color(0xFFFFFFFF)
+val S5NavyElevated = Color(0xFFEBEEF3)
+val S5NavyRecessed = Color(0xFFE8ECF2)
+val S5NavyPressed = Color(0xFFDCE2EC)
+val S5NavyDivider = Color(0xFFE2E7EF)
+val S5GlassBorder = Color(0xFFD5DCE6)
+val S5GlassHighlight = Color(0x14181D27)
+val S5GlassShadow = Color(0x140F172A)
 
-val S5SuccessGreen = Color(0xFF16A34A)       // Clean solid green
-val S5SuccessGreenSurface = Color(0xFFE6F6EC)// Soft green wash
-val S5DangerRed = Color(0xFFDC2626)          // Clean solid red
-val S5DangerRedSurface = Color(0xFFFDEAEA)   // Soft red wash
+val S5AccentBlue = Color(0xFF2563EB)
+val S5AccentBlueBright = Color(0xFF2563EB)
+val S5AccentBlueDeep = Color(0xFF1D4ED8)
+val S5AccentBlueSurface = Color(0xFFE8F0FE)
+val S5AccentBlueGlow = Color(0x222563EB)
 
-// Typography & icon inks (crisp dark ink on bright white surfaces)
-val S5SoftWhite = Color(0xFF181D27)          // Primary Ink (high contrast on white)
-val S5TextSecondary = Color(0xFF475569)      // Secondary Ink
-val S5TextMuted = Color(0xFF64748B)          // Inactive / metadata ink
-val S5OnAccentBlue = Color(0xFFFFFFFF)       // Crisp white ink on solid blue accent
-val S5OnLightControl = Color(0xFF181D27)     // Crisp dark ink on light controls
+val S5SuccessGreen = Color(0xFF16A34A)
+val S5SuccessGreenSurface = Color(0xFFE6F6EC)
+val S5DangerRed = Color(0xFFDC2626)
+val S5DangerRedSurface = Color(0xFFFDEAEA)
 
-// Backward-compatible semantic aliases routed through the bright clean palette
+val S5SoftWhite = Color(0xFF181D27)
+val S5TextSecondary = Color(0xFF475569)
+val S5TextMuted = Color(0xFF64748B)
+val S5OnAccentBlue = Color(0xFFFFFFFF)
+val S5OnLightControl = Color(0xFF181D27)
+
+// Backward-compatible aliases
 val S5DeepBlueBlack = S5NavyBg
 val S5CanvasBackdrop = S5NavyDeep
 val S5CharcoalBar = S5NavyBar
@@ -82,28 +76,47 @@ val S5Divider = S5NavyDivider
 val S5BorderSubtle = S5GlassBorder
 
 // Harmonized clip & semantic accents
-val S5AudioClipBlue = Color(0xFF3B82F6)      // Clean solid audio clip blue
-val S5AudioWaveBlue = Color(0xFF1E40AF)      // Crisp audio waveform strokes
-val S5TextClipViolet = Color(0xFF6366F1)     // Clean indigo text clip
-val S5EffectClipAmber = Color(0xFFD97706)    // Warm amber secondary highlight
-val S5SelectionWhite = Color(0xFF181D27)     // High-contrast selection stroke fallback
-val S5ScrimOverlay = Color(0x660F172A)       // Soft translucent scrim
-val S5KeyframeRed = Color(0xFFDC2626)        // Vivid red for active keyframe markers
+val S5AudioClipBlue = Color(0xFF3B82F6)
+val S5AudioWaveBlue = Color(0xFF1E40AF)
+val S5TextClipViolet = Color(0xFF6366F1)
+val S5EffectClipAmber = Color(0xFFD97706)
+val S5SelectionWhite = Color(0xFF181D27)
+val S5ScrimOverlay = Color(0x660F172A)
+val S5KeyframeRed = Color(0xFFDC2626)
 
-// Timeline surface tokens harmonized into the bright clean open UI
-val S5TimelineBg = Color(0xFFF3F5F8)          // Bright calm timeline background
-val S5TimelineSlot = Color(0xFFE6EBF1)        // Soft solid track lane groove
-val S5TimelineSlotBorder = Color(0x00000000)  // No noisy slot borders
-val S5TimelineRulerText = Color(0xFF475569)   // Sharp readable ruler timestamps
-val S5TimelineRulerDot = Color(0xFF94A3B8)    // Clean subtle midpoint dot
-val S5TimelineTimerCurrent = Color(0xFF181D27)// Crisp primary playhead time
-val S5TimelineTimerTotal = Color(0xFF64748B)  // Clean muted total duration
-val S5TimelinePlayhead = Color(0xFF181D27)    // Sharp vertical playhead needle
-val S5TimelineSelection = Color(0xFF2563EB)   // Clean solid blue selection frame
-val S5TimelineHandleNotch = Color(0xFFFFFFFF) // Crisp white grip notch inside blue trim handle
-val S5TimelineReorderGold = Color(0xFFD97706) // Clear amber horizontal reorder guide
-val S5TimelineBadgeBg = Color(0xE0FFFFFF)     // Soft translucent white duration badge
-val S5TimelineClipBorder = Color(0x1F181D27)  // Very gentle hairline on unselected clips
+// Light Timeline defaults (dynamic runtime values live on S5Palette)
+val S5TimelineBg = Color(0xFFF3F5F8)
+val S5TimelineSlot = Color(0xFFE6EBF1)
+val S5TimelineSlotBorder = Color(0x00000000)
+val S5TimelineRulerText = Color(0xFF475569)
+val S5TimelineRulerDot = Color(0xFF94A3B8)
+val S5TimelineTimerCurrent = Color(0xFF181D27)
+val S5TimelineTimerTotal = Color(0xFF64748B)
+val S5TimelinePlayhead = Color(0xFF181D27)
+val S5TimelineSelection = Color(0xFF2563EB)
+val S5TimelineHandleNotch = Color(0xFFFFFFFF)
+val S5TimelineReorderGold = Color(0xFFD97706)
+val S5TimelineBadgeBg = Color(0xE0FFFFFF)
+val S5TimelineClipBorder = Color(0x1F181D27)
+
+// Dark Mode neutral matte charcoal palette (matching Quick Settings reference aesthetic)
+private val S5DarkBg = Color(0xFF1E1E20)
+private val S5DarkBgDeep = Color(0xFF171719)
+private val S5DarkBar = Color(0xFF242427)
+private val S5DarkSurface = Color(0xFF2A2A2E)
+private val S5DarkElevated = Color(0xFF3B3B40)
+private val S5DarkRecessed = Color(0xFF323236)
+private val S5DarkPressed = Color(0xFF48484E)
+private val S5DarkDivider = Color(0xFF3A3A3F)
+private val S5DarkBorder = Color(0xFF46464C)
+private val S5DarkTextPrimary = Color(0xFFF2F2F4)
+private val S5DarkTextSecondary = Color(0xFFC2C4CA)
+private val S5DarkTextMuted = Color(0xFF8E929B)
+private val S5DarkAccent = Color(0xFF4F8FF7)
+private val S5DarkAccentDeep = Color(0xFF3B74D8)
+private val S5DarkAccentSurface = Color(0x3D6BA2FF) // Soft translucent highlight
+private val S5DarkSuccessSurface = Color(0xFF1D3A2A)
+private val S5DarkDangerSurface = Color(0xFF3F2022)
 
 // Semantic compatibility aliases
 val S5Red = S5AccentBlue
@@ -160,12 +173,24 @@ data class S5Palette(
     val playhead: Color,
     val scrim: Color,
     val toolbarSurface: Color,
-    val redPrimary: Color = S5AccentBlue,
-    val redHighlight: Color = S5AccentBlueBright,
-    val redShadow: Color = S5AccentBlueDeep,
-    val greenAccent: Color = S5SuccessGreen
+    val timelineBg: Color,
+    val timelineSlot: Color,
+    val timelineRulerText: Color,
+    val timelineRulerDot: Color,
+    val timelineTimerCurrent: Color,
+    val timelineTimerTotal: Color,
+    val timelinePlayhead: Color,
+    val timelineSelection: Color,
+    val timelineHandleNotch: Color,
+    val timelineReorderGold: Color,
+    val timelineBadgeBg: Color,
+    val timelineClipBorder: Color,
+    val redPrimary: Color = accentBlue,
+    val redHighlight: Color = accentBlueBright,
+    val redShadow: Color = accentBlueDeep,
+    val greenAccent: Color = successGreen
 ) {
-    /** Flat solid bright workspace background (zero dark gradients). */
+    /** Flat solid workspace background (zero gradients). */
     val backgroundBrush: Brush
         get() = Brush.verticalGradient(colors = listOf(bgTop, bgTop))
 
@@ -181,19 +206,16 @@ data class S5Palette(
     val accentBrush: Brush
         get() = Brush.verticalGradient(colors = listOf(accentBlue, accentBlue))
 
-    /** Ultra-subtle transparent hairline stroke so UI stays open and box-free. */
+    /** Transparent stroke so UI stays open and box-free. */
     val glassBorderBrush: Brush
         get() = Brush.verticalGradient(
-            colors = listOf(
-                borderSubtle.copy(alpha = 0.0f),
-                borderSubtle.copy(alpha = 0.0f)
-            )
+            colors = listOf(Color.Transparent, Color.Transparent)
         )
 
     /** Subtle flat active border stroke. */
     val activeBorderBrush: Brush
         get() = Brush.verticalGradient(
-            colors = listOf(accentBlue.copy(alpha = 0.70f), accentBlue.copy(alpha = 0.70f))
+            colors = listOf(accentBlue.copy(alpha = 0.72f), accentBlue.copy(alpha = 0.72f))
         )
 
     val redGlossyBrush: Brush
@@ -241,11 +263,73 @@ val LightS5Palette = S5Palette(
     selectionBorder = S5AccentBlue,
     playhead = S5SoftWhite,
     scrim = S5ScrimOverlay,
-    toolbarSurface = Color(0xF5FFFFFF) // Clean solid white with soft translucency
+    toolbarSurface = Color(0xF5FFFFFF),
+    timelineBg = S5TimelineBg,
+    timelineSlot = S5TimelineSlot,
+    timelineRulerText = S5TimelineRulerText,
+    timelineRulerDot = S5TimelineRulerDot,
+    timelineTimerCurrent = S5TimelineTimerCurrent,
+    timelineTimerTotal = S5TimelineTimerTotal,
+    timelinePlayhead = S5TimelinePlayhead,
+    timelineSelection = S5TimelineSelection,
+    timelineHandleNotch = S5TimelineHandleNotch,
+    timelineReorderGold = S5TimelineReorderGold,
+    timelineBadgeBg = S5TimelineBadgeBg,
+    timelineClipBorder = S5TimelineClipBorder
 )
 
-// Keep unified bright clean daylight identity across the whole app
-val DarkS5Palette = LightS5Palette
+val DarkS5Palette = S5Palette(
+    isDark = true,
+    bgTop = S5DarkBg,
+    bgBottom = S5DarkBg,
+    barSurface = S5DarkBar,
+    rowSurface = S5DarkRecessed,
+    cardSurface = S5DarkSurface,
+    cardElevated = S5DarkElevated,
+    cardPressed = S5DarkPressed,
+    cardRecessed = S5DarkRecessed,
+    divider = S5DarkDivider,
+    borderSubtle = S5DarkBorder,
+    glassHighlight = Color(0x1FFFFFFF),
+    canvasBackdrop = S5DarkBgDeep,
+    canvasCheckerDark = Color(0xFF232326),
+    canvasCheckerLight = Color(0xFF2E2E33),
+    textPrimary = S5DarkTextPrimary,
+    textSecondary = S5DarkTextSecondary,
+    textMuted = S5DarkTextMuted,
+    onPrimaryAction = Color(0xFFFFFFFF),
+    accentBlue = S5DarkAccent,
+    accentBlueBright = S5DarkAccent,
+    accentBlueDeep = S5DarkAccentDeep,
+    accentBlueSurface = S5DarkAccentSurface,
+    accentBlueGlow = Color(0x284F8FF7),
+    successGreen = Color(0xFF4ADE80),
+    successGreenSurface = S5DarkSuccessSurface,
+    dangerRed = Color(0xFFF87171),
+    dangerRedSurface = S5DarkDangerSurface,
+    clipBlockTop = S5DarkElevated,
+    clipBlockBottom = S5DarkElevated,
+    audioClip = Color(0xFF3B82F6),
+    audioWave = Color(0xFF93C5FD),
+    textClip = Color(0xFF818CF8),
+    effectAccent = S5DarkAccent,
+    selectionBorder = S5DarkAccent,
+    playhead = S5DarkTextPrimary,
+    scrim = Color(0x99000000),
+    toolbarSurface = Color(0xF0242427),
+    timelineBg = Color(0xFF1A1A1C),
+    timelineSlot = Color(0xFF2E2E32),
+    timelineRulerText = Color(0xFFA7ABB4),
+    timelineRulerDot = Color(0xFF5D6068),
+    timelineTimerCurrent = S5DarkTextPrimary,
+    timelineTimerTotal = S5DarkTextMuted,
+    timelinePlayhead = S5DarkTextPrimary,
+    timelineSelection = S5DarkAccent,
+    timelineHandleNotch = Color(0xFF1A1A1C),
+    timelineReorderGold = Color(0xFFF59E0B),
+    timelineBadgeBg = Color(0xD91E1E20),
+    timelineClipBorder = Color(0x26FFFFFF)
+)
 
 val LocalS5Palette = staticCompositionLocalOf { LightS5Palette }
 
@@ -279,6 +363,36 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant = S5NavyDivider
 )
 
+private val DarkColorScheme = darkColorScheme(
+    primary = S5DarkAccent,
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFF2E3C56),
+    onPrimaryContainer = S5DarkTextPrimary,
+    secondary = S5DarkAccent,
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = S5DarkElevated,
+    onSecondaryContainer = S5DarkTextPrimary,
+    tertiary = Color(0xFF4ADE80),
+    onTertiary = Color(0xFF0E1F15),
+    error = Color(0xFFF87171),
+    onError = Color(0xFF2B0F10),
+    errorContainer = S5DarkDangerSurface,
+    onErrorContainer = S5DarkTextPrimary,
+    background = S5DarkBg,
+    onBackground = S5DarkTextPrimary,
+    surface = S5DarkBar,
+    onSurface = S5DarkTextPrimary,
+    surfaceVariant = S5DarkElevated,
+    onSurfaceVariant = S5DarkTextSecondary,
+    surfaceContainerLowest = S5DarkBgDeep,
+    surfaceContainerLow = S5DarkBg,
+    surfaceContainer = S5DarkBar,
+    surfaceContainerHigh = S5DarkSurface,
+    surfaceContainerHighest = S5DarkElevated,
+    outline = S5DarkBorder,
+    outlineVariant = S5DarkDivider
+)
+
 val S5Shapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),
@@ -293,55 +407,58 @@ val S5Typography = Typography(
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
-        letterSpacing = (-0.3).sp,
-        color = S5SoftWhite
+        letterSpacing = (-0.3).sp
     ),
     titleLarge = TextStyle(
         fontFamily = InterFont,
         fontWeight = FontWeight.Bold,
         fontSize = 19.sp,
         lineHeight = 25.sp,
-        letterSpacing = (-0.2).sp,
-        color = S5SoftWhite
+        letterSpacing = (-0.2).sp
     ),
     titleMedium = TextStyle(
         fontFamily = InterFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
-        lineHeight = 22.sp,
-        color = S5SoftWhite
+        lineHeight = 22.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = InterFont,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
-        lineHeight = 20.sp,
-        color = S5SoftWhite
+        lineHeight = 20.sp
     ),
     labelMedium = TextStyle(
         fontFamily = InterFont,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
-        lineHeight = 16.sp,
-        color = S5TextSecondary
+        lineHeight = 16.sp
     ),
     labelSmall = TextStyle(
         fontFamily = JetBrainsMonoFont,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
-        lineHeight = 14.sp,
-        color = S5TextMuted
+        lineHeight = 14.sp
     )
 )
 
 @Composable
 fun S5EditorTheme(
-    @Suppress("UNUSED_PARAMETER") themeMode: ThemeMode = ThemeMode.LIGHT,
+    themeMode: ThemeMode = ThemeMode.LIGHT,
     content: @Composable () -> Unit
 ) {
-    CompositionLocalProvider(LocalS5Palette provides LightS5Palette) {
+    val systemDark = isSystemInDarkTheme()
+    val useDark = when (themeMode) {
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+        ThemeMode.SYSTEM -> systemDark
+    }
+    val palette = if (useDark) DarkS5Palette else LightS5Palette
+    val colorScheme = if (useDark) DarkColorScheme else LightColorScheme
+
+    CompositionLocalProvider(LocalS5Palette provides palette) {
         MaterialTheme(
-            colorScheme = LightColorScheme,
+            colorScheme = colorScheme,
             typography = S5Typography,
             shapes = S5Shapes,
             content = content

@@ -91,18 +91,6 @@ import com.example.features.editor.tools.KeyframePlusGlyph
 import com.example.ui.theme.InterFont
 import com.example.ui.theme.JetBrainsMonoFont
 import com.example.ui.theme.LocalS5Palette
-import com.example.ui.theme.S5TimelineBg
-import com.example.ui.theme.S5TimelineClipBorder
-import com.example.ui.theme.S5TimelineHandleNotch
-import com.example.ui.theme.S5TimelinePlayhead
-import com.example.ui.theme.S5TimelineReorderGold
-import com.example.ui.theme.S5TimelineRulerDot
-import com.example.ui.theme.S5TimelineRulerText
-import com.example.ui.theme.S5TimelineSelection
-import com.example.ui.theme.S5TimelineSlot
-import com.example.ui.theme.S5TimelineSlotBorder
-import com.example.ui.theme.S5TimelineTimerCurrent
-import com.example.ui.theme.S5TimelineTimerTotal
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withTimeoutOrNull
@@ -398,12 +386,12 @@ fun TimelineBarSection(
         }
     }
 
-    val rulerLabelStyle = remember {
+    val rulerLabelStyle = remember(palette.timelineRulerText) {
         TextStyle(
             fontFamily = JetBrainsMonoFont,
             fontWeight = FontWeight.Normal,
             fontSize = 10.sp,
-            color = S5TimelineRulerText,
+            color = palette.timelineRulerText,
             fontFeatureSettings = "tnum"
         )
     }
@@ -411,7 +399,7 @@ fun TimelineBarSection(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .background(S5TimelineBg)
+            .background(palette.timelineBg)
             .onGloballyPositioned { coords ->
                 val bounds = coords.boundsInRoot()
                 rootLeftPx = bounds.left
@@ -524,7 +512,7 @@ fun TimelineBarSection(
                         modifier = Modifier
                             .width(halfViewport)
                             .fillMaxHeight()
-                            .background(S5TimelineBg)
+                            .background(palette.timelineBg)
                     )
 
                     // Main Timeline Region (origin x = 0 is 00:00; right edge stops flush at endingPointUs)
@@ -574,7 +562,7 @@ fun TimelineBarSection(
                                             val halfX = x + (stepSec * 0.5f) * pxPerSecPx
                                             if (halfX <= contentWidthPx + 2f) {
                                                 drawCircle(
-                                                    color = S5TimelineRulerDot,
+                                                    color = palette.timelineRulerDot,
                                                     radius = dotRadiusPx,
                                                     center = Offset(halfX, centerY)
                                                 )
@@ -617,7 +605,7 @@ fun TimelineBarSection(
                                                     .width(2.dp)
                                                     .height(totalTracksHeight)
                                                     .zIndex(1f)
-                                                    .background(S5TimelinePlayhead.copy(alpha = 0.72f))
+                                                    .background(palette.timelinePlayhead.copy(alpha = 0.72f))
                                             )
                                         }
                                         if (currentTimeUs >= endingUs - 10_000L) {
@@ -628,7 +616,7 @@ fun TimelineBarSection(
                                                     .width(2.dp)
                                                     .height(totalTracksHeight)
                                                     .zIndex(1f)
-                                                    .background(S5TimelinePlayhead.copy(alpha = 0.72f))
+                                                    .background(palette.timelinePlayhead.copy(alpha = 0.72f))
                                             )
                                         }
 
@@ -638,20 +626,20 @@ fun TimelineBarSection(
                                                     .width(timelineContentWidth.coerceAtLeast(180.dp))
                                                     .height(trackHeight)
                                                     .clip(RoundedCornerShape(CLIP_CORNER_RADIUS_DP))
-                                                    .background(S5TimelineSlot)
-                                                    .border(0.5.dp, S5TimelineSlotBorder, RoundedCornerShape(CLIP_CORNER_RADIUS_DP)),
+                                                    .background(palette.timelineSlot)
+                                                    .border(0.5.dp, Color.Transparent, RoundedCornerShape(CLIP_CORNER_RADIUS_DP)),
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Text(
                                                     text = "Add media clip",
-                                                    color = S5TimelineRulerText,
+                                                    color = palette.timelineRulerText,
                                                     fontFamily = InterFont,
                                                     fontWeight = FontWeight.Medium,
                                                     fontSize = 11.sp
                                                 )
                                             }
                                         } else {
-                                            // Recessed #262626 rounded track slots (exact video lane appearance)
+                                            // Recessed rounded track slots
                                             val slotWidthDp = timelineContentWidth.coerceAtLeast(120.dp)
                                             trackRows.indices.forEach { rIdx ->
                                                 Box(
@@ -660,8 +648,8 @@ fun TimelineBarSection(
                                                         .width(slotWidthDp)
                                                         .height(trackHeight)
                                                         .clip(RoundedCornerShape(CLIP_CORNER_RADIUS_DP))
-                                                        .background(S5TimelineSlot)
-                                                        .border(0.5.dp, S5TimelineSlotBorder, RoundedCornerShape(CLIP_CORNER_RADIUS_DP))
+                                                        .background(palette.timelineSlot)
+                                                        .border(0.5.dp, Color.Transparent, RoundedCornerShape(CLIP_CORNER_RADIUS_DP))
                                                 )
                                             }
 
@@ -679,7 +667,7 @@ fun TimelineBarSection(
                                                         .fillMaxWidth()
                                                         .height(2.dp)
                                                         .zIndex(14f)
-                                                        .background(S5TimelineReorderGold)
+                                                        .background(palette.timelineReorderGold)
                                                 )
                                             }
 
@@ -729,7 +717,7 @@ fun TimelineBarSection(
                                                         val barBackgroundColor = when {
                                                             isAudio -> palette.audioClip
                                                             isText -> palette.textClip
-                                                            else -> S5TimelineSlot
+                                                            else -> palette.timelineSlot
                                                         }
 
                                                         val snappedRowOffsetDp = if (isDraggingThis) {
@@ -766,7 +754,7 @@ fun TimelineBarSection(
                                                                             val cr = CLIP_CORNER_RADIUS_DP.toPx()
                                                                                 .coerceAtMost(minOf(size.width, size.height) / 2f)
                                                                             drawRoundRect(
-                                                                                color = S5TimelineSelection,
+                                                                                color = palette.timelineSelection,
                                                                                 topLeft = Offset(half, half),
                                                                                 size = Size(
                                                                                     (size.width - borderW).coerceAtLeast(0f),
@@ -778,7 +766,7 @@ fun TimelineBarSection(
                                                                         } else {
                                                                             val cr = CLIP_CORNER_RADIUS_DP.toPx()
                                                                             drawRoundRect(
-                                                                                color = S5TimelineClipBorder,
+                                                                                color = palette.timelineClipBorder,
                                                                                 topLeft = Offset(0.5.dp.toPx(), 0.5.dp.toPx()),
                                                                                 size = Size(
                                                                                     (size.width - 1.dp.toPx()).coerceAtLeast(0f),
@@ -1034,7 +1022,7 @@ fun TimelineBarSection(
                                                                     isAudio -> TimelineAudioClipContent(
                                                                         layer = layer,
                                                                         waveColor = palette.audioWave,
-                                                                        labelColor = S5TimelineTimerCurrent,
+                                                                        labelColor = palette.timelineTimerCurrent,
                                                                         widthDp = widthDp,
                                                                         startPad = contentStartPad,
                                                                         endPad = contentEndPad,
@@ -1055,7 +1043,7 @@ fun TimelineBarSection(
                                                                             ?: layer.name
                                                                         Text(
                                                                             text = displayText,
-                                                                            color = S5TimelineTimerCurrent,
+                                                                            color = palette.timelineTimerCurrent,
                                                                             fontFamily = InterFont,
                                                                             fontWeight = FontWeight.SemiBold,
                                                                             fontSize = 11.5.sp,
@@ -1204,7 +1192,7 @@ fun TimelineBarSection(
                                                                             modifier = Modifier
                                                                                 .width(handleVisualW)
                                                                                 .fillMaxHeight()
-                                                                                .background(S5TimelineSelection),
+                                                                                .background(palette.timelineSelection),
                                                                             contentAlignment = Alignment.Center
                                                                         ) {
                                                                             Box(
@@ -1212,7 +1200,7 @@ fun TimelineBarSection(
                                                                                     .width(2.dp)
                                                                                     .height(14.dp)
                                                                                     .clip(RoundedCornerShape(1.dp))
-                                                                                    .background(S5TimelineHandleNotch)
+                                                                                    .background(palette.timelineHandleNotch)
                                                                             )
                                                                         }
                                                                     }
@@ -1318,7 +1306,7 @@ fun TimelineBarSection(
                                                                             modifier = Modifier
                                                                                 .width(handleVisualW)
                                                                                 .fillMaxHeight()
-                                                                                .background(S5TimelineSelection),
+                                                                                .background(palette.timelineSelection),
                                                                             contentAlignment = Alignment.Center
                                                                         ) {
                                                                             Box(
@@ -1326,7 +1314,7 @@ fun TimelineBarSection(
                                                                                     .width(2.dp)
                                                                                     .height(14.dp)
                                                                                     .clip(RoundedCornerShape(1.dp))
-                                                                                    .background(S5TimelineHandleNotch)
+                                                                                    .background(palette.timelineHandleNotch)
                                                                             )
                                                                         }
                                                                     }
@@ -1448,7 +1436,7 @@ fun TimelineBarSection(
                                             .width(1.5.dp)
                                             .fillMaxHeight()
                                             .zIndex(15f)
-                                            .background(S5TimelinePlayhead)
+                                            .background(palette.timelinePlayhead)
                                     )
                                 }
                             }
@@ -1468,7 +1456,7 @@ fun TimelineBarSection(
                     .offset(y = rulerToTracksGap)
                     .height(trackHeight)
                     .zIndex(26f)
-                    .background(S5TimelineBg.copy(alpha = 0.92f))
+                    .background(palette.timelineBg.copy(alpha = 0.92f))
                     .padding(start = 6.dp, end = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Start
@@ -1488,7 +1476,7 @@ fun TimelineBarSection(
                     Icon(
                         imageVector = AppIcons.Common.close,
                         contentDescription = "Close without saving",
-                        tint = S5TimelineTimerCurrent,
+                        tint = palette.timelineTimerCurrent,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -1508,7 +1496,7 @@ fun TimelineBarSection(
                     Icon(
                         imageVector = AppIcons.Common.check,
                         contentDescription = "Apply changes",
-                        tint = S5TimelineSelection,
+                        tint = palette.timelineSelection,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -1518,17 +1506,17 @@ fun TimelineBarSection(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .height(rulerHeight)
-                    .background(S5TimelineBg)
+                    .background(palette.timelineBg)
                     .padding(start = 12.dp, end = 14.dp)
                     .zIndex(26f)
                     .testTag("timeline_duration_readout"),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val formattedTimer = buildAnnotatedString {
-                    withStyle(SpanStyle(color = S5TimelineTimerCurrent, fontWeight = FontWeight.SemiBold)) {
+                    withStyle(SpanStyle(color = palette.timelineTimerCurrent, fontWeight = FontWeight.SemiBold)) {
                         append(formatShortTimeUs(currentTimeUs))
                     }
-                    withStyle(SpanStyle(color = S5TimelineTimerTotal, fontWeight = FontWeight.Normal)) {
+                    withStyle(SpanStyle(color = palette.timelineTimerTotal, fontWeight = FontWeight.Normal)) {
                         append(" / ")
                         append(formatShortTimeUs(endingUs))
                     }
@@ -1569,7 +1557,7 @@ fun TimelineBarSection(
                         .offset(y = rowY)
                         .fillMaxWidth()
                         .height(trackHeight)
-                        .background(S5TimelineBg.copy(alpha = 0.88f))
+                        .background(palette.timelineBg.copy(alpha = 0.88f))
                         .padding(start = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Start
@@ -1589,7 +1577,7 @@ fun TimelineBarSection(
                             Icon(
                                 imageVector = if (isRowHidden) AppIcons.Common.hidden else AppIcons.Common.visible,
                                 contentDescription = if (isRowHidden) "Show track row" else "Hide track row",
-                                tint = if (isRowHidden) S5TimelineRulerDot else S5TimelineTimerCurrent,
+                                tint = if (isRowHidden) palette.timelineRulerDot else palette.timelineTimerCurrent,
                                 modifier = Modifier.size(19.dp)
                             )
                         }
@@ -1609,7 +1597,7 @@ fun TimelineBarSection(
                             Icon(
                                 imageVector = if (isRowMuted) AppIcons.AudioAndSpeed.volumeOff else AppIcons.AudioAndSpeed.volumeOn,
                                 contentDescription = if (isRowMuted) "Unmute track row" else "Mute track row",
-                                tint = if (isRowMuted) S5TimelineRulerDot else S5TimelineTimerCurrent,
+                                tint = if (isRowMuted) palette.timelineRulerDot else palette.timelineTimerCurrent,
                                 modifier = Modifier.size(19.dp)
                             )
                         }
@@ -1619,14 +1607,14 @@ fun TimelineBarSection(
         }
         }
 
-        // FIXED CENTER PLAYHEAD — crisp 1.5.dp solid pure white vertical line
+        // FIXED CENTER PLAYHEAD — crisp 1.5.dp solid vertical line
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .width(PLAYHEAD_LINE_WIDTH_DP)
                 .fillMaxHeight()
                 .zIndex(22f)
-                .background(S5TimelinePlayhead)
+                .background(palette.timelinePlayhead)
                 .testTag("fixed_center_playhead")
         )
 
@@ -1709,7 +1697,7 @@ fun TimelineBarSection(
                         .offset(y = floatingRowY)
                         .height(pillHeight)
                         .zIndex(26f)
-                        .background(S5TimelineBg.copy(alpha = 0.88f))
+                        .background(palette.timelineBg.copy(alpha = 0.88f))
                         .padding(start = 4.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.End
@@ -1727,7 +1715,7 @@ fun TimelineBarSection(
                         contentAlignment = Alignment.Center
                     ) {
                         KeyframePlusGlyph(
-                            color = S5TimelineTimerCurrent,
+                            color = palette.timelineTimerCurrent,
                             isRemoveMode = isAtExistingKf,
                             modifier = if (isAtExistingKf) {
                                 Modifier.size(width = 21.dp, height = 21.dp)
@@ -1750,7 +1738,7 @@ fun TimelineBarSection(
                         contentAlignment = Alignment.Center
                     ) {
                         CurveGraphGlyph(
-                            color = if (isCurveGraphActive) S5TimelineSelection else S5TimelineTimerCurrent,
+                            color = if (isCurveGraphActive) palette.timelineSelection else palette.timelineTimerCurrent,
                             modifier = Modifier.size(19.dp)
                         )
                     }

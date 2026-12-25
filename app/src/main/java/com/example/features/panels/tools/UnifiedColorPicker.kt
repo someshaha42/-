@@ -90,12 +90,12 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val PickerBg = com.example.ui.theme.S5NavyBg
-private val PickerBadgeBg = com.example.ui.theme.S5NavyRecessed
-private val PickerSurface = com.example.ui.theme.S5NavySurface
-private val PickerBorder = com.example.ui.theme.S5GlassBorder
-private val PickerTextPrimary = com.example.ui.theme.S5SoftWhite
-private val PickerTextMuted = com.example.ui.theme.S5TextSecondary
+private val PickerBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgTop
+private val PickerBadgeBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+private val PickerSurface: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+private val PickerBorder: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.borderSubtle
+private val PickerTextPrimary: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary
+private val PickerTextMuted: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
 private val PickerCheckerLight = Color(0xFFFFFFFF)
 private val PickerCheckerDark = Color(0xFFC8CED8)
 

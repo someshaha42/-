@@ -104,23 +104,23 @@ import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
-private val ScreenBgTop = com.example.ui.theme.S5NavyBgMid
-private val ScreenBgBottom = com.example.ui.theme.S5NavyDeep
-private val TopBarBg = com.example.ui.theme.S5NavyBar
-private val BottomBarBg = com.example.ui.theme.S5NavyBar
-private val SectionCardBg = com.example.ui.theme.S5NavySurface
-private val RowDivider = com.example.ui.theme.S5NavyDivider
-private val InlineEditorBg = com.example.ui.theme.S5NavyRecessed
-private val ControlBg = com.example.ui.theme.S5NavyElevated
-private val CardBorder = com.example.ui.theme.S5GlassBorder
-private val AccentYellow = com.example.ui.theme.S5AccentBlue
-private val AccentOrange = com.example.ui.theme.S5AccentBlueBright
-private val AccentGreen = com.example.ui.theme.S5SuccessGreen
-private val AccentRed = com.example.ui.theme.S5DangerRed
-private val TextLight = com.example.ui.theme.S5SoftWhite
-private val TextDim = com.example.ui.theme.S5TextSecondary
-private val TextMutedHex = com.example.ui.theme.S5TextMuted
-private val DarkOnYellow = com.example.ui.theme.S5OnAccentBlue
+private val ScreenBgTop: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgTop
+private val ScreenBgBottom: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.bgBottom
+private val TopBarBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.barSurface
+private val BottomBarBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.barSurface
+private val SectionCardBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardSurface
+private val RowDivider: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.divider
+private val InlineEditorBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardRecessed
+private val ControlBg: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.cardElevated
+private val CardBorder: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.borderSubtle
+private val AccentYellow: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlue
+private val AccentOrange: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.accentBlueBright
+private val AccentGreen: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.successGreen
+private val AccentRed: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.dangerRed
+private val TextLight: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textPrimary
+private val TextDim: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textSecondary
+private val TextMutedHex: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.textMuted
+private val DarkOnYellow: Color @Composable get() = com.example.ui.theme.LocalS5Palette.current.onPrimaryAction
 
 private data class BackgroundSwatchSpec(
     val id: String,
@@ -909,6 +909,9 @@ private fun ExportProcessingScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
+            val arcTrackColor = ControlBg
+            val arcOrange = AccentOrange
+            val arcYellow = AccentYellow
             Box(
                 modifier = Modifier.size(216.dp),
                 contentAlignment = Alignment.Center
@@ -919,7 +922,7 @@ private fun ExportProcessingScreen(
                     val arcSize = Size(size.width - strokeW, size.height - strokeW)
                     val topLeft = Offset(inset, inset)
                     drawArc(
-                        color = ControlBg,
+                        color = arcTrackColor,
                         startAngle = 0f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -929,9 +932,9 @@ private fun ExportProcessingScreen(
                     )
                     drawArc(
                         brush = Brush.sweepGradient(
-                            0.0f to AccentOrange,
-                            0.55f to AccentYellow,
-                            1.0f to AccentOrange
+                            0.0f to arcOrange,
+                            0.55f to arcYellow,
+                            1.0f to arcOrange
                         ),
                         startAngle = -90f,
                         sweepAngle = animatedProgress * 360f,
@@ -1709,6 +1712,8 @@ private fun CheckeredIntensitySlider(
             .testTag("blur_intensity_slider"),
         contentAlignment = Alignment.Center
     ) {
+        val activeTintColor = AccentYellow
+        val sliderBorderColor = CardBorder
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1738,14 +1743,14 @@ private fun CheckeredIntensitySlider(
             }
             // Active subtle tint on left
             drawRoundRect(
-                color = AccentYellow.copy(alpha = 0.25f),
+                color = activeTintColor.copy(alpha = 0.25f),
                 topLeft = Offset(0f, trackTop),
                 size = Size((size.width * clamped).coerceAtLeast(0f), trackH),
                 cornerRadius = CornerRadius(r, r)
             )
             // Outer border
             drawRoundRect(
-                color = CardBorder,
+                color = sliderBorderColor,
                 topLeft = Offset(0f, trackTop),
                 size = Size(size.width, trackH),
                 cornerRadius = CornerRadius(r, r),
