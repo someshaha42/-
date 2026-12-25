@@ -3,6 +3,9 @@ package com.example.ui.icons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.FormatAlignLeft
+import androidx.compose.material.icons.automirrored.rounded.FormatAlignRight
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
@@ -28,8 +31,6 @@ import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Flare
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FormatAlignCenter
-import androidx.compose.material.icons.rounded.FormatAlignLeft
-import androidx.compose.material.icons.rounded.FormatAlignRight
 import androidx.compose.material.icons.rounded.FormatBold
 import androidx.compose.material.icons.rounded.FormatColorFill
 import androidx.compose.material.icons.rounded.FormatItalic
@@ -48,7 +49,6 @@ import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.OpenWith
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PhotoLibrary
@@ -74,7 +74,6 @@ import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.Vignette
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
@@ -111,7 +110,7 @@ object AppIcons {
         val error: ImageVector = Icons.Rounded.ErrorOutline
         val link: ImageVector = Icons.Rounded.Link
         val linkOff: ImageVector = Icons.Rounded.LinkOff
-        val openInNew: ImageVector = Icons.Rounded.OpenInNew
+        val openInNew: ImageVector = Icons.AutoMirrored.Rounded.OpenInNew
         val share: ImageVector = Icons.Rounded.Share
         val tune: ImageVector = Icons.Rounded.Tune
     }
@@ -160,9 +159,9 @@ object AppIcons {
         val bold: ImageVector = Icons.Rounded.FormatBold
         val italic: ImageVector = Icons.Rounded.FormatItalic
         val underline: ImageVector = Icons.Rounded.FormatUnderlined
-        val alignLeft: ImageVector = Icons.Rounded.FormatAlignLeft
+        val alignLeft: ImageVector = Icons.AutoMirrored.Rounded.FormatAlignLeft
         val alignCenter: ImageVector = Icons.Rounded.FormatAlignCenter
-        val alignRight: ImageVector = Icons.Rounded.FormatAlignRight
+        val alignRight: ImageVector = Icons.AutoMirrored.Rounded.FormatAlignRight
         val fillColor: ImageVector = Icons.Rounded.FormatColorFill
         val colorPicker: ImageVector = Icons.Rounded.Colorize
     }
@@ -187,7 +186,7 @@ object AppIcons {
 
     object AudioAndSpeed {
         val volumeOn: ImageVector = Icons.AutoMirrored.Rounded.VolumeUp
-        val volumeOnStatic: ImageVector = Icons.Rounded.VolumeUp
+        val volumeOnStatic: ImageVector = Icons.AutoMirrored.Rounded.VolumeUp
         val volumeOff: ImageVector = Icons.AutoMirrored.Rounded.VolumeOff
         val equalizer: ImageVector = Icons.Rounded.GraphicEq
         val speed: ImageVector = Icons.Rounded.Speed

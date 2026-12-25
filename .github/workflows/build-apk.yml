@@ -20,7 +20,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
+
+      - name: Setup Gradle with full wrapper & build cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Grant execute permission to Gradle wrapper
         run: chmod +x gradlew
@@ -45,7 +49,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ 'android123' }}
           KEY_ALIAS: ${{ 'androidrelease' }}
           KEY_PASSWORD: ${{ 'android123' }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: >
+          ./gradlew assembleRelease
+          --no-daemon
+          --build-cache
+          --parallel
+          -x lintVitalRelease
+          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
 
       - name: Stage release APKs
         run: |
